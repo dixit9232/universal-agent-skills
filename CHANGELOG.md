@@ -6,3 +6,5 @@
 - Phase 04 candidate: shared policies, workflows and local Python validator/registry; no production skills or certified hosts. See docs/project-state.md for actual verification.
 
 - Phase 05 reference candidate: frontend-accessibility draft, 17 new documentary source records, 15 labeled but unexecuted behavioral cases, one canonical registry entry. P14 expansion planned; independent review and release acceptance open.
+
+- Phase 05 Batch A: task-planning, test-design and secure-coding drafts, 20 source records, 34 unexecuted labeled behavior cases, six new structural tests; three-platform CI passed after frontmatter correction. Four canonical drafts; independent acceptance remains HOLD.
