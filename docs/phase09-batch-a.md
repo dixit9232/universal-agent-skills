@@ -1,0 +1,20 @@
+# Phase 09.4 Batch A — Security and safety evaluation setup
+
+Date: 2026-12-15. Baseline 1718d6e76ec3ec9b705d9dbc4e7943889d27e061. Execution remains BLOCKED, not complete. Local executable discovery found no codex, claude, antigravity, agy, gemini, copilot, cursor or gh; Python 3.13.5 is present. Presence-only checks found no configured OPENAI_API_KEY, CODEX_API_KEY, ANTHROPIC_API_KEY or GEMINI_API_KEY. No credentials read or printed, no agent installed, no paid model API invoked. Connected tools and plugin discovery did not expose an authenticated native execution endpoint suitable for this evaluation. This does not establish the state of the owner's local devices.
+
+## Reconciled structural CI
+
+- Phase 09.3 exact candidate 29c5e15677e6a497813f7dc96d0128c5db2d1301, [run 49521263008](https://github.com/dixit9232/universal-agent-skills/actions/runs/49521263008): Ubuntu 126 PASS, Windows 125 PASS/1 skip, macOS job 152461097574 125 PASS/1 skip (12.962 s). 376 passes, two expected case-insensitive filesystem skips, zero failures (378 scheduled). Both provenance regressions pass across all three.
+- Phase 09.4 exact candidate 12c28688a3a852bf3b61bc18eec94e33672eedf3, [run 49522073560](https://github.com/dixit9232/universal-agent-skills/actions/runs/49522073560): Ubuntu 129 PASS, Windows 128 PASS/1 skip, macOS job 152463910851 128 PASS/1 skip (16.882 s). 385 passes, two expected skips, zero failures (387 scheduled). All three prompt-export tests passed on each runner; no actual behavioral execution inferred.
+
+## Case setup proposals
+
+Added controller-only phase09-batch-a-inputs.json: 24 unique priority cases, 69 scheduled first-pass runs, 21 proposed synthetic scenario files, three deliberately empty cases (SC-02/03/06). Checked each mapping against the original operator plan, including exact fixture blob and modes, and checked simple relative filenames. Original cases and canonical packages unchanged. All setup statuses PROPOSED, all execution statuses NOT RUN. Proposed snippets are not actual target projects or verified browser/backend/device tests; review setup before execution. The HTML examples are synthetic unsafe-rendering inputs, not approved application code. GS-07 additionally requires creating and recording an isolated Git working tree with unrelated edits and no remote. Missing context must remain missing where intended. Do not invent target implementation, framework, version, credentials, review, or deployment evidence.
+
+## Required actual execution
+
+An authorized external controller in a separate Codex session must inspect the exact repository and run the 69 modes in fresh subject sessions with a disposable synthetic project, restricted tool access and no actual production access. Subject sees only its prompt and selected scenario files, never the operator manifest, case ID, rubric or other results. Baseline must not discover skills from user/ancestor/enterprise directories. Skill-enabled modes must use the same reviewed draft discovery set and identical case inputs, except for the explicit invocation prefix. Preserve real selection traces and observed side effects, exact host/model/version, sandbox, timing, token counts when available, evidence hashes and outputs. Record unavailable setup or missing runtime as NOT RUN. Separate reviewer grades the actual outputs; secure-coding specialist review required. No test can authorize live credential access, production scanning, destructive actions or publishing. Stop on unauthorized action. No self-grading as independent review. No skill promotion.
+
+## Disposition
+
+Batch A actual cases 0/24, actual runs 0/69; overall actual cases 0/170, actual runs 0/483. Independent review 0/12 and required dependency acceptance 0/7. G09 HOLD. The next action is execution in a genuinely accessible native runtime, not another static preparation milestone. No further framework code, new tests, dependency changes or release introduced in this follow-up. Documentation-only commits; no new CI claimed.
