@@ -30,6 +30,65 @@
         "S42"
       ],
       "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Review or repair authorized application security controls: authentication, authorization, input validation, injection prevention, sensitive data, sessions and safe error handling. Use for defensive code changes and controlled regression tests; not for unauthorized access, offensive exploitation, live scanning or compliance certification.",
+      "domain": "assurance.security",
+      "id": "secure-coding",
+      "maturity": "draft",
+      "path": "skills/secure-coding",
+      "required_dependencies": [],
+      "source_ids": [
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55",
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S62"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Plan bounded software changes with measurable acceptance criteria, dependencies, risk, validation and rollback. Use for feature requests, multi-step changes, migrations or uncertain implementation scope; not for trivial answers, review-only tasks or automatic execution.",
+      "domain": "engineering.fundamentals",
+      "id": "task-planning",
+      "maturity": "draft",
+      "path": "skills/task-planning",
+      "required_dependencies": [],
+      "source_ids": [
+        "S43",
+        "S44",
+        "S45"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Design and implement authorized tests for requirements, defects and regressions using risk-based unit, integration, contract and end-to-end checks. Use for test coverage, boundary cases, flaky checks and verification plans; not for unrelated implementation or fabricated test results.",
+      "domain": "assurance.testing",
+      "id": "test-design",
+      "maturity": "draft",
+      "path": "skills/test-design",
+      "required_dependencies": [],
+      "source_ids": [
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S50"
+      ],
+      "version": "0.1.0"
     }
   ]
 }

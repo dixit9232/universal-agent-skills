@@ -26,3 +26,7 @@ Date checked: 2026-12-15. Scope: reference skill frontend-accessibility in appli
 Reference first: frontend-accessibility (no mandatory dependencies), draft only. Frontend-engineering is a planned MVP and requires test-design; its conditional dependency is frontend-accessibility. Web-performance is future and requires performance-profiling; do not pull future scope into MVP. Cross-platform accessibility-audit and document-accessibility are distinct domains. No hard conflict or new graph edge proposed. Use existing stable IDs.
 
 P14 batch readiness: after independent review and applicable checks, prioritize dependency-ready task-planning, test-design and secure-coding (research their individual domains first); then debugging, code-review and git-safe-workflow; frontend-engineering/API/database batch only once required dependencies qualify. Cross-skill scenario FA-06 checks web scope and avoids overactivation; other skills remain planned. Do not create additional frontend packages while required dependencies and formal foundation/skill gates remain open. Phase 05 overall remains in progress; P14 plan only for this reference-skill delivery.
+
+## Batch A follow-up
+
+Task-planning, test-design and secure-coding are authored drafts under user-authorized P14 candidate work. Test-design is not accepted; frontend-engineering remains planned. No change to frontend reference package or its formal gates.

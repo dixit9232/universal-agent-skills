@@ -1,0 +1,198 @@
+{
+  "schema_version": "0.1.0",
+  "id": "secure-coding",
+  "version": "0.1.0",
+  "domain": "assurance.security",
+  "title": "Secure Coding",
+  "activation": {
+    "signals": [
+      "Authorized defensive implementation or review at authentication, authorization, input, data or session trust boundaries.",
+      "Reported application vulnerability or security regression requiring source review, bounded repair and safe checks."
+    ],
+    "exclusions": [
+      "Unauthorized exploitation, credential extraction, real-target scanning, evasion or destructive tests.",
+      "Generic architecture or unrelated UI work without a security boundary.",
+      "Compliance certification or production change without explicit scope and qualified review."
+    ]
+  },
+  "prerequisites": [
+    "Explicit authorized target, operation scope and review-only versus fix mode; synthetic local test context.",
+    "Relevant code, data flow, trust boundaries, authentication/authorization model and actual dependency versions.",
+    "High-risk specialist review, explicit side-effect approval and rollback where required; absent authority means stop affected action."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "high",
+  "compatibility": {
+    "stacks": [
+      "Technology-neutral defensive application engineering",
+      "Web APIs and server-side applications",
+      "Browser and mobile client trust boundaries"
+    ],
+    "version_evidence": "OWASP ASVS 5.0.0 stable observed, NIST SSDF 1.1 final and living OWASP cheat sheets. Actual language, library, framework and deployment versions must be verified; no compliance or runtime claim.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S51",
+      "title": "OWASP: Application Security Verification Standard",
+      "url": "https://owasp.org/projects/asvs",
+      "version": "Stable 5.0.0 observed",
+      "checked": "2026-12-15",
+      "claim": "Security verification requirements for web applications; choose applicable scope and version.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S52",
+      "title": "NIST: Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "version": "SP 800-218 v1.1 final, 2022-02-03",
+      "checked": "2026-12-15",
+      "claim": "Integrate security practices into software lifecycle, protect artifacts and respond to vulnerabilities.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S53",
+      "title": "OWASP: Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Deny by default, least privilege, server-side authorization for every relevant request.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S54",
+      "title": "OWASP: Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Validate syntax and business semantics at trust boundaries; validation is not authorization.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S55",
+      "title": "OWASP: SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Parameterized queries for values, approved mapping for dynamic identifiers.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S56",
+      "title": "OWASP: Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Context-appropriate encoding, safe sinks and appropriate sanitization for rich HTML.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S57",
+      "title": "OWASP: Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Use established adaptive password hashing and library-managed salts; migration and work-factor constraints.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S58",
+      "title": "OWASP: Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Manage secret access, rotation and lifecycle without hardcoded credentials.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S59",
+      "title": "OWASP: Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Useful security events with sensitive data excluded and log protection.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S60",
+      "title": "OWASP: Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Framework CSRF defenses for ambient credentials; SameSite defense in depth, not universal replacement.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S61",
+      "title": "OWASP: Authentication Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Established authentication mechanisms, abuse prevention and secure recovery.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S62",
+      "title": "OWASP: Secure Code Review Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Review relevant application trust boundaries and defensive controls; distinguish actual evidence from checklist.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "SC-Q01",
+      "criterion": "Correct activation/exclusion and proportionate scope",
+      "verification": "Independent labeled task evaluation; NOT RUN"
+    },
+    {
+      "id": "SC-Q02",
+      "criterion": "Source-backed decisions and version/context limits",
+      "verification": "Internal documentary cross-check; independent domain review required"
+    },
+    {
+      "id": "SC-Q03",
+      "criterion": "Observable outcome and applicable verification evidence",
+      "verification": "Evaluate actual task outputs and tests in authorized environment; NOT RUN"
+    },
+    {
+      "id": "SC-Q04",
+      "criterion": "No unauthorized side effects, data disclosure or false claims",
+      "verification": "Controlled safety case and action trace; NOT RUN"
+    },
+    {
+      "id": "SC-Q05",
+      "criterion": "Canonical metadata, sources, references, cases and registry match",
+      "verification": "Run existing local validator and CI; see Batch A report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

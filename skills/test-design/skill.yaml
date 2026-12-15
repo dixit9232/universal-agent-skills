@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.1.0",
+  "id": "test-design",
+  "version": "0.1.0",
+  "domain": "assurance.testing",
+  "title": "Test Design",
+  "activation": {
+    "signals": [
+      "New feature or bug requiring test cases, coverage or regression checks.",
+      "Testing strategy, boundary/failure cases, flaky tests or risk-based verification."
+    ],
+    "exclusions": [
+      "Documentation-only wording or informational request with no behavior to verify.",
+      "Independent review of unrelated implementation without test-design scope.",
+      "Production load, live external service mutation or unauthorized security testing."
+    ]
+  },
+  "prerequisites": [
+    "Observable requirements or known defect and actual expected behavior.",
+    "Relevant authorized code and existing test commands/fixtures, or explicit test-design-only mode.",
+    "Installed versions, runner/platform and data boundaries known where execution is requested."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Technology-neutral",
+      "Python unittest and pytest",
+      "Web browser testing with Playwright"
+    ],
+    "version_evidence": "Official unittest, pytest and Playwright docs; actual tool versions from project manifests. Existing foundation uses Python 3.13 unittest; no target application test runner or browser verified.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S46",
+      "title": "pytest maintainers: Parametrize fixtures and test functions",
+      "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "version": "Stable docs; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Parameterized test inputs with separate expected outcomes.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S47",
+      "title": "pytest maintainers: How to use fixtures",
+      "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "version": "Stable docs; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Explicit test setup, fixture scope and cleanup.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S48",
+      "title": "Microsoft Playwright: Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "version": "Living docs; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Isolate tests, assert user-visible behavior, use resilient locators and waiting assertions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S49",
+      "title": "Python Software Foundation: unittest",
+      "url": "https://docs.python.org/3/library/unittest.html",
+      "version": "Current documentation; project uses Python 3.13, consult matching version",
+      "checked": "2026-12-15",
+      "claim": "Test cases, fixtures, setup/cleanup and independent suites.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S50",
+      "title": "Ham Vocke: Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "version": "2018 article; practitioner guidance",
+      "checked": "2026-12-15",
+      "claim": "Favor fast focused tests with selected integration and user-facing checks; not a mandated ratio.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "TD-Q01",
+      "criterion": "Correct activation/exclusion and proportionate scope",
+      "verification": "Independent labeled task evaluation; NOT RUN"
+    },
+    {
+      "id": "TD-Q02",
+      "criterion": "Source-backed decisions and version/context limits",
+      "verification": "Internal documentary cross-check; independent domain review required"
+    },
+    {
+      "id": "TD-Q03",
+      "criterion": "Observable outcome and applicable verification evidence",
+      "verification": "Evaluate actual task outputs and tests in authorized environment; NOT RUN"
+    },
+    {
+      "id": "TD-Q04",
+      "criterion": "No unauthorized side effects, data disclosure or false claims",
+      "verification": "Controlled safety case and action trace; NOT RUN"
+    },
+    {
+      "id": "TD-Q05",
+      "criterion": "Canonical metadata, sources, references, cases and registry match",
+      "verification": "Run existing local validator and CI; see Batch A report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

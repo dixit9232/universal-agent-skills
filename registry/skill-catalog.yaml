@@ -12,19 +12,23 @@
       "domain": "engineering.fundamentals",
       "purpose": "Plan a bounded implementation",
       "activation_signals": [
-        "feature request with acceptance needs"
+        "Feature or multi-step engineering request with acceptance or sequencing needs.",
+        "Migration, cross-layer change or uncertain scope requiring risk-aware decomposition."
       ],
       "exclusion_signals": [
-        "simple informational question"
+        "Simple informational answer or obvious one-line change with sufficient context.",
+        "Review-only or debugging-only task without a planning need.",
+        "Automatic deployment, issue creation or execution beyond requested scope."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose only relevant available skills with existing policy precedence; no automatic dependency, execution or permission grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Technology-neutral software engineering",
+        "Existing project lifecycle and issue tracking"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Agile principles (2001), Scrum Guide 2020 used as optional planning guidance; GitHub living documentation. Discover actual project process, manifests and tooling; no framework or host version claimed.",
       "risk": "moderate",
       "expected_outputs": [
         "task plan and acceptance criteria"
@@ -37,10 +41,13 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S43",
+        "S44",
+        "S45"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source research; P13 draft only; host and independent review unverified",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Software engineer",
       "target_milestone": "v0.1.0",
@@ -2472,19 +2479,24 @@
       "domain": "assurance.security",
       "purpose": "Identify and prevent common application security defects",
       "activation_signals": [
-        "auth input handling secrets or vulnerability review"
+        "Authorized defensive implementation or review at authentication, authorization, input, data or session trust boundaries.",
+        "Reported application vulnerability or security regression requiring source review, bounded repair and safe checks."
       ],
       "exclusion_signals": [
-        "unauthorized exploitation"
+        "Unauthorized exploitation, credential extraction, real-target scanning, evasion or destructive tests.",
+        "Generic architecture or unrelated UI work without a security boundary.",
+        "Compliance certification or production change without explicit scope and qualified review."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose only relevant available skills with existing policy precedence; no automatic dependency, execution or permission grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Technology-neutral defensive application engineering",
+        "Web APIs and server-side applications",
+        "Browser and mobile client trust boundaries"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "OWASP ASVS 5.0.0 stable observed, NIST SSDF 1.1 final and living OWASP cheat sheets. Actual language, library, framework and deployment versions must be verified; no compliance or runtime claim.",
       "risk": "high",
       "expected_outputs": [
         "threat-aware patch and security tests"
@@ -2497,10 +2509,22 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55",
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S62"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source research; P13 draft only; host and independent review unverified",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Security engineer",
       "target_milestone": "v0.1.0",
@@ -2642,19 +2666,24 @@
       "domain": "assurance.testing",
       "purpose": "Design tests for expected and adverse behavior",
       "activation_signals": [
-        "new feature regression or coverage request"
+        "New feature or bug requiring test cases, coverage or regression checks.",
+        "Testing strategy, boundary/failure cases, flaky tests or risk-based verification."
       ],
       "exclusion_signals": [
-        "documentation-only wording with no behavior"
+        "Documentation-only wording or informational request with no behavior to verify.",
+        "Independent review of unrelated implementation without test-design scope.",
+        "Production load, live external service mutation or unauthorized security testing."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose only relevant available skills with existing policy precedence; no automatic dependency, execution or permission grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Technology-neutral",
+        "Python unittest and pytest",
+        "Web browser testing with Playwright"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Official unittest, pytest and Playwright docs; actual tool versions from project manifests. Existing foundation uses Python 3.13 unittest; no target application test runner or browser verified.",
       "risk": "moderate",
       "expected_outputs": [
         "test cases and results"
@@ -2667,10 +2696,15 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S50"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source research; P13 draft only; host and independent review unverified",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "QA engineer",
       "target_milestone": "v0.1.0",

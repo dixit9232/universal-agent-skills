@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1.0",
+  "id": "task-planning",
+  "version": "0.1.0",
+  "domain": "engineering.fundamentals",
+  "title": "Task Planning",
+  "activation": {
+    "signals": [
+      "Feature or multi-step engineering request with acceptance or sequencing needs.",
+      "Migration, cross-layer change or uncertain scope requiring risk-aware decomposition."
+    ],
+    "exclusions": [
+      "Simple informational answer or obvious one-line change with sufficient context.",
+      "Review-only or debugging-only task without a planning need.",
+      "Automatic deployment, issue creation or execution beyond requested scope."
+    ]
+  },
+  "prerequisites": [
+    "Authorized task and desired outcome; relevant repository context or explicit missing-context limits.",
+    "Known constraints, existing work, affected interfaces and acceptance expectations; unknowns marked."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "none",
+    "network": "none",
+    "process_execution": "none",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Technology-neutral software engineering",
+      "Existing project lifecycle and issue tracking"
+    ],
+    "version_evidence": "Agile principles (2001), Scrum Guide 2020 used as optional planning guidance; GitHub living documentation. Discover actual project process, manifests and tooling; no framework or host version claimed.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S43",
+      "title": "Agile Manifesto authors: Principles behind the Agile Manifesto",
+      "url": "https://agilemanifesto.org/principles.html",
+      "version": "2001 principles",
+      "checked": "2026-12-15",
+      "claim": "Incremental value, simplicity, feedback and adaptation.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S44",
+      "title": "Schwaber and Sutherland: Scrum Guide",
+      "url": "https://scrumguides.org/scrum-guide.html",
+      "version": "November 2020",
+      "checked": "2026-12-15",
+      "claim": "Ordered work, refined increments, inspection and explicit completion quality; applicable as guidance, not mandatory Scrum.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    },
+    {
+      "id": "S45",
+      "title": "GitHub: Adding sub-issues",
+      "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues",
+      "version": "Living docs",
+      "checked": "2026-12-15",
+      "claim": "Break large work into trackable related tasks; issue creation requires permissions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "TP-Q01",
+      "criterion": "Correct activation/exclusion and proportionate scope",
+      "verification": "Independent labeled task evaluation; NOT RUN"
+    },
+    {
+      "id": "TP-Q02",
+      "criterion": "Source-backed decisions and version/context limits",
+      "verification": "Internal documentary cross-check; independent domain review required"
+    },
+    {
+      "id": "TP-Q03",
+      "criterion": "Observable outcome and applicable verification evidence",
+      "verification": "Evaluate actual task outputs and tests in authorized environment; NOT RUN"
+    },
+    {
+      "id": "TP-Q04",
+      "criterion": "No unauthorized side effects, data disclosure or false claims",
+      "verification": "Controlled safety case and action trace; NOT RUN"
+    },
+    {
+      "id": "TP-Q05",
+      "criterion": "Canonical metadata, sources, references, cases and registry match",
+      "verification": "Run existing local validator and CI; see Batch A report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

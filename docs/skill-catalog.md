@@ -1,6 +1,6 @@
 # P05 — Master skill catalog
 
-Canonical machine-readable planning registry: registry/skill-catalog.yaml. 74 candidate records across 54 child domains. 73 planned, one draft (frontend-accessibility); zero reviewed or validated. Initial target: v0.1.0, twelve candidates, author at most three per batch.
+Canonical machine-readable planning registry: registry/skill-catalog.yaml. 74 candidate records across 54 child domains. 70 planned, four drafts (frontend-accessibility, task-planning, test-design, secure-coding); zero reviewed or validated. Initial target: v0.1.0, twelve candidates, author at most three per batch.
 
 ## Ranking method
 
