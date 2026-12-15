@@ -1,0 +1,11 @@
+# Architecture decision records
+
+Decisions selected for Phase 03 design only. No dependencies installed and no public release/license file added. Revisit with evidence, record replacement ADR instead of rewriting history.
+
+- [0001-content-first](0001-content-first.md)
+- [0002-canonical-format](0002-canonical-format.md)
+- [0003-local-toolchain](0003-local-toolchain.md)
+- [0004-license-and-provenance](0004-license-and-provenance.md)
+- [0005-trust-and-permissions](0005-trust-and-permissions.md)
+- [0006-versioning-and-lifecycle](0006-versioning-and-lifecycle.md)
+- [0007-defer-orchestration](0007-defer-orchestration.md)
