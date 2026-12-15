@@ -18,8 +18,11 @@ def main():
                                    text=True).strip()
     if head != UPSTREAM:
         raise SystemExit("Upstream revision mismatch")
-    skills = sorted((ROOT / "skills").iterdir())
-    if len(skills) != 12 or any(not p.is_dir() or p.is_symlink() for p in skills):
+    entries = sorted((ROOT / "skills").iterdir())
+    if any(p.is_symlink() or (not p.is_dir() and p.name != "README.md") for p in entries):
+        raise SystemExit("Unexpected canonical entry")
+    skills = [p for p in entries if p.is_dir()]
+    if len(skills) != 12:
         raise SystemExit("Unexpected canonical inventory")
     failures = 0
     for path in skills:
