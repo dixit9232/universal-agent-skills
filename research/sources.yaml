@@ -1981,6 +1981,78 @@
       "confidence": "High for scoped documentary claim; runtime unknown",
       "reuse": "Reference only; original analysis; rights review before further reuse",
       "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S166",
+      "organization": "OpenAI",
+      "title": "Testing Agent Skills Systematically with Evals",
+      "url": "https://developers.openai.com/blog/eval-skills",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Separate explicit/implicit activation, negative controls, structured execution traces and deterministic/qualitative grading; track tokens and sandbox behavior.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S167",
+      "organization": "GitHub",
+      "title": "Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Full commit SHA pins and least privilege reduce workflow supply-chain risk; action code requires review.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S168",
+      "organization": "PyPA",
+      "title": "Secure installs",
+      "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Version pins alone do not verify artifact bytes; hash-checking mode and binary-only distribution reduce install risk.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S169",
+      "organization": "PyPA",
+      "title": "pip-audit",
+      "url": "https://github.com/pypa/pip-audit",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Known vulnerability audit of dependencies using an advisory service; not proof of absence of defects.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S170",
+      "organization": "OWASP",
+      "title": "LLM01:2026 Prompt Injection",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Untrusted retrieved content or tool output can alter intended model behavior; indexed official excerpt only, full retrieval unavailable.",
+      "confidence": "Limited to official indexed excerpt",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S171",
+      "organization": "OWASP",
+      "title": "LLM03:2026 Excessive Agency",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "version": "Living documentation; checked date recorded",
+      "checked": "2026-12-15",
+      "claim": "Excessive agent functionality or authority requires controls beyond input/output filtering; indexed official excerpt only, full retrieval unavailable.",
+      "confidence": "Limited to official indexed excerpt",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
     }
   ]
 }
