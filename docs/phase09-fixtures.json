@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": "473c3e3ba86e81cc6120458757279b561d9edf4f",
+  "scope": "Frozen expectations inventory; no observed behavior or release acceptance.",
+  "skills": [
+    {
+      "id": "api-design",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "case_count": 15,
+      "executed": 0
+    },
+    {
+      "id": "backend-engineering",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "case_count": 18,
+      "executed": 0
+    },
+    {
+      "id": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "case_count": 11,
+      "executed": 0
+    },
+    {
+      "id": "database-design",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "case_count": 15,
+      "executed": 0
+    },
+    {
+      "id": "debugging",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "case_count": 12,
+      "executed": 0
+    },
+    {
+      "id": "flutter-engineering",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "case_count": 22,
+      "executed": 0
+    },
+    {
+      "id": "frontend-accessibility",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "case_count": 15,
+      "executed": 0
+    },
+    {
+      "id": "frontend-engineering",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "case_count": 14,
+      "executed": 0
+    },
+    {
+      "id": "git-safe-workflow",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "case_count": 14,
+      "executed": 0
+    },
+    {
+      "id": "secure-coding",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "case_count": 13,
+      "executed": 0
+    },
+    {
+      "id": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "case_count": 10,
+      "executed": 0
+    },
+    {
+      "id": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "case_count": 11,
+      "executed": 0
+    }
+  ],
+  "total_cases": 170,
+  "executed": 0
+}
