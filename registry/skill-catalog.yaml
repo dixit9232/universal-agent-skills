@@ -398,15 +398,18 @@
       "domain": "applications.frontend",
       "purpose": "Audit and improve web accessibility",
       "activation_signals": [
-        "web UI keyboard focus contrast or accessible forms"
+        "Web UI accessibility audit or fix: semantic HTML, accessible names, keyboard, focus, forms, contrast, reflow, route changes or dialogs.",
+        "Implement or review an explicitly accessible web component or user journey."
       ],
       "exclusion_signals": [
-        "native-only UI or generic visual redesign"
+        "Native-only Flutter/Android/iOS UI, document-only accessibility or broad cross-platform audit.",
+        "Backend-only task, pure visual redesign without an accessibility issue, or general technology explanation.",
+        "Security exploitation, production deployment or certification/legal compliance claim."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict declared. Frontend-engineering owns general implementation; frontend-accessibility owns accessible behavior; test-design handles broader test strategy when available. Do not activate unimplemented dependencies.",
       "supported_stacks": [
         "HTML",
         "CSS",
@@ -415,7 +418,7 @@
         "React",
         "Next.js"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "WCAG 2.2 Recommendation 2024-12-12, WHATWG HTML Living Standard, React 18+ useId only when installed version and component type support it (19.3 docs observed); Next.js 16.5.1 docs observed, router/version must be discovered; CSS/JS browser features and TypeScript compiler from actual manifests/targets. No target application or host runtime verified.",
       "risk": "moderate",
       "expected_outputs": [
         "accessibility changes and manual/automated evidence"
@@ -428,10 +431,27 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 domain primary research added; P13 draft; no independent or behavioral acceptance",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Frontend engineer",
       "target_milestone": "v0.1.0",

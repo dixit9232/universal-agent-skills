@@ -1,3 +1,3 @@
 # Canonical skills
 
-No production skills yet. Phase 05 begins with frontend-accessibility after foundation qualification and domain research. This directory alone is scanned. The educational sample and invalid fixtures under templates/ and tests/ are deliberately excluded. Catalog entries remain planned until actual authored content and evidence justify a lifecycle transition.
+[frontend-accessibility](frontend-accessibility/SKILL.md) is the first authored draft, version 0.1.0. Not independently reviewed or behavior-tested; not release-accepted. Other 73 catalog entries remain planned. Only this directory is scanned; templates and tests are excluded.

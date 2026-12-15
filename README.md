@@ -1,6 +1,6 @@
 # Universal Agent Skills
 
-A content-first, vendor-neutral AI agent skill library for software engineering and IT. Current status: **0.0.1-dev foundation candidate**; 74 planned catalog entries, 12 MVP candidates, no production skills or certified host compatibility.
+A content-first, vendor-neutral AI agent skill library for software engineering and IT. Current status: **0.0.1-dev foundation candidate**; 74 catalog entries (73 planned, 1 draft), 12 MVP candidates, no validated skills or certified host compatibility.
 
 Read [charter](docs/project-charter.md), [roadmap](docs/roadmap.md), [catalog](docs/skill-catalog.md), [skill specification](docs/skill-specification.md), [architecture](docs/architecture.md) and [current state](docs/project-state.md). Native/manual skill consumption is portable Markdown and does not require Python. The local developer tools validate artifacts only; they do not run skills, invoke hosts, scan external project files or grant permissions.
 
@@ -22,4 +22,4 @@ python -m tools.uas check-registry
 
 macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided, see platform installation evidence in the project-state ledger; wheel hashes remain unqualified. See [developer checks](docs/developer-checks.md).
 
-The checked-in registry initially has zero canonical skills. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
+The checked-in registry contains one draft canonical skill: [frontend-accessibility](skills/frontend-accessibility/SKILL.md). It is not release-accepted. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
