@@ -1,0 +1,1818 @@
+{
+  "schema_version": "0.1.0",
+  "status": "planning baseline; not validated skills",
+  "lifecycle_stages": [
+    "discovery",
+    "planning",
+    "design",
+    "implementation",
+    "verification",
+    "release",
+    "operation",
+    "maintenance",
+    "retirement"
+  ],
+  "domains": [
+    {
+      "id": "engineering",
+      "parent_id": null,
+      "title": "Software engineering",
+      "scope": "Maintainable software design and delivery",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "engineering.fundamentals",
+      "parent_id": "engineering",
+      "title": "Software fundamentals",
+      "scope": "Task decomposition and maintainable implementation",
+      "representative_tasks": [
+        "Plan a bounded implementation",
+        "Refactor and improve maintainability"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Software engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "engineering.languages",
+      "parent_id": "engineering",
+      "title": "Programming languages",
+      "scope": "Language-specific correctness, runtime and idioms",
+      "representative_tasks": [
+        "Choose language/runtime for constraints",
+        "Migrate code between language/runtime versions"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Language specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "engineering.architecture",
+      "parent_id": "engineering",
+      "title": "Architecture and system design",
+      "scope": "Component boundaries, ADRs and trade-offs",
+      "representative_tasks": [
+        "Design service and module boundaries",
+        "Design distributed consistency and failure handling"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Software architect",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "engineering.legacy",
+      "parent_id": "engineering",
+      "title": "Legacy modernization",
+      "scope": "Incremental migrations and deprecation",
+      "representative_tasks": [
+        "Plan incremental legacy replacement"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Modernization engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "engineering.developer-experience",
+      "parent_id": "engineering",
+      "title": "Developer experience",
+      "scope": "Local tooling and onboarding",
+      "representative_tasks": [
+        "Improve reproducible local setup",
+        "Organize workspaces and package boundaries"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Developer tooling engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications",
+      "parent_id": null,
+      "title": "Application development",
+      "scope": "User-facing and service applications",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.frontend",
+      "parent_id": "applications",
+      "title": "Frontend web",
+      "scope": "Browser UI, state and rendering",
+      "representative_tasks": [
+        "Audit and improve web accessibility",
+        "Implement maintainable browser UI",
+        "Optimize frontend loading and rendering"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Frontend engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.backend",
+      "parent_id": "applications",
+      "title": "Backend services",
+      "scope": "Business rules, services and persistence boundaries",
+      "representative_tasks": [
+        "Implement backend business logic and boundaries",
+        "Design reliable asynchronous jobs"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Backend engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.api",
+      "parent_id": "applications",
+      "title": "API engineering",
+      "scope": "Interfaces, validation and evolution",
+      "representative_tasks": [
+        "Design or change API contracts",
+        "Integrate external APIs safely"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "API engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.fullstack",
+      "parent_id": "applications",
+      "title": "Full-stack delivery",
+      "scope": "Coordinate end-to-end feature slices",
+      "representative_tasks": [
+        "Implement coordinated UI API and persistence change"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Full-stack engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.mobile",
+      "parent_id": "applications",
+      "title": "Mobile engineering",
+      "scope": "Native and cross-platform application delivery",
+      "representative_tasks": [
+        "Implement maintainable Flutter and Dart features",
+        "Implement platform-specific Android or iOS behavior",
+        "Design mobile offline persistence and sync"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Mobile engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.desktop",
+      "parent_id": "applications",
+      "title": "Desktop applications",
+      "scope": "Desktop UI, native filesystem and packaging",
+      "representative_tasks": [
+        "Implement desktop UI and OS integration"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Desktop engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.game",
+      "parent_id": "applications",
+      "title": "Game development",
+      "scope": "Gameplay, rendering and game systems",
+      "representative_tasks": [
+        "Implement game mechanics and state",
+        "Profile rendering and frame pacing"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Game engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.embedded",
+      "parent_id": "applications",
+      "title": "Embedded and IoT",
+      "scope": "Device constraints, firmware and telemetry",
+      "representative_tasks": [
+        "Design bounded firmware behavior",
+        "Integrate authorized device telemetry"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Embedded engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.realtime",
+      "parent_id": "applications",
+      "title": "Real-time systems",
+      "scope": "Timing, concurrency and deadline constraints",
+      "representative_tasks": [
+        "Analyze deadlines and scheduling constraints"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Real-time systems specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "applications.scientific",
+      "parent_id": "applications",
+      "title": "Scientific computing",
+      "scope": "Numerical correctness and reproducibility",
+      "representative_tasks": [
+        "Implement numerical methods with error analysis"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Scientific computing specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience",
+      "parent_id": null,
+      "title": "Experience and content",
+      "scope": "Usability, design, content and discoverability",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.ux",
+      "parent_id": "experience",
+      "title": "UI/UX and product design",
+      "scope": "Interaction design and usability",
+      "representative_tasks": [
+        "Evaluate user flows and friction",
+        "Design accessible interaction states"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "UX designer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.visual-design",
+      "parent_id": "experience",
+      "title": "Graphic and visual design",
+      "scope": "Composition, typography and visual communication",
+      "representative_tasks": [
+        "Review hierarchy typography and layout"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Visual designer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.design-systems",
+      "parent_id": "experience",
+      "title": "Design systems",
+      "scope": "Tokens, components and consistency",
+      "representative_tasks": [
+        "Define reusable component tokens and states"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Design systems specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.accessibility",
+      "parent_id": "experience",
+      "title": "Accessibility",
+      "scope": "Inclusive cross-platform product experience",
+      "representative_tasks": [
+        "Plan cross-platform accessibility evaluation",
+        "Improve document accessibility"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Accessibility specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.seo",
+      "parent_id": "experience",
+      "title": "Search optimization",
+      "scope": "Search discoverability and technical SEO",
+      "representative_tasks": [
+        "Audit crawl indexing metadata and structured data"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "SEO specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "experience.localization",
+      "parent_id": "experience",
+      "title": "Localization",
+      "scope": "Internationalization, formats and translation readiness",
+      "representative_tasks": [
+        "Make software locale-aware"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Localization specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data",
+      "parent_id": null,
+      "title": "Data and AI",
+      "scope": "Data systems, analysis and machine intelligence",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.databases",
+      "parent_id": "data",
+      "title": "Databases",
+      "scope": "Schema design, constraints and transactional correctness",
+      "representative_tasks": [
+        "Design relational or document schema safely",
+        "Diagnose database query and indexing performance"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Database engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.data-engineering",
+      "parent_id": "data",
+      "title": "Data engineering",
+      "scope": "Pipelines, quality and lineage",
+      "representative_tasks": [
+        "Design reliable data ingestion and transformation"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Data engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.analytics",
+      "parent_id": "data",
+      "title": "Analytics and BI",
+      "scope": "Metric definitions and reliable interpretation",
+      "representative_tasks": [
+        "Define auditable product or business metrics"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Analytics engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.ai-ml",
+      "parent_id": "data",
+      "title": "AI and machine learning",
+      "scope": "Model design, data quality and evaluation",
+      "representative_tasks": [
+        "Evaluate model quality and leakage",
+        "Design reproducible model training workflow"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "ML engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.agents",
+      "parent_id": "data",
+      "title": "AI agents and LLM applications",
+      "scope": "Prompt systems, tools, retrieval and agent evaluations",
+      "representative_tasks": [
+        "Design bounded tool-using agent workflow",
+        "Evaluate LLM task outcomes and regressions"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "AI engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "data.mlops",
+      "parent_id": "data",
+      "title": "MLOps and LLMOps",
+      "scope": "Deployment, monitoring and model lifecycle",
+      "representative_tasks": [
+        "Plan model release monitoring and rollback"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "MLOps engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations",
+      "parent_id": null,
+      "title": "Infrastructure and operations",
+      "scope": "Delivery, resilience and system operation",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.devops",
+      "parent_id": "operations",
+      "title": "DevOps and CI/CD",
+      "scope": "Repeatable builds and deployment pipelines",
+      "representative_tasks": [
+        "Design least-privilege build and test pipeline"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "DevOps engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.cloud",
+      "parent_id": "operations",
+      "title": "Cloud engineering",
+      "scope": "Cloud architecture and resource configuration",
+      "representative_tasks": [
+        "Design cost-aware cloud deployment"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Cloud engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.networking",
+      "parent_id": "operations",
+      "title": "Networking",
+      "scope": "Connectivity, DNS and transport reliability",
+      "representative_tasks": [
+        "Diagnose authorized connectivity issues"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Network engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.infrastructure",
+      "parent_id": "operations",
+      "title": "Infrastructure as code",
+      "scope": "Repeatable provisioning and state safety",
+      "representative_tasks": [
+        "Design or review declarative infrastructure"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Infrastructure engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.platform",
+      "parent_id": "operations",
+      "title": "Platform engineering",
+      "scope": "Internal developer platforms and self-service",
+      "representative_tasks": [
+        "Design developer self-service capabilities"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Platform engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.sre",
+      "parent_id": "operations",
+      "title": "Site reliability engineering",
+      "scope": "Reliability targets, incidents and recovery",
+      "representative_tasks": [
+        "Define SLOs and reliability controls",
+        "Triage and mitigate authorized service incidents"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "SRE",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.observability",
+      "parent_id": "operations",
+      "title": "Observability",
+      "scope": "Logs, metrics, traces and alerting",
+      "representative_tasks": [
+        "Instrument actionable telemetry"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Observability engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.systems",
+      "parent_id": "operations",
+      "title": "System administration",
+      "scope": "Operating system and service maintenance",
+      "representative_tasks": [
+        "Plan safe authorized system maintenance"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Systems administrator",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.continuity",
+      "parent_id": "operations",
+      "title": "Business continuity and disaster recovery",
+      "scope": "Backup recovery and resilience planning",
+      "representative_tasks": [
+        "Design and test restoration strategy"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Continuity specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.finops",
+      "parent_id": "operations",
+      "title": "FinOps",
+      "scope": "Cost attribution and resource efficiency",
+      "representative_tasks": [
+        "Analyze cloud spending and waste"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "FinOps specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "operations.sustainability",
+      "parent_id": "operations",
+      "title": "Sustainable computing",
+      "scope": "Resource and energy efficiency",
+      "representative_tasks": [
+        "Evaluate compute/storage efficiency"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Efficiency specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance",
+      "parent_id": null,
+      "title": "Security, verification and governance",
+      "scope": "Cross-cutting quality and trust",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.security",
+      "parent_id": "assurance",
+      "title": "Cybersecurity and secure development",
+      "scope": "Authorized defensive engineering",
+      "representative_tasks": [
+        "Identify and prevent common application security defects",
+        "Model threats and mitigations"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "high",
+      "review_expertise": "Security engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.devsecops",
+      "parent_id": "assurance",
+      "title": "DevSecOps and supply chain",
+      "scope": "Build integrity and dependency risk",
+      "representative_tasks": [
+        "Review dependencies and build provenance"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Supply-chain security engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.privacy",
+      "parent_id": "assurance",
+      "title": "Privacy and data protection",
+      "scope": "Data minimization, retention and access",
+      "representative_tasks": [
+        "Identify and minimize personal data handling"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Privacy specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.testing",
+      "parent_id": "assurance",
+      "title": "Testing and QA",
+      "scope": "Verification strategy and regressions",
+      "representative_tasks": [
+        "Design tests for expected and adverse behavior",
+        "Implement reliable automated checks"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "QA engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.debugging",
+      "parent_id": "assurance",
+      "title": "Debugging and diagnostics",
+      "scope": "Root cause and smallest verified fix",
+      "representative_tasks": [
+        "Reproduce and diagnose a defect"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Software engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.review",
+      "parent_id": "assurance",
+      "title": "Code review and quality",
+      "scope": "Independent correctness review",
+      "representative_tasks": [
+        "Review changes for correctness and risks"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Senior reviewer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.performance",
+      "parent_id": "assurance",
+      "title": "Performance engineering",
+      "scope": "Measurement and bottleneck isolation",
+      "representative_tasks": [
+        "Measure and optimize actual bottlenecks"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Performance engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.version-control",
+      "parent_id": "assurance",
+      "title": "Version control",
+      "scope": "Safe Git workflow and history",
+      "representative_tasks": [
+        "Perform safe Git operations with provenance"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "MVP",
+      "risk": "moderate",
+      "review_expertise": "Software engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.governance",
+      "parent_id": "assurance",
+      "title": "Governance and compliance",
+      "scope": "Controls, policies and audit evidence",
+      "representative_tasks": [
+        "Map requirements to evidence and controls"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "Governance specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.licensing",
+      "parent_id": "assurance",
+      "title": "Open-source licensing",
+      "scope": "Provenance and dependency obligations",
+      "representative_tasks": [
+        "Inventory license obligations and provenance"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "high",
+      "review_expertise": "License specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "assurance.itsm",
+      "parent_id": "assurance",
+      "title": "IT service management",
+      "scope": "Service requests, change and problem management",
+      "representative_tasks": [
+        "Plan controlled service changes"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "ITSM specialist",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery",
+      "parent_id": null,
+      "title": "Product, enterprise and communication",
+      "scope": "Planning, stakeholder outcomes and knowledge transfer",
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "review_expertise": "cross-domain senior practitioner",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery.product",
+      "parent_id": "delivery",
+      "title": "Product management",
+      "scope": "Problem definition and acceptance",
+      "representative_tasks": [
+        "Translate needs into measurable requirements"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Product manager",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery.project",
+      "parent_id": "delivery",
+      "title": "Project management",
+      "scope": "Dependency and delivery planning",
+      "representative_tasks": [
+        "Plan milestones and dependencies"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Project manager",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery.documentation",
+      "parent_id": "delivery",
+      "title": "Technical writing",
+      "scope": "Accurate documentation and handoff",
+      "representative_tasks": [
+        "Write verified user or developer documentation"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Technical writer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery.enterprise",
+      "parent_id": "delivery",
+      "title": "Enterprise systems",
+      "scope": "Business integrations and enterprise architecture",
+      "representative_tasks": [
+        "Design enterprise system integration"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Enterprise engineer",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "delivery.go-to-market",
+      "parent_id": "delivery",
+      "title": "Developer adoption",
+      "scope": "Evidence-based launch and community support",
+      "representative_tasks": [
+        "Prepare truthful developer launch materials"
+      ],
+      "lifecycle": [
+        "discovery",
+        "planning",
+        "design",
+        "implementation",
+        "verification",
+        "release",
+        "operation",
+        "maintenance",
+        "retirement"
+      ],
+      "priority": "future",
+      "risk": "moderate",
+      "review_expertise": "Developer advocate",
+      "dependencies": [],
+      "overlap_policy": "Use most specific domain; cross-cutting assurance applies conditionally; see catalog exclusions",
+      "maturity": "planned",
+      "source_basis": [
+        "S07",
+        "S08"
+      ]
+    }
+  ]
+}
