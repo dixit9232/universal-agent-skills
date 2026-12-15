@@ -34,4 +34,4 @@ Correct: implement a filter with derived results and explicit empty/error states
 
 Scoped UI behavior and state coverage, preserved contracts/security, applicable test and accessibility evidence, documented actual version and gaps. Required draft dependency present but unvalidated: acceptance stays HOLD until independent review and actual dependency qualification.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) are expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
