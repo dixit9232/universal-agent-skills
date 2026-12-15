@@ -2101,6 +2101,66 @@
       "confidence": "High for scoped documentary claim",
       "reuse": "Reference only; original analysis; rights review before further reuse",
       "evidence": "Primary documentation reviewed; actual wheel evidence recorded separately"
+    },
+    {
+      "id": "S176",
+      "organization": "crate-py/rpds",
+      "title": "Tagged Cargo manifest and exact direct native dependencies",
+      "url": "https://github.com/crate-py/rpds/blob/v2026.5.1/Cargo.toml",
+      "version": "Exact release/tag where shown; otherwise upstream current source",
+      "checked": "2026-12-15",
+      "claim": "Tagged source declares rpds 1.2.1, archery 1.2.2 and PyO3 0.28.3; build metadata not proof of binary composition.",
+      "confidence": "High for scoped source claim; binary composition unverified",
+      "reuse": "Reference only; no third-party code or license text copied",
+      "evidence": "Primary public release/source documentation; not legal clearance"
+    },
+    {
+      "id": "S177",
+      "organization": "crate-py/rpds",
+      "title": "Tagged Cargo lock",
+      "url": "https://github.com/crate-py/rpds/blob/v2026.5.1/Cargo.lock",
+      "version": "Exact release/tag where shown; otherwise upstream current source",
+      "checked": "2026-12-15",
+      "claim": "Source lock identifies additional Rust crates; target-specific compiled inclusion and notices remain unverified.",
+      "confidence": "High for scoped source claim; binary composition unverified",
+      "reuse": "Reference only; no third-party code or license text copied",
+      "evidence": "Primary public release/source documentation; not legal clearance"
+    },
+    {
+      "id": "S178",
+      "organization": "PyO3",
+      "title": "PyO3 0.28.3 published crate documentation",
+      "url": "https://docs.rs/crate/pyo3/0.28.3",
+      "version": "Exact release/tag where shown; otherwise upstream current source",
+      "checked": "2026-12-15",
+      "claim": "Exact crate version documents MIT or Apache-2.0 choice; actual wheel attribution not established.",
+      "confidence": "High for scoped source claim; binary composition unverified",
+      "reuse": "Reference only; no third-party code or license text copied",
+      "evidence": "Primary public release/source documentation; not legal clearance"
+    },
+    {
+      "id": "S179",
+      "organization": "ruamel.yaml.clib",
+      "title": "Version 0.2.15 release metadata",
+      "url": "https://pypi.org/project/ruamel.yaml.clib/0.2.15/",
+      "version": "Exact release/tag where shown; otherwise upstream current source",
+      "checked": "2026-12-15",
+      "claim": "Release describes native C implementation derived from libyaml; its Linux CPython 3.13 wheel digest matches prior CI. Exact upstream source revision not established.",
+      "confidence": "High for scoped source claim; binary composition unverified",
+      "reuse": "Reference only; no third-party code or license text copied",
+      "evidence": "Primary public release/source documentation; not legal clearance"
+    },
+    {
+      "id": "S180",
+      "organization": "libyaml",
+      "title": "Upstream license",
+      "url": "https://github.com/yaml/libyaml/blob/master/License",
+      "version": "Exact release/tag where shown; otherwise upstream current source",
+      "checked": "2026-12-15",
+      "claim": "Upstream current license is MIT-style with copyright preservation obligation; not evidence of exact embedded fork revision.",
+      "confidence": "High for scoped source claim; binary composition unverified",
+      "reuse": "Reference only; no third-party code or license text copied",
+      "evidence": "Primary public release/source documentation; not legal clearance"
     }
   ]
 }
