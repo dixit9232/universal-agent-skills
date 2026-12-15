@@ -34,4 +34,4 @@ Correct: plan a password-reset UI as existing contract inspection, safe state ch
 
 Plan has observable outcomes, exclusions, dependency-ready steps, acceptance-to-test mapping, authority boundaries, rollback where needed, open questions and next task. No claim that implementation, estimates or tests are verified without evidence.
 
-Source basis: [sources](references/SOURCES.md). Labeled evaluation cases: [cases](tests/cases.json); expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
