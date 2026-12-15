@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universal-agent-skills:metadata:0.1.0",
+  "title": "Universal Agent Skills metadata v0.1.0",
+  "description": "Project-specific skill.yaml; not Agent Skills frontmatter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "domain",
+    "title",
+    "activation",
+    "prerequisites",
+    "required_dependencies",
+    "conditional_dependencies",
+    "conflicts",
+    "permissions",
+    "risk",
+    "compatibility",
+    "sources",
+    "quality_gates",
+    "lifecycle"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 64
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+      "maxLength": 128
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signals",
+        "exclusions"
+      ],
+      "properties": {
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "required_dependencies": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "conditional_dependencies": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "when"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "when": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_read",
+        "workspace_write",
+        "network",
+        "process_execution",
+        "external_side_effects"
+      ],
+      "properties": {
+        "workspace_read": {
+          "enum": [
+            "none",
+            "approved-scope"
+          ]
+        },
+        "workspace_write": {
+          "enum": [
+            "none",
+            "requires-authorization"
+          ]
+        },
+        "network": {
+          "enum": [
+            "none",
+            "requires-authorization"
+          ]
+        },
+        "process_execution": {
+          "enum": [
+            "none",
+            "requires-authorization"
+          ]
+        },
+        "external_side_effects": {
+          "enum": [
+            "none",
+            "requires-authorization"
+          ]
+        }
+      }
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stacks",
+        "version_evidence",
+        "status"
+      ],
+      "properties": {
+        "stacks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "version_evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "documentation-verified",
+            "behavior-tested"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "url",
+          "version",
+          "checked",
+          "claim",
+          "reuse_status",
+          "license_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "version": {
+            "$ref": "#/$defs/text"
+          },
+          "checked": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "format": "date"
+          },
+          "claim": {
+            "$ref": "#/$defs/text"
+          },
+          "reuse_status": {
+            "enum": [
+              "original",
+              "reference-only",
+              "permission-verified",
+              "unverified"
+            ]
+          },
+          "license_note": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "criterion",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{0,63}$"
+          },
+          "criterion": {
+            "$ref": "#/$defs/text"
+          },
+          "verification": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "owner_role",
+        "evidence",
+        "deprecation"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "validated",
+            "deprecated"
+          ]
+        },
+        "owner_role": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "deprecation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "reason",
+                "replacement_id"
+              ],
+              "properties": {
+                "reason": {
+                  "$ref": "#/$defs/text"
+                },
+                "replacement_id": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/id"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "reviewed",
+                  "validated"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "status": {
+                "const": "deprecated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "deprecation": {
+                "type": "object"
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "deprecation": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
