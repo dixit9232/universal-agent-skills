@@ -2185,6 +2185,42 @@
       "confidence": "High for documented behavior; repository settings not inspected",
       "reuse": "Reference only",
       "evidence": "Primary documentation; no release action performed"
+    },
+    {
+      "id": "S183",
+      "organization": "GitHub",
+      "title": "Managing labels",
+      "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Labels can categorize GitHub issues and pull requests; no project labels created.",
+      "confidence": "High for scoped documentary guidance; repository settings not inferred",
+      "reuse": "Reference only",
+      "evidence": "Public primary-source documentation; maintainer process only"
+    },
+    {
+      "id": "S184",
+      "organization": "GitHub",
+      "title": "Configuring private vulnerability reporting",
+      "url": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Private reporting is conditional on repository configuration; setting not inspected or changed.",
+      "confidence": "High for scoped documentary guidance; repository settings not inferred",
+      "reuse": "Reference only",
+      "evidence": "Public primary-source documentation; maintainer process only"
+    },
+    {
+      "id": "S185",
+      "organization": "GitHub",
+      "title": "Dependency review",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Review dependency changes for security impact; no new action or automatic upgrade implemented.",
+      "confidence": "High for scoped documentary guidance; repository settings not inferred",
+      "reuse": "Reference only",
+      "evidence": "Public primary-source documentation; maintainer process only"
     }
   ]
 }
