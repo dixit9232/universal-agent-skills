@@ -31,3 +31,7 @@ See [context marker probe and explicit selection preflight](docs/phase06-diagnos
 ## Phase 08 compatibility and lifecycle
 
 See [host evidence](docs/phase08-compatibility.md) and [manual lifecycle](docs/phase08-lifecycle.md). No host is certified; all 12 skills remain drafts. Use the isolated educational fixture only for disposable compatibility tests, not a production install.
+
+## Phase 09 security and evaluation
+
+See [internal QA report](docs/phase09-verification.md) and [behavioral evaluation protocol](docs/phase09-evaluation.md). Structural tests do not establish host effectiveness or release security. All canonical skills remain drafts.
