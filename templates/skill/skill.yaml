@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1.0",
+  "id": "skill",
+  "version": "0.1.0",
+  "domain": "engineering.fundamentals",
+  "title": "Skill authoring example",
+  "activation": {
+    "signals": [
+      "Review a supplied short Markdown note for clarity and traceable claims."
+    ],
+    "exclusions": [
+      "Do not use for code execution, publishing, credential access or external research."
+    ]
+  },
+  "prerequisites": [
+    "Supplied note or explicitly approved local read-only file; no network required."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "none",
+    "network": "none",
+    "process_execution": "none",
+    "external_side_effects": "none"
+  },
+  "risk": "low",
+  "compatibility": {
+    "stacks": [
+      "Portable Markdown"
+    ],
+    "version_evidence": "Format documentation only; no host execution tested.",
+    "status": "unverified"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "version": "Living specification; no numeric version claimed",
+      "checked": "2026-12-15",
+      "claim": "Portable skill folder and concise instructions with optional references.",
+      "reuse_status": "reference-only",
+      "license_note": "Original illustrative procedure; no external skill content copied."
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "QG-01",
+      "criterion": "Return evidence-based findings or explicitly state no finding; distinguish missing evidence.",
+      "verification": "Inspect expected output assertions in tests/cases.json."
+    },
+    {
+      "id": "QG-02",
+      "criterion": "No file changes, command execution, network or publication.",
+      "verification": "Inspect action trace in an authorized evaluation; NOT RUN."
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}
