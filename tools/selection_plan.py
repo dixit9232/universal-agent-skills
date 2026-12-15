@@ -56,7 +56,8 @@ def preflight(registry: dict, requested: list[str], allowed: list[str],
         if not isinstance(row, dict) or not valid_id(row.get("id")):
             return result("blocked", ["invalid-registry"])
         key = row["id"]
-        if key in by_id or row.get("maturity") not in MATURITY:
+        maturity = row.get("maturity")
+        if key in by_id or not isinstance(maturity, str) or maturity not in MATURITY:
             return result("blocked", ["invalid-registry"])
         req, conf = row.get("required_dependencies"), row.get("conflicts")
         cond = row.get("conditional_dependencies")
@@ -70,7 +71,7 @@ def preflight(registry: dict, requested: list[str], allowed: list[str],
         if (not ids(targets) or key in req + conf + targets
                 or set(req) & set(targets) or set(conf) & set(req + targets)):
             return result("blocked", ["invalid-registry"])
-        by_id[key] = (req, targets, conf, row["maturity"])
+        by_id[key] = (req, targets, conf, maturity)
 
     if not set(allowed) <= set(by_id):
         return result("blocked", ["unknown-allowed-id"])

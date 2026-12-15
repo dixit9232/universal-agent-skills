@@ -175,6 +175,11 @@ class SelectionTests(unittest.TestCase):
                       registry(record("a", ["../secret"])), registry(record("a", conflicts=["a"]))):
             self.assertEqual(preflight(value, ["a"], ["a"])["status"], "blocked")
 
+    def test_malformed_maturity_fails_closed(self):
+        for maturity in ([], {}, None, "planned"):
+            value = registry(record("a", maturity=maturity))
+            self.assertIn("invalid-registry", preflight(value, ["a"], ["a"])["reasons"])
+
     def test_unused_conditional(self):
         value = registry(record("a", conditional=["b"]), record("b"), record("c"))
         self.assertIn("unused-conditional", preflight(value, ["c"], ["a", "b", "c"],
