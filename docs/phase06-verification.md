@@ -24,13 +24,13 @@ Initial candidate 46c180967f9b42b88b48deba0de725221e2cdb81, [run 49515167350](ht
 | Runner | Job | Status at checkpoint | Test runtime |
 |---|---|---|---|
 | windows-latest | 152440151203 | 92 passed, 1 skipped (93) | 17.769 s |
-| macos-latest | 152440151690 | QUEUED; no pass claimed | — |
+| macos-latest | 152440151690 | SUCCESS at CI job level; exact test totals not retrieved | — |
 | ubuntu-latest | 152440151766 | 93 passed, 0 skipped (93) | 10.149 s |
 
-185 passes, 1 expected skips, zero failures on 2 completed verified jobs; macos-latest queued; full exact-candidate matrix not yet verified.
+Reconciliation (2026-12-15): GitHub Actions jobs endpoint confirms all three exact-candidate jobs completed SUCCESS, including the macOS automated tests step. Earlier Linux/Windows logs account for 185 passes and one expected skip; exact macOS test totals and runtime were not retrieved in this reconciliation.
 
 Completed successful refined jobs report 12/12 explicit-ID cases exact and TP=16 FP=0 FN=0 per run, twelve canonical drafts and zero warnings, style/syntax, compile, dependency install/check and registry consistency. Explicit-ID fixture set precision=16/(16+0)=100%, recall=16/(16+0)=100%; includes six blocked and six permitted cases. This is controlled dependency-plan set accuracy, not prompt intent accuracy, host activation or actual agent behavior. Do not pool duplicated platform runs as unique cases. Native discovery comparison, latency/context-budget benchmark and actual independent review NOT RUN. No target project contents were read in the marker fixtures.
 
 ## Acceptance and next work
 
-P15/P16 research and constrained diagnostics candidate delivered. Full FR-018/019 deferred by evidence gate; formal G06 HOLD, G03/G04/G05 HOLD and all seven mandatory dependency edges unvalidated. 12 drafts, 170 behavioral cases NOT RUN, secure-coding specialist review NOT RUN. No live host evaluation, security clearance, release or deployment. FR-020 workflow/policy engine and FR-021/022 packaging/installer remain optional and deferred; evaluate Phase 07 only against actual measured need. Reconcile pending CI, conduct independent P20–P22 evaluation and audit before promotion. Documentation checkpoint uses skip-ci; results attach to exact executable commits.
+P15/P16 research and constrained diagnostics candidate delivered. Full FR-018/019 deferred by evidence gate; formal G06 HOLD, G03/G04/G05 HOLD and all seven mandatory dependency edges unvalidated. 12 drafts, 170 behavioral cases NOT RUN, secure-coding specialist review NOT RUN. No live host evaluation, security clearance, release or deployment. FR-020 workflow/policy engine and FR-021/022 packaging/installer remain optional and deferred; evaluate Phase 07 only against actual measured need. Refined CI job-level reconciliation complete; conduct independent P20–P22 evaluation and audit before promotion. Documentation checkpoint uses skip-ci; results attach to exact executable commits.
