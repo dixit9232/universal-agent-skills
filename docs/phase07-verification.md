@@ -18,7 +18,7 @@ Read-only inspection of workflow catalog blob 196d5dbf966cc387c0ffd52c878cdf20c5
 
 ## Changes
 
-- tests/phase04/test_workflows.py: reuse schema and static assertions, add bounded topological elimination across workflow IDs; six new test methods cover acyclic cross-workflow ordering, cyclic dependency, self/missing workflow reference, duplicate workflow ID, duplicate stage ID and self/forward/missing stage references. These tests are contributor regression checks, not a runtime validator/planner or execution authorization. Original four methods retained (ten total workflow methods; 99 total expected suite methods, pending exact CI).
+- tests/phase04/test_workflows.py: reuse schema and static assertions, add bounded topological elimination across workflow IDs; six new test methods cover acyclic cross-workflow ordering, cyclic dependency, self/missing workflow reference, duplicate workflow ID, duplicate stage ID and self/forward/missing stage references. These tests are contributor regression checks, not a runtime validator/planner or execution authorization. Original four methods retained (ten total workflow methods; 99 total suite methods, verified by exact CI).
 - ADR 0010 documents FR-020 deferral, reasoning and evidence-based reversal criteria. No catalog, schema, skill, registry, production tooling, dependency or CI configuration changes.
 - Source ledger, ADR index and project-state updated.
 
@@ -37,6 +37,16 @@ These are proposed walkthroughs, not scored behavioral results and not additions
 
 ## Gates and next work
 
-FR-020 MAY/future is deferred by ADR 0010; full T-F020 NOT RUN. G07 documented disposition candidate; independent acceptance HOLD. All prior G03–G06, specialist security review, 0/170 executed skill behavioral cases, 0/7 validated required relationships, native host compatibility and release gates remain open. No engine, installer, release or deployment. Next: reconcile exact Phase 07 CI; establish P18/P19 host-specific documentary and authorized native/manual evidence, starting with Codex, and obtain P20–P22 independent audit/evaluations before release. No mandatory runtime or paid service introduced.
+FR-020 MAY/future is deferred by ADR 0010; full T-F020 NOT RUN. G07 documented disposition candidate; independent acceptance HOLD. All prior G03–G06, specialist security review, 0/170 executed skill behavioral cases, 0/7 validated required relationships, native host compatibility and release gates remain open. No engine, installer, release or deployment. Next: exact Phase 07 CI reconciled; establish P18/P19 host-specific documentary and authorized native/manual evidence, starting with Codex, and obtain P20–P22 independent audit/evaluations before release. No mandatory runtime or paid service introduced.
 
-Phase 07 CI: NOT YET VERIFIED at this document checkpoint; exact commit evidence must be recorded separately.
+## Exact-candidate CI reconciliation
+
+Verified 2026-12-15 against candidate `20a443640ed3786f280cdb2bb4f2f06c09d03b04`, [run 49517062740](https://github.com/dixit9232/universal-agent-skills/actions/runs/49517062740). All three jobs and automated test steps completed SUCCESS. Raw logs confirm:
+
+| Runner | Job | Results | Test runtime |
+|---|---|---|---|
+| ubuntu-latest | 152446382462 | 99 passed, 0 skipped | 8.787 s |
+| macos-latest | 152446381827 | 98 passed, 1 skipped | 10.844 s |
+| windows-latest | 152446382436 | 98 passed, 1 skipped | 8.733 s |
+
+Total: 295 passes, two expected skips, zero failures out of 297 scheduled executions. Both skips are `test_case_collision` on case-insensitive filesystems. All six new regression methods passed on every runner (18 executions). Each runner reports 12 canonical skills, zero warnings, 12/12 exact explicit-plan fixtures (TP=16 FP=0 FN=0), successful style/syntax, dependency checks, compile and registry consistency. Git compare against Phase 06 handoff confirms seven changed paths limited to documentation, source ledger and workflow tests, with no canonical package, catalog, registry, dependency or production tool changes. This is structural verification, not independent audit, live behavioral evaluation or runtime permission enforcement. G07 HOLD and T-F020 NOT RUN remain. Documentation-only reconciliation uses skip-ci; evidence attaches to the exact tested candidate.
