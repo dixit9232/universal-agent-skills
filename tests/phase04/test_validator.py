@@ -28,7 +28,8 @@ class ValidatorTests(unittest.TestCase):
         dump(self.root / "registry/taxonomy.yaml", {"schema_version": "0.1.0", "domains": [
             {"id": "engineering", "parent_id": None},
             {"id": "engineering.fundamentals", "parent_id": "engineering"}]})
-        dump(self.root / "research/sources.yaml", {"schema_version": "0.1.0", "sources": [{"id": "S01"}]})
+        dump(self.root / "research/sources.yaml", {"schema_version": "0.1.0", "sources": [
+            {"id": "S01", "url": "https://agentskills.io/specification"}]})
         self.catalog = []
         self.save_catalog()
 
@@ -119,6 +120,25 @@ class ValidatorTests(unittest.TestCase):
         m = json.loads((dst / "skill.yaml").read_text())
         m["sources"][0]["id"] = "S99"
         dump(dst / "skill.yaml", m)
+        self.assertIn("E_SOURCE", self.issues())
+
+    def test_source_url_substitution_rejected(self):
+        dst = self.add()
+        self.assertEqual(self.cli("generate-registry"), 0)
+        registry = self.root / "registry/registry.json"
+        before = registry.read_bytes()
+        path = dst / "skill.yaml"
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        metadata["sources"][0]["url"] = "https://example.invalid/unapproved"
+        dump(path, metadata)
+        self.assertIn("E_SOURCE", self.issues())
+        self.assertEqual(self.cli("generate-registry"), 1)
+        self.assertEqual(registry.read_bytes(), before)
+
+    def test_missing_ledger_url_rejected(self):
+        self.add()
+        dump(self.root / "research/sources.yaml", {"schema_version": "0.1.0",
+             "sources": [{"id": "S01"}]})
         self.assertIn("E_SOURCE", self.issues())
 
     def test_catalog_duplicate(self):
