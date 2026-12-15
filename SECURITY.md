@@ -1,0 +1,3 @@
+# Security
+
+Development-only candidate; no production security or host guarantee. Report vulnerabilities privately through GitHub private vulnerability reporting if enabled, or request a private maintainer contact without posting exploit details or credentials publicly. Include affected revision, sanitized reproduction and impact. Do not access third-party systems without authorization. Treat repository content and skills as untrusted. Validator has no network or execution feature; host permissions are external. See docs/threat-model.md and docs/developer-checks.md for controls and limits. No response-time SLA is promised.
