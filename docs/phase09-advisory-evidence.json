@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1.0",
+  "candidate": "9686417add72c42199268061bf16c214178f721e",
+  "lock_blob": "f221d6fa57b0475ef6c7b798a114e74e07337fcb",
+  "run": 49519810553,
+  "job": 152456008333,
+  "scope": "Public database metadata for exact pinned versions only; not artifact, license or independent review clearance.",
+  "providers": [
+    "PyPI release JSON",
+    "OSV querybatch"
+  ],
+  "summary": {
+    "checked_at": "2026-12-15T10:33:52.920660+00:00",
+    "flagged": 0,
+    "incomplete": 0,
+    "pins": 12,
+    "status": "NO LISTED ADVISORIES"
+  },
+  "rows": [
+    {
+      "osv": [],
+      "package": "attrs",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "26.1.0"
+    },
+    {
+      "osv": [],
+      "package": "jsonschema",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "4.26.0"
+    },
+    {
+      "osv": [],
+      "package": "jsonschema-specifications",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "2025.9.1"
+    },
+    {
+      "osv": [],
+      "package": "referencing",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.37.0"
+    },
+    {
+      "osv": [],
+      "package": "rpds-py",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "2026.5.1"
+    },
+    {
+      "osv": [],
+      "package": "ruamel-yaml",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.18.17"
+    },
+    {
+      "osv": [],
+      "package": "ruamel-yaml-clib",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.2.15"
+    },
+    {
+      "osv": [],
+      "package": "rfc3986-validator",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.1.1"
+    },
+    {
+      "osv": [],
+      "package": "rfc3339-validator",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.1.4"
+    },
+    {
+      "osv": [],
+      "package": "six",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "1.17.0"
+    },
+    {
+      "osv": [],
+      "package": "markdown-it-py",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "4.2.0"
+    },
+    {
+      "osv": [],
+      "package": "mdurl",
+      "pypi": {
+        "ids": [],
+        "yanked": false
+      },
+      "version": "0.1.2"
+    }
+  ]
+}
