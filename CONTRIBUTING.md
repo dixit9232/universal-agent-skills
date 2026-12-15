@@ -1,0 +1,3 @@
+# Contributing
+
+Open or select a scoped issue. Check catalog scope and dependencies; research primary sources and record provenance. Use the template as an educational example, replace it with task-specific evidence, and add activation/exclusion and outcome fixtures. Mark canonical skills draft, align catalog maturity, run documented local checks, and submit a small reviewable diff (maximum three skills). Independent review and applicable executed checks are required before validation or release. Keep user data and secrets out of fixtures. Preserve stable IDs; migrations and deprecation require evidence. Contributions must be original or have documented reuse permission compatible with the project's intended Apache-2.0 license; do not import unlicensed content.
