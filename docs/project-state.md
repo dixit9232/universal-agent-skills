@@ -38,7 +38,7 @@
 
 - Phase 10 preparation: P23/P24 bounded documentation, NO-GO snapshot, release checklist and plan, quickstart and troubleshooting. Two source records S181–S182 (182 total). Three new structural methods (132 total); exact candidate 8428fe44127d5d18044ed2a52a70a998b31de881, CI 49523849964 all three SUCCESS: Ubuntu 132 PASS (20.622 s), Windows 131 PASS/1 expected skip (23.813 s), macOS 131 PASS/1 expected skip (23.423 s); 394 passes, two skips, zero failures across 396 scheduled. Zero approved release skills; no tag, archive, publication or deployment. Prior Phase 09 native execution and independent gates remain BLOCKED/HOLD. See docs/phase10-verification.md.
 
-- Phase 11: P25/P26 preparation only; launch claims and draft copy, historical reproducible structural demo, and maintenance/triage guidance. Initial GitHub searches returned 0 open issues/PRs. Sources S183–S185 (185 total). Existing link test extended, 132 methods unchanged; exact new CI pending. No native demo, launch, publication or repository settings changed. See docs/phase11-verification.md.
+- Phase 11: P25/P26 preparation only; launch claims and draft copy, historical reproducible structural demo, and maintenance/triage guidance. Initial GitHub searches returned 0 open issues/PRs. Sources S183–S185 (185 total). Existing link test extended, 132 methods unchanged; exact candidate 9099f0d225b6f2a1be23d7fc98dcc4abdf2e1296, CI 49525294968: validate (ubuntu-latest) job 152475158063: in_progress; validate (windows-latest) job 152475158763: in_progress; validate (macos-latest) job 152475158824: in_progress. No native demo, launch, publication or repository settings changed. See docs/phase11-verification.md.
 
 ## Skill status
 
