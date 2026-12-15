@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 06 — optional diagnostics candidate; full context/routing deferred; acceptance HOLD  
+**Milestone:** Phase 07 — advisory workflow verification candidate; FR-020 deferred; acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -19,7 +19,8 @@
 - Phase 05 Batch C: candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848; Linux 63 PASS, Windows 62 PASS + one skip, macOS canceled after Batch D push. Handoff f6452b4e4cf744a045bfa3e88f73842f07ff8134. Exact macOS result not passed.
 - Phase 05 Batch D: candidate aa12e14afc30362851412fc6bdf6a3c155db3325, CI 49513392752 now completed three-platform SUCCESS: 211 passes, 2 expected skips, zero failures (213 scheduled). Exact macOS job 152433706270 PASS (70/71 with 1 expected skip). Handoff 687e194e0fba3ea6a83fdd5f4841d6aabee8368d.
 
-- Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: All three exact-candidate jobs now report SUCCESS (including macOS job 152440151690); 185 passes and one expected skip previously verified from Linux/Windows logs. macOS individual test totals not independently retrieved in this reconciliation. Documentation-only checkpoint follows.
+- Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: All three exact-candidate jobs SUCCESS: 277 passes, two expected skips, zero failures (279 scheduled); macOS job 152440151690 log retrieved during Phase 07, 92 passed and one skip in 15.715 s. Handoff bb5ccd645ddd4846d60d7e1890f3895ac71adbc2.
+- Phase 07: test change 96d208a4425a18ccc1e85b53e8afd539a806bbaf; evidence/ADR/source records S152–S154 (154 total). Final exact-candidate CI pending at this ledger checkpoint; no new result claimed.
 
 ## Skill status
 
@@ -78,11 +79,14 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Phase 06 P15/P16 research and optional diagnostics | Implemented; full FR-018/019 deferred |
 | Phase 06 initial CI | PASS: 274 passes, 2 skips, zero failures |
 | Phase 06 refined windows-latest | PASS: 92 passed, 1 skipped (93) |
-| Phase 06 refined macos-latest | PASS at CI job level; individual test totals not retrieved |
+| Phase 06 refined macos-latest | PASS: 92 passed, 1 skipped (93) |
 | Phase 06 refined ubuntu-latest | PASS: 93 passed, 0 skipped (93) |
 | Explicit-ID plan fixtures | 12/12 exact on completed runs; TP=16 FP=0 FN=0; not native routing precision |
 | Native intent comparison, performance/context benchmark | NOT RUN |
 | G06 independent acceptance | HOLD; full context/routing deferred |
+| Phase 07 P17 disposition | Internal candidate: FR-020 deferred; six additional static regression methods |
+| Phase 07 exact-candidate CI | NOT YET VERIFIED |
+| G07 independent acceptance | HOLD; T-F020 runtime NOT RUN |
 | Validated dependency closure | HOLD |
 | Live behavioral evaluations | NOT RUN 0/170 |
 | Independent G03/G04/G05 audit | NOT RUN |
@@ -94,11 +98,13 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 
 **G05/G06 HOLD:** MVP authoring complete and constrained diagnostics candidate implemented; neither independently accepted nor release-ready. Full FR-018/019 deferred. Phase 06 adds seven source records (151 total), two opt-in local tools, two output schemas, 12 explicit-ID fixtures and 22 test methods (93 total); all 12 packages, catalog and registry unchanged. See docs/phase06-verification.md. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
 
+**G07 HOLD:** twelve advisory workflow records / 43 stages unchanged. Static inspection passed; a cross-workflow cycle coverage gap was addressed in contributor tests only. No workflow engine or policy execution, no production tooling changes. See docs/phase07-verification.md and ADR 0010. Six new methods bring the expected total to 99; execution evidence pending. All 12 draft packages and seven required edges unchanged.
+
 ## Decisions and next smallest deliverable
 
 P15/P16 handbook and source review establish no measured native skill-selection deficiency. ADR 0007 retains deferral of full FR-018/019; ADR 0009 adds bounded FR-017 contributor diagnostics only. Context marker probe reads no project file content and collects no versions/commands/Git state; explicit selection preflight does not interpret prompts, auto-activate or grant execution. No paid service, new dependency, host hook, automatic scanner or runtime. CI concurrency keyed by commit to preserve evidence. Refined candidate fixes malformed maturity handling. Native/manual fallback retained.
 
-Refined CI job-level reconciliation COMPLETE (all three platforms SUCCESS). Obtain independent G03/G04/G05/G06 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection require measured gap and independent ADR review. Evaluate Phase 07 FR-020 only if orchestration gap demonstrated; no speculative workflow executor. Host compatibility and lifecycle P18/P19 require actual evidence and approval. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
+Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 remains deferred under ADR 0010; reconcile Phase 07 CI first. Next eligible bounded research: P18/P19 host compatibility/lifecycle starting with Codex, separately record documentary, installation and behavior evidence; no speculative adapter or installer. Obtain independent G03–G07 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection or workflow planner require measured gap, dependency disposition and independent ADR review. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
 
 ## Continuity
 
