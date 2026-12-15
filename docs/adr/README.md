@@ -9,3 +9,5 @@ Decisions selected for Phase 03 design only. No dependencies installed and no pu
 - [0005-trust-and-permissions](0005-trust-and-permissions.md)
 - [0006-versioning-and-lifecycle](0006-versioning-and-lifecycle.md)
 - [0007-defer-orchestration](0007-defer-orchestration.md)
+
+- [0008-python-local-validator](0008-python-local-validator.md) — supersedes 0003 toolchain; Phase 04 candidate.
