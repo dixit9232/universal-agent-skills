@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": "5b2ed2b33977823f8e3f9e125112ddc025d92f71",
+  "current_version": "0.0.1-dev",
+  "target_version": "0.1.0",
+  "decision": "NO-GO",
+  "scope": "Maintainer snapshot, not an authorization or executable publication gate.",
+  "release_skill_ids": [],
+  "publication_authorized": false,
+  "checks": [
+    {
+      "id": "G03-G08",
+      "requirement": "Independent architecture, structural, skill and host review",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md"
+    },
+    {
+      "id": "G09",
+      "requirement": "Independent security and applicable specialist review",
+      "status": "HOLD",
+      "evidence": "phase09-qualification.md"
+    },
+    {
+      "id": "FR-012",
+      "requirement": "Live behavioral evaluations (0/170; 0/483 proposed runs)",
+      "status": "NOT RUN",
+      "evidence": "phase09-behavior-readiness.md"
+    },
+    {
+      "id": "FR-004",
+      "requirement": "Mandatory dependency acceptance (0/7)",
+      "status": "HOLD",
+      "evidence": "project-state.md"
+    },
+    {
+      "id": "FR-013",
+      "requirement": "Native host qualification (0 certified)",
+      "status": "NOT RUN",
+      "evidence": "phase08-compatibility.md"
+    },
+    {
+      "id": "FR-014",
+      "requirement": "Validated release skill scope (0/12) and reviewed source rights",
+      "status": "HOLD",
+      "evidence": "project-state.md"
+    },
+    {
+      "id": "NFR-005-A",
+      "requirement": "Public advisory queries and observed exact wheel digests",
+      "status": "SCOPED PASS",
+      "evidence": "phase09-qualification.md"
+    },
+    {
+      "id": "NFR-005-B",
+      "requirement": "Independent authenticity, native notices and redistribution clearance",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md"
+    },
+    {
+      "id": "FR-015",
+      "requirement": "Documentation and clean checkout verification",
+      "status": "PENDING",
+      "evidence": "phase10-verification.md"
+    },
+    {
+      "id": "FR-016",
+      "requirement": "Mandatory requirement traceability and final independent release decision",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md"
+    },
+    {
+      "id": "PKG",
+      "requirement": "Reviewed nonempty package allowlist, archive and recovery verification",
+      "status": "NOT RUN",
+      "evidence": "phase10-release-plan.md"
+    },
+    {
+      "id": "PUB",
+      "requirement": "Explicit authorization for actual publication",
+      "status": "HOLD",
+      "evidence": "phase10-release-plan.md"
+    }
+  ]
+}
