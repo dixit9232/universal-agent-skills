@@ -1,0 +1,11 @@
+# Developer checks
+
+Prerequisites: trusted local checkout, Python 3.13 and pinned dependencies in requirements.lock. Use isolated virtualenv. No dependency downloads during validation; first-time offline setup requires verified wheelhouse. Package lock pins versions, not hashes; platform wheels and dependency security still need qualification. Commands:
+```sh
+python -m compileall -q tools tests/phase04
+python -m tools.uas validate
+python -m unittest discover -s tests/phase04 -p "test_*.py" -v
+python -m tools.uas generate-registry
+python -m tools.uas check-registry
+```
+Use `python -m tools.uas validate --root /absolute/trusted/checkout` for a separate trusted checkout. Exit 0 success, 1 invalid content or stale registry, 2 usage/I/O/internal. Errors are sanitized relative diagnostics; warning W_LENGTH does not fail. Only explicit generate-registry writes registry/registry.json; no canonical files changed. Check-only compares bytes. Safe parsing rejects tags, anchors, aliases, duplicate keys, multiple docs, merges and excessive nesting. Path checks reject traversal, links, hardlinks, Windows device names and case collisions. A concurrently hostile filesystem is out of scope; do not run in an untrusted writable root. Static inline Markdown links checked; reference-style links, complex Markdown parsing and external URL availability are not fully covered. No host execution, remote schema retrieval, script execution or actual release verification. Manual review required for source truth, license/rights, activation, behavior and real authorization. Platform tests and upstream skills-ref execution require actual access. See current verification report for executed checks.
