@@ -1,0 +1,30 @@
+name: Dependency artifact qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dependency-artifacts.yml'
+      - 'tools/dependency_artifacts.py'
+      - 'requirements.lock'
+permissions:
+  contents: read
+jobs:
+  artifacts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.13'
+      - name: Offline artifact inspection tests
+        run: python -m unittest discover -s tests/phase04 -p test_dependency_artifacts.py -v
+      - name: Inspect downloaded wheels and verify offline hash installation
+        run: python -m tools.dependency_artifacts --qualify
