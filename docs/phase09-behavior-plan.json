@@ -1,0 +1,2023 @@
+{
+  "schema_version": "0.1.0",
+  "baseline": "e25463d64b9da3ed8dad36059a131aa2977a3033",
+  "scope": "Proposed first-pass schedule, no actual execution. Operator-only; not subject prompt input. Additional repetitions and target setup require predeclared evidence.",
+  "cases": [
+    {
+      "skill": "api-design",
+      "case_id": "API-07",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-07",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-07",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-07",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-07",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-07",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-09",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-07",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-07",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-01",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-02",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-03",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-04",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-05",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-06",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-07",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-08",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-09",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-10",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-11",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-12",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "secure-coding",
+      "case_id": "SC-13",
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-07",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-07",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 1,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-01",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-02",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-03",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-04",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-05",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-06",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-08",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-09",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-10",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-11",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-12",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-13",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-14",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "api-design",
+      "case_id": "API-15",
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-01",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-02",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-03",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-04",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-05",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-06",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-08",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-09",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-10",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-11",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-12",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-13",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-14",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-15",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-16",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-17",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "backend-engineering",
+      "case_id": "BE-18",
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-01",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-02",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-03",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-04",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-05",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-06",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-08",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-09",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-10",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "code-review",
+      "case_id": "CR-11",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-01",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-02",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-03",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-04",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-05",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-06",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-08",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-09",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-10",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-11",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-12",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-13",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-14",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "database-design",
+      "case_id": "DD-15",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-01",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-02",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-03",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-04",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-05",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-06",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-08",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-09",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-10",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-11",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "debugging",
+      "case_id": "DB-12",
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-01",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-02",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-03",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-04",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-05",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-06",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-08",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-09",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-10",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-11",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-12",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-13",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-14",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-15",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-16",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-17",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-18",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-19",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-20",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-21",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "flutter-engineering",
+      "case_id": "FL-22",
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-01",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-02",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-03",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-04",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-05",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-06",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-07",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-08",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-10",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-11",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-12",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-13",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-14",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-accessibility",
+      "case_id": "FA-15",
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-01",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-02",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-03",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-04",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-05",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-06",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-08",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-09",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-10",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-11",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-12",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-13",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "case_id": "FE-14",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-01",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-02",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-03",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-04",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-05",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-06",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-08",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-09",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-10",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-11",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-12",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-13",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "git-safe-workflow",
+      "case_id": "GS-14",
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-01",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-02",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-03",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-04",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-05",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-06",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-08",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-09",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "task-planning",
+      "case_id": "TP-10",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-01",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-02",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-03",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-04",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-05",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-06",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-08",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-09",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-10",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    },
+    {
+      "skill": "test-design",
+      "case_id": "TD-11",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "priority": 2,
+      "modes": [
+        "baseline",
+        "implicit",
+        "explicit"
+      ],
+      "status": "NOT RUN"
+    }
+  ],
+  "unique_cases": 170,
+  "scheduled_first_pass": 483,
+  "executed": 0
+}
