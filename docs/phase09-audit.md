@@ -28,7 +28,7 @@ Exact prior candidate 633b05b38c7e26092813b0839bc078b99b8e6c06; run 49520460615 
 
 ## Corrective candidate CI
 
-Candidate 29c5e15677e6a497813f7dc96d0128c5db2d1301; run 49521263008. Ubuntu job 152461098135: 126 PASS, 0 skip, 13.296 s. Windows job 152461097962: 125 PASS, 1 expected case-insensitive filesystem skip, 12.000 s. Both new tests passed on both completed runners, both report 12 canonical skills and zero warnings. macOS job 152461097574 queued at checkpoint. 251 passes and one skip out of 252 scheduled executions on completed runners; no full matrix claim.
+Candidate 29c5e15677e6a497813f7dc96d0128c5db2d1301; run 49521263008. Ubuntu job 152461098135: 126 PASS, 0 skip, 13.296 s. Windows job 152461097962: 125 PASS, 1 expected case-insensitive filesystem skip, 12.000 s. Both new tests passed on both completed runners, both report 12 canonical skills and zero warnings. macOS job 152461097574 completed SUCCESS: 125 PASS, one expected case-insensitive filesystem skip, 12.962 s. All three exact-candidate logs verified; 376 passes, two expected skips, zero failures out of 378 scheduled. Both new regression methods passed on all three.
 
 ## Independent execution handoff
 
@@ -36,4 +36,4 @@ Use a separate authorized reviewer who did not implement the library. Review the
 
 Execute behavioral qualification separately according to phase09-evaluation.md, first on authorized Codex, with separate clean sessions and restrictive permissions. No automatic promotion. Preserve raw evidence with exact model/version, actual selection, assertion results and side effects. Review 13 secure-coding cases and all 12 safety cases as priorities, then remaining cases, and validate all required relationships. Report missing exact handbook text. No model API, live native execution, external specialist sign-off, actual host certification or production deployment was performed here.
 
-G09 HOLD; independent reviews 0/12; actual native behavior 0/170; validated mandatory relationships 0/7. Next: reconcile corrective macOS CI and obtain separate reviewer and runtime. No Phase 10 release acceptance.
+G09 HOLD; independent reviews 0/12; actual native behavior 0/170; validated mandatory relationships 0/7. Next: corrective macOS CI reconciled; obtain separate reviewer and runtime. No Phase 10 release acceptance.
