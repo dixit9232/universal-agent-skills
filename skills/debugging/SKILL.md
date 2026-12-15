@@ -36,4 +36,4 @@ Identify expected/observed behavior, revision, environment, input, frequency, re
 
 Provide reproduction status, confirmed cause or explicit hypothesis, evidence, bounded fix/recommendation, test outcomes and remaining risks. No invented files, metrics, successful execution or unsupported runtime claims.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) contain expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
