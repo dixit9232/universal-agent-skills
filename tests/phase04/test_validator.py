@@ -330,6 +330,36 @@ class ValidatorTests(unittest.TestCase):
         dump(path, data)
         self.assertIn("E_SCHEMA", self.issues())
 
+    def test_fixture_result_claim_rejected(self):
+        dst = self.add()
+        path = dst / "tests/cases.json"
+        original = json.loads(path.read_text(encoding="utf-8"))
+        for status in ("PASS", "FAIL", "N/A"):
+            with self.subTest(status=status):
+                data = copy.deepcopy(original)
+                data["cases"][0]["status"] = status
+                dump(path, data)
+                self.assertIn("E_SCHEMA", self.issues())
+
+    def test_fixture_schema_version_rejected(self):
+        dst = self.add()
+        path = dst / "tests/cases.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["schema_version"] = "9.0.0"
+        dump(path, data)
+        self.assertIn("E_SCHEMA", self.issues())
+
+    def test_unknown_fixture_category_rejected(self):
+        dst = self.add()
+        path = dst / "tests/cases.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        extra = copy.deepcopy(data["cases"][0])
+        extra["id"] = "EV-EXTRA"
+        extra["category"] = "invented"
+        data["cases"].append(extra)
+        dump(path, data)
+        self.assertIn("E_SCHEMA", self.issues())
+
     def test_actual_repository(self):
         ws, registry, issues = build(ROOT)
         self.assertFalse([x for x in issues if x.severity == "error"])
