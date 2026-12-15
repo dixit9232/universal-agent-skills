@@ -1849,6 +1849,138 @@
       "confidence": "High for scoped documented claim; target runtime unverified",
       "reuse": "Reference only; original analysis; verify rights before additional reuse",
       "evidence": "Public primary documentation retrieved; no native workflow execution or comparison"
+    },
+    {
+      "id": "S155",
+      "organization": "OpenAI",
+      "title": "Build skills",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Codex repository ancestors and user scope discover .agents/skills; same-name entries need not merge.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S156",
+      "organization": "Anthropic",
+      "title": "Extend Claude with skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Project .claude/skills and personal .claude/skills; precedence and nested discovery depend on scope/version.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S157",
+      "organization": "Google",
+      "title": "Antigravity agent skills",
+      "url": "https://antigravity.google/docs/skills/",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Official indexed documentation describes .agents/skills and legacy .agent/skills. Full page retrieval failed; verify live version and scope before copy.",
+      "confidence": "Limited to official search excerpt; full page not retrieved",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S158",
+      "organization": "GitHub",
+      "title": "Adding agent skills for GitHub Copilot CLI",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "CLI supports repository .github/skills, .claude/skills and .agents/skills; personal scope documented separately.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S159",
+      "organization": "Cursor",
+      "title": "Subagents, Skills, and Image Generation",
+      "url": "https://prod.cursor.com/changelog/2-4",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Historical 2.4 announcement documents SKILL.md support in editor and CLI; current native paths not verified.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S160",
+      "organization": "Cline",
+      "title": "Skills documentation",
+      "url": "https://github.com/cline/cline/blob/main/docs/customization/skills.mdx",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Native description-based activation and resource reads documented; exact installed surface and path not verified.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S161",
+      "organization": "Google",
+      "title": "Agent Skills (Gemini CLI)",
+      "url": "https://geminicli.com/docs/cli/skills/",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Legacy workspace .gemini/skills or .agents/skills, with alias precedence and consent-based activation documented.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S162",
+      "organization": "Google",
+      "title": "Gemini CLI individual-account transition",
+      "url": "https://github.com/google-gemini/gemini-cli/discussions/28017",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "June 18, 2026 transition to Antigravity CLI for individual accounts; do not assume other account availability.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S163",
+      "organization": "Roo Code",
+      "title": "Sunsetting Roo Code",
+      "url": "https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Official announcement gives May 15, 2026 shutdown date for extension, cloud and router; remaining local copies unverified.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S164",
+      "organization": "GitHub",
+      "title": "gh skill install",
+      "url": "https://cli.github.com/manual/gh_skill_install",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Existing preview CLI provides project/user scope and pinning; shared .agents/skills mapping for several hosts. Does not prove native compatibility or safe rollback.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
+    },
+    {
+      "id": "S165",
+      "organization": "GitHub",
+      "title": "gh skill update",
+      "url": "https://cli.github.com/manual/gh_skill_update",
+      "version": "Living documentation or dated announcement; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Update command scans known host directories; older install provenance may be missing. No actual installation/update/rollback executed.",
+      "confidence": "High for scoped documentary claim; runtime unknown",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Public primary documentation or official indexed excerpt; no live host run"
     }
   ]
 }
