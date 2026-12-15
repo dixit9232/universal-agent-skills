@@ -1,0 +1,221 @@
+{
+  "note": "Each mutation starts from the valid fixture metadata; each frontmatter case is an isolated YAML snippet, never executed. Cross-file, filesystem and behavioral tests are Phase 04/05.",
+  "metadata_mutations": [
+    {
+      "id": "M01",
+      "op": "remove",
+      "path": [
+        "id"
+      ],
+      "expected": "required"
+    },
+    {
+      "id": "M02",
+      "op": "set",
+      "path": [
+        "id"
+      ],
+      "value": "Bad--Name",
+      "expected": "pattern"
+    },
+    {
+      "id": "M03",
+      "op": "set",
+      "path": [
+        "schema_version"
+      ],
+      "value": "9.0.0",
+      "expected": "const"
+    },
+    {
+      "id": "M04",
+      "op": "set",
+      "path": [
+        "permissions",
+        "network"
+      ],
+      "value": "always-allow",
+      "expected": "enum"
+    },
+    {
+      "id": "M05",
+      "op": "set",
+      "path": [
+        "permissions",
+        "grant_admin"
+      ],
+      "value": true,
+      "expected": "additionalProperties"
+    },
+    {
+      "id": "M06",
+      "op": "set",
+      "path": [
+        "activation",
+        "exclusions"
+      ],
+      "value": [],
+      "expected": "minItems"
+    },
+    {
+      "id": "M07",
+      "op": "set",
+      "path": [
+        "required_dependencies"
+      ],
+      "value": [
+        "test-design",
+        "test-design"
+      ],
+      "expected": "uniqueItems"
+    },
+    {
+      "id": "M08",
+      "op": "set",
+      "path": [
+        "sources",
+        0,
+        "checked"
+      ],
+      "value": "2026-02-30",
+      "expected": "format"
+    },
+    {
+      "id": "M09",
+      "op": "set",
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "file:///etc/passwd",
+      "expected": "pattern"
+    },
+    {
+      "id": "M10",
+      "op": "set",
+      "path": [
+        "lifecycle",
+        "status"
+      ],
+      "value": "validated",
+      "expected": "minItems"
+    },
+    {
+      "id": "M11",
+      "op": "set",
+      "path": [
+        "lifecycle",
+        "status"
+      ],
+      "value": "deprecated",
+      "expected": "type"
+    },
+    {
+      "id": "M12",
+      "op": "set",
+      "path": [
+        "version"
+      ],
+      "value": "01.0.0",
+      "expected": "pattern"
+    },
+    {
+      "id": "M13",
+      "op": "set",
+      "path": [
+        "conditional_dependencies"
+      ],
+      "value": [
+        {
+          "id": "test-design"
+        }
+      ],
+      "expected": "required"
+    },
+    {
+      "id": "M14",
+      "op": "set",
+      "path": [
+        "compatibility",
+        "status"
+      ],
+      "value": "guaranteed-all-hosts",
+      "expected": "enum"
+    },
+    {
+      "id": "M15",
+      "op": "set",
+      "path": [
+        "quality_gates",
+        0,
+        "criterion"
+      ],
+      "value": "   ",
+      "expected": "pattern"
+    },
+    {
+      "id": "M16",
+      "op": "set",
+      "path": [
+        "lifecycle",
+        "deprecation"
+      ],
+      "value": {
+        "reason": "Retired",
+        "replacement_id": null
+      },
+      "expected": "type"
+    }
+  ],
+  "frontmatter_cases": [
+    {
+      "id": "F01",
+      "dirname": "bad-name",
+      "frontmatter": "name: Bad--Name\ndescription: Invalid name\n",
+      "expected": "E_FRONTMATTER"
+    },
+    {
+      "id": "F02",
+      "dirname": "wrong-dir",
+      "frontmatter": "name: fixture-review\ndescription: Wrong directory\n",
+      "expected": "E_ID"
+    },
+    {
+      "id": "F03",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\n",
+      "expected": "E_FRONTMATTER"
+    },
+    {
+      "id": "F04",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\ndescription: One\ndescription: Two\n",
+      "expected": "E_YAML"
+    },
+    {
+      "id": "F05",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\ndescription: Review note\nallowed-tools: Bash(*)\n",
+      "expected": "E_FRONTMATTER"
+    },
+    {
+      "id": "F06",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\ndescription: &a text\nmetadata: {x: *a}\n",
+      "expected": "E_YAML"
+    },
+    {
+      "id": "F07",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\ndescription: !danger value\n",
+      "expected": "E_YAML"
+    },
+    {
+      "id": "F08",
+      "dirname": "fixture-review",
+      "frontmatter": "name: fixture-review\ndescription: Review note\nrisk: low\n",
+      "expected": "E_FRONTMATTER"
+    }
+  ]
+}
