@@ -22,7 +22,7 @@
 - Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: All three exact-candidate jobs SUCCESS: 277 passes, two expected skips, zero failures (279 scheduled); macOS job 152440151690 log retrieved during Phase 07, 92 passed and one skip in 15.715 s. Handoff bb5ccd645ddd4846d60d7e1890f3895ac71adbc2.
 - Phase 07: test change 96d208a4425a18ccc1e85b53e8afd539a806bbaf; evidence/ADR/source records S152–S154 (154 total). Exact candidate 20a443640ed3786f280cdb2bb4f2f06c09d03b04; CI 49517062740 completed SUCCESS on all three platforms: 295 passes, two expected filesystem skips, zero failures (297 scheduled). All six new methods passed on each platform.
 
-- Phase 08: documentary matrix for nine hosts, 11 additional source records S155–S165 (165 total), manual lifecycle guide and seven contributor test methods (106 expected total); exact CI pending.
+- Phase 08: documentary matrix for nine hosts, 11 additional source records S155–S165 (165 total), manual lifecycle guide and seven contributor test methods (106 expected total); exact candidate 66b78ebdeca377562a8880d8e72c48884fad4303; CI 49517974591 observed Ubuntu/Windows in progress and macOS queued; no pass claimed.
 
 ## Skill status
 
