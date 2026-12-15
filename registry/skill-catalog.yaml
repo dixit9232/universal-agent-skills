@@ -1,0 +1,3209 @@
+{
+  "schema_version": "0.1.0",
+  "status": "planned only; no implemented SKILL.md",
+  "release_target": "v0.1.0",
+  "batch_size": 3,
+  "reference_skill": "frontend-accessibility",
+  "skills": [
+    {
+      "id": "task-planning",
+      "name": "task-planning",
+      "title": "Task Planning",
+      "domain": "engineering.fundamentals",
+      "purpose": "Plan a bounded implementation",
+      "activation_signals": [
+        "feature request with acceptance needs"
+      ],
+      "exclusion_signals": [
+        "simple informational question"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "task plan and acceptance criteria"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: task plan and acceptance criteria",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 1
+    },
+    {
+      "id": "code-quality",
+      "name": "code-quality",
+      "title": "Code Quality",
+      "domain": "engineering.fundamentals",
+      "purpose": "Refactor and improve maintainability",
+      "activation_signals": [
+        "complexity or duplication in existing code"
+      ],
+      "exclusion_signals": [
+        "behavior-changing feature"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "small verified refactor"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: small verified refactor",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "language-selection",
+      "name": "language-selection",
+      "title": "Language Selection",
+      "domain": "engineering.languages",
+      "purpose": "Choose language/runtime for constraints",
+      "activation_signals": [
+        "new system language decision"
+      ],
+      "exclusion_signals": [
+        "existing stack routine change"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Dart",
+        "TypeScript",
+        "JavaScript",
+        "PHP",
+        "Python"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "decision record"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: decision record",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Language specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "language-migration",
+      "name": "language-migration",
+      "title": "Language Migration",
+      "domain": "engineering.languages",
+      "purpose": "Migrate code between language/runtime versions",
+      "activation_signals": [
+        "version upgrade or port"
+      ],
+      "exclusion_signals": [
+        "unrelated feature"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Dart",
+        "TypeScript",
+        "JavaScript",
+        "PHP",
+        "Python"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "migration and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: migration and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Language specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "architecture-design",
+      "name": "architecture-design",
+      "title": "Architecture Design",
+      "domain": "engineering.architecture",
+      "purpose": "Design service and module boundaries",
+      "activation_signals": [
+        "new subsystem or structural redesign"
+      ],
+      "exclusion_signals": [
+        "small isolated bug"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "architecture and ADR"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: architecture and ADR",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software architect",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "distributed-design",
+      "name": "distributed-design",
+      "title": "Distributed Design",
+      "domain": "engineering.architecture",
+      "purpose": "Design distributed consistency and failure handling",
+      "activation_signals": [
+        "multiple services or asynchronous coordination"
+      ],
+      "exclusion_signals": [
+        "single-process local function"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "failure model and design"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: failure model and design",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software architect",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "legacy-modernization",
+      "name": "legacy-modernization",
+      "title": "Legacy Modernization",
+      "domain": "engineering.legacy",
+      "purpose": "Plan incremental legacy replacement",
+      "activation_signals": [
+        "legacy system migration"
+      ],
+      "exclusion_signals": [
+        "greenfield project"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "migration slices and rollback"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: migration slices and rollback",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Modernization engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "developer-onboarding",
+      "name": "developer-onboarding",
+      "title": "Developer Onboarding",
+      "domain": "engineering.developer-experience",
+      "purpose": "Improve reproducible local setup",
+      "activation_signals": [
+        "onboarding or setup friction"
+      ],
+      "exclusion_signals": [
+        "production incident"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "setup guide and smoke check"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: setup guide and smoke check",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Developer tooling engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "monorepo-management",
+      "name": "monorepo-management",
+      "title": "Monorepo Management",
+      "domain": "engineering.developer-experience",
+      "purpose": "Organize workspaces and package boundaries",
+      "activation_signals": [
+        "monorepo dependency issue"
+      ],
+      "exclusion_signals": [
+        "single package"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "workspace plan and checks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: workspace plan and checks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Developer tooling engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "frontend-accessibility",
+      "name": "frontend-accessibility",
+      "title": "Frontend Accessibility",
+      "domain": "applications.frontend",
+      "purpose": "Audit and improve web accessibility",
+      "activation_signals": [
+        "web UI keyboard focus contrast or accessible forms"
+      ],
+      "exclusion_signals": [
+        "native-only UI or generic visual redesign"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "accessibility changes and manual/automated evidence"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: accessibility changes and manual/automated evidence",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Frontend engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 2
+    },
+    {
+      "id": "frontend-engineering",
+      "name": "frontend-engineering",
+      "title": "Frontend Engineering",
+      "domain": "applications.frontend",
+      "purpose": "Implement maintainable browser UI",
+      "activation_signals": [
+        "web component or state feature"
+      ],
+      "exclusion_signals": [
+        "backend-only or native-only task"
+      ],
+      "required_dependencies": [
+        "test-design"
+      ],
+      "conditional_dependencies": [
+        "frontend-accessibility"
+      ],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "UI changes and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: UI changes and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Frontend engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 8
+    },
+    {
+      "id": "web-performance",
+      "name": "web-performance",
+      "title": "Web Performance",
+      "domain": "applications.frontend",
+      "purpose": "Optimize frontend loading and rendering",
+      "activation_signals": [
+        "slow page or layout instability"
+      ],
+      "exclusion_signals": [
+        "database query only"
+      ],
+      "required_dependencies": [
+        "performance-profiling"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "measurement and targeted fix"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: measurement and targeted fix",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Frontend engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "backend-engineering",
+      "name": "backend-engineering",
+      "title": "Backend Engineering",
+      "domain": "applications.backend",
+      "purpose": "Implement backend business logic and boundaries",
+      "activation_signals": [
+        "server-side feature or service refactor"
+      ],
+      "exclusion_signals": [
+        "pure UI layout"
+      ],
+      "required_dependencies": [
+        "api-design",
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Node.js",
+        "Laravel",
+        "Python"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "service changes and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: service changes and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Backend engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 10
+    },
+    {
+      "id": "background-jobs",
+      "name": "background-jobs",
+      "title": "Background Jobs",
+      "domain": "applications.backend",
+      "purpose": "Design reliable asynchronous jobs",
+      "activation_signals": [
+        "queue worker or retries"
+      ],
+      "exclusion_signals": [
+        "synchronous trivial task"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Node.js",
+        "Laravel",
+        "Python"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "idempotency and retry tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: idempotency and retry tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Backend engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "api-design",
+      "name": "api-design",
+      "title": "Api Design",
+      "domain": "applications.api",
+      "purpose": "Design or change API contracts",
+      "activation_signals": [
+        "REST GraphQL RPC endpoint or integration"
+      ],
+      "exclusion_signals": [
+        "local UI styling"
+      ],
+      "required_dependencies": [
+        "secure-coding",
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "HTTP",
+        "REST",
+        "GraphQL",
+        "RPC"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "contract and error tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: contract and error tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "API engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 9
+    },
+    {
+      "id": "api-integration",
+      "name": "api-integration",
+      "title": "Api Integration",
+      "domain": "applications.api",
+      "purpose": "Integrate external APIs safely",
+      "activation_signals": [
+        "third-party API client"
+      ],
+      "exclusion_signals": [
+        "internal pure computation"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "HTTP",
+        "REST",
+        "GraphQL",
+        "RPC"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "adapter and failure tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: adapter and failure tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "API engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "fullstack-feature",
+      "name": "fullstack-feature",
+      "title": "Fullstack Feature",
+      "domain": "applications.fullstack",
+      "purpose": "Implement coordinated UI API and persistence change",
+      "activation_signals": [
+        "feature spanning UI and server"
+      ],
+      "exclusion_signals": [
+        "single layer change"
+      ],
+      "required_dependencies": [
+        "frontend-engineering",
+        "backend-engineering"
+      ],
+      "conditional_dependencies": [
+        "database-design",
+        "frontend-accessibility"
+      ],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "end-to-end feature and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: end-to-end feature and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Full-stack engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "flutter-engineering",
+      "name": "flutter-engineering",
+      "title": "Flutter Engineering",
+      "domain": "applications.mobile",
+      "purpose": "Implement maintainable Flutter and Dart features",
+      "activation_signals": [
+        "Flutter widget state networking or navigation"
+      ],
+      "exclusion_signals": [
+        "native-only Swift/Kotlin or web-only task"
+      ],
+      "required_dependencies": [
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "iOS"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "feature and widget/unit tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: feature and widget/unit tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Mobile engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 12
+    },
+    {
+      "id": "native-mobile",
+      "name": "native-mobile",
+      "title": "Native Mobile",
+      "domain": "applications.mobile",
+      "purpose": "Implement platform-specific Android or iOS behavior",
+      "activation_signals": [
+        "native API or platform integration"
+      ],
+      "exclusion_signals": [
+        "Flutter-only layout"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "iOS"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "platform implementation and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: platform implementation and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Mobile engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "mobile-offline",
+      "name": "mobile-offline",
+      "title": "Mobile Offline",
+      "domain": "applications.mobile",
+      "purpose": "Design mobile offline persistence and sync",
+      "activation_signals": [
+        "offline or intermittent connectivity"
+      ],
+      "exclusion_signals": [
+        "always-online static screen"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "iOS"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "sync and recovery tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: sync and recovery tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Mobile engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "desktop-engineering",
+      "name": "desktop-engineering",
+      "title": "Desktop Engineering",
+      "domain": "applications.desktop",
+      "purpose": "Implement desktop UI and OS integration",
+      "activation_signals": [
+        "desktop app feature"
+      ],
+      "exclusion_signals": [
+        "mobile-only feature"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "desktop feature and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: desktop feature and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Desktop engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "gameplay-engineering",
+      "name": "gameplay-engineering",
+      "title": "Gameplay Engineering",
+      "domain": "applications.game",
+      "purpose": "Implement game mechanics and state",
+      "activation_signals": [
+        "gameplay loop or input feature"
+      ],
+      "exclusion_signals": [
+        "ordinary CRUD app"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Godot",
+        "Unity",
+        "Unreal"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "playable feature and test plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: playable feature and test plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Game engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "game-performance",
+      "name": "game-performance",
+      "title": "Game Performance",
+      "domain": "applications.game",
+      "purpose": "Profile rendering and frame pacing",
+      "activation_signals": [
+        "game FPS or memory regression"
+      ],
+      "exclusion_signals": [
+        "web page loading"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Godot",
+        "Unity",
+        "Unreal"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "profiling evidence and fix"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: profiling evidence and fix",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Game engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "embedded-firmware",
+      "name": "embedded-firmware",
+      "title": "Embedded Firmware",
+      "domain": "applications.embedded",
+      "purpose": "Design bounded firmware behavior",
+      "activation_signals": [
+        "microcontroller or device firmware"
+      ],
+      "exclusion_signals": [
+        "general server app"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "firmware design and hardware test plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: firmware design and hardware test plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Embedded engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "iot-integration",
+      "name": "iot-integration",
+      "title": "Iot Integration",
+      "domain": "applications.embedded",
+      "purpose": "Integrate authorized device telemetry",
+      "activation_signals": [
+        "IoT sensor or gateway"
+      ],
+      "exclusion_signals": [
+        "ordinary browser analytics"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "device communication contract"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: device communication contract",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Embedded engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "realtime-design",
+      "name": "realtime-design",
+      "title": "Realtime Design",
+      "domain": "applications.realtime",
+      "purpose": "Analyze deadlines and scheduling constraints",
+      "activation_signals": [
+        "hard or soft real-time requirement"
+      ],
+      "exclusion_signals": [
+        "non-time-critical batch job"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "timing model and verification plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: timing model and verification plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Real-time systems specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "numerical-computing",
+      "name": "numerical-computing",
+      "title": "Numerical Computing",
+      "domain": "applications.scientific",
+      "purpose": "Implement numerical methods with error analysis",
+      "activation_signals": [
+        "simulation or numerical calculation"
+      ],
+      "exclusion_signals": [
+        "ordinary CRUD"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "numerical tests and assumptions"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: numerical tests and assumptions",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Scientific computing specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "ux-flow-review",
+      "name": "ux-flow-review",
+      "title": "Ux Flow Review",
+      "domain": "experience.ux",
+      "purpose": "Evaluate user flows and friction",
+      "activation_signals": [
+        "onboarding or checkout UX review"
+      ],
+      "exclusion_signals": [
+        "server-only defect"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "prioritized usability findings"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: prioritized usability findings",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "UX designer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "interaction-design",
+      "name": "interaction-design",
+      "title": "Interaction Design",
+      "domain": "experience.ux",
+      "purpose": "Design accessible interaction states",
+      "activation_signals": [
+        "new UI interaction"
+      ],
+      "exclusion_signals": [
+        "data migration"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "flow and state specification"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: flow and state specification",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "UX designer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "visual-design-review",
+      "name": "visual-design-review",
+      "title": "Visual Design Review",
+      "domain": "experience.visual-design",
+      "purpose": "Review hierarchy typography and layout",
+      "activation_signals": [
+        "visual layout critique"
+      ],
+      "exclusion_signals": [
+        "API performance"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "design recommendations"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: design recommendations",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Visual designer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "design-system",
+      "name": "design-system",
+      "title": "Design System",
+      "domain": "experience.design-systems",
+      "purpose": "Define reusable component tokens and states",
+      "activation_signals": [
+        "design consistency across screens"
+      ],
+      "exclusion_signals": [
+        "single one-off content edit"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "token and component specification"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: token and component specification",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Design systems specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "accessibility-audit",
+      "name": "accessibility-audit",
+      "title": "Accessibility Audit",
+      "domain": "experience.accessibility",
+      "purpose": "Plan cross-platform accessibility evaluation",
+      "activation_signals": [
+        "multi-platform accessibility audit"
+      ],
+      "exclusion_signals": [
+        "web-only fix covered by frontend-accessibility"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "audit scope and evidence"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: audit scope and evidence",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Accessibility specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "document-accessibility",
+      "name": "document-accessibility",
+      "title": "Document Accessibility",
+      "domain": "experience.accessibility",
+      "purpose": "Improve document accessibility",
+      "activation_signals": [
+        "document heading reading order or contrast"
+      ],
+      "exclusion_signals": [
+        "API endpoint"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "document accessibility checklist"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: document accessibility checklist",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Accessibility specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "technical-seo",
+      "name": "technical-seo",
+      "title": "Technical Seo",
+      "domain": "experience.seo",
+      "purpose": "Audit crawl indexing metadata and structured data",
+      "activation_signals": [
+        "site discoverability or indexing"
+      ],
+      "exclusion_signals": [
+        "private app-only UI"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "evidence-based SEO audit"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: evidence-based SEO audit",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "SEO specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "internationalization",
+      "name": "internationalization",
+      "title": "Internationalization",
+      "domain": "experience.localization",
+      "purpose": "Make software locale-aware",
+      "activation_signals": [
+        "locale translation RTL or formatting"
+      ],
+      "exclusion_signals": [
+        "single locale copy edit"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "locale tests and implementation"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: locale tests and implementation",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Localization specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "database-design",
+      "name": "database-design",
+      "title": "Database Design",
+      "domain": "data.databases",
+      "purpose": "Design relational or document schema safely",
+      "activation_signals": [
+        "schema or database model change"
+      ],
+      "exclusion_signals": [
+        "UI-only fix"
+      ],
+      "required_dependencies": [
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "schema migration and integrity tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: schema migration and integrity tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Database engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 11
+    },
+    {
+      "id": "database-performance",
+      "name": "database-performance",
+      "title": "Database Performance",
+      "domain": "data.databases",
+      "purpose": "Diagnose database query and indexing performance",
+      "activation_signals": [
+        "slow query or lock contention"
+      ],
+      "exclusion_signals": [
+        "frontend animation"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "query plan and measured fix"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: query plan and measured fix",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Database engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "data-pipeline",
+      "name": "data-pipeline",
+      "title": "Data Pipeline",
+      "domain": "data.data-engineering",
+      "purpose": "Design reliable data ingestion and transformation",
+      "activation_signals": [
+        "ETL ELT or batch processing"
+      ],
+      "exclusion_signals": [
+        "single transactional endpoint"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "pipeline and data-quality tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: pipeline and data-quality tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Data engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "analytics-metrics",
+      "name": "analytics-metrics",
+      "title": "Analytics Metrics",
+      "domain": "data.analytics",
+      "purpose": "Define auditable product or business metrics",
+      "activation_signals": [
+        "dashboard or metric request"
+      ],
+      "exclusion_signals": [
+        "unrelated application styling"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "metric contract and validation"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: metric contract and validation",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Analytics engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "ml-evaluation",
+      "name": "ml-evaluation",
+      "title": "Ml Evaluation",
+      "domain": "data.ai-ml",
+      "purpose": "Evaluate model quality and leakage",
+      "activation_signals": [
+        "ML model assessment"
+      ],
+      "exclusion_signals": [
+        "non-ML deterministic rule"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Python",
+        "ML frameworks"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "evaluation protocol and results"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: evaluation protocol and results",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "ML engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "ml-pipeline",
+      "name": "ml-pipeline",
+      "title": "Ml Pipeline",
+      "domain": "data.ai-ml",
+      "purpose": "Design reproducible model training workflow",
+      "activation_signals": [
+        "ML training pipeline"
+      ],
+      "exclusion_signals": [
+        "ordinary SQL reporting"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Python",
+        "ML frameworks"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "training workflow and checks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: training workflow and checks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "ML engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "agent-design",
+      "name": "agent-design",
+      "title": "Agent Design",
+      "domain": "data.agents",
+      "purpose": "Design bounded tool-using agent workflow",
+      "activation_signals": [
+        "agent or RAG system request"
+      ],
+      "exclusion_signals": [
+        "ordinary deterministic API"
+      ],
+      "required_dependencies": [
+        "secure-coding"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Agent Skills",
+        "MCP",
+        "LLM host APIs"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "agent design and safety tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: agent design and safety tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "AI engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "llm-evaluation",
+      "name": "llm-evaluation",
+      "title": "Llm Evaluation",
+      "domain": "data.agents",
+      "purpose": "Evaluate LLM task outcomes and regressions",
+      "activation_signals": [
+        "prompt or agent benchmark"
+      ],
+      "exclusion_signals": [
+        "schema validation only"
+      ],
+      "required_dependencies": [
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Agent Skills",
+        "MCP",
+        "LLM host APIs"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "labeled evaluation report"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: labeled evaluation report",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "AI engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "model-operations",
+      "name": "model-operations",
+      "title": "Model Operations",
+      "domain": "data.mlops",
+      "purpose": "Plan model release monitoring and rollback",
+      "activation_signals": [
+        "model deployment or drift"
+      ],
+      "exclusion_signals": [
+        "static documentation"
+      ],
+      "required_dependencies": [
+        "ml-evaluation"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "model lifecycle and rollback plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: model lifecycle and rollback plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "MLOps engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "ci-pipeline",
+      "name": "ci-pipeline",
+      "title": "Ci Pipeline",
+      "domain": "operations.devops",
+      "purpose": "Design least-privilege build and test pipeline",
+      "activation_signals": [
+        "CI workflow or release automation"
+      ],
+      "exclusion_signals": [
+        "local-only documentation"
+      ],
+      "required_dependencies": [
+        "git-safe-workflow",
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Git",
+        "GitHub Actions"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "pipeline and reproducibility checks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: pipeline and reproducibility checks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "DevOps engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "cloud-architecture",
+      "name": "cloud-architecture",
+      "title": "Cloud Architecture",
+      "domain": "operations.cloud",
+      "purpose": "Design cost-aware cloud deployment",
+      "activation_signals": [
+        "cloud infrastructure design"
+      ],
+      "exclusion_signals": [
+        "local-only skill packaging"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "architecture and cost assumptions"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: architecture and cost assumptions",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Cloud engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "network-troubleshooting",
+      "name": "network-troubleshooting",
+      "title": "Network Troubleshooting",
+      "domain": "operations.networking",
+      "purpose": "Diagnose authorized connectivity issues",
+      "activation_signals": [
+        "DNS TLS routing or connection failure"
+      ],
+      "exclusion_signals": [
+        "UI color change"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "diagnostic evidence and safe remediation"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: diagnostic evidence and safe remediation",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Network engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "infrastructure-as-code",
+      "name": "infrastructure-as-code",
+      "title": "Infrastructure As Code",
+      "domain": "operations.infrastructure",
+      "purpose": "Design or review declarative infrastructure",
+      "activation_signals": [
+        "Terraform or resource config"
+      ],
+      "exclusion_signals": [
+        "application component"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "Terraform"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "plan and rollback checks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: plan and rollback checks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Infrastructure engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "platform-design",
+      "name": "platform-design",
+      "title": "Platform Design",
+      "domain": "operations.platform",
+      "purpose": "Design developer self-service capabilities",
+      "activation_signals": [
+        "internal platform or golden path"
+      ],
+      "exclusion_signals": [
+        "single app bug"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "service contract and adoption measures"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: service contract and adoption measures",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Platform engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "reliability-design",
+      "name": "reliability-design",
+      "title": "Reliability Design",
+      "domain": "operations.sre",
+      "purpose": "Define SLOs and reliability controls",
+      "activation_signals": [
+        "availability or reliability objective"
+      ],
+      "exclusion_signals": [
+        "pure visual design"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "SLIs SLOs and failure scenarios"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: SLIs SLOs and failure scenarios",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "SRE",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "incident-response",
+      "name": "incident-response",
+      "title": "Incident Response",
+      "domain": "operations.sre",
+      "purpose": "Triage and mitigate authorized service incidents",
+      "activation_signals": [
+        "production incident"
+      ],
+      "exclusion_signals": [
+        "feature request"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "incident evidence and recovery plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: incident evidence and recovery plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "SRE",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "observability-design",
+      "name": "observability-design",
+      "title": "Observability Design",
+      "domain": "operations.observability",
+      "purpose": "Instrument actionable telemetry",
+      "activation_signals": [
+        "missing diagnostics or instrumentation"
+      ],
+      "exclusion_signals": [
+        "unrelated static asset"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "redacted telemetry and tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: redacted telemetry and tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Observability engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "system-administration",
+      "name": "system-administration",
+      "title": "System Administration",
+      "domain": "operations.systems",
+      "purpose": "Plan safe authorized system maintenance",
+      "activation_signals": [
+        "OS or service configuration"
+      ],
+      "exclusion_signals": [
+        "app-only UI request"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "verified changes and rollback"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: verified changes and rollback",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Systems administrator",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "disaster-recovery",
+      "name": "disaster-recovery",
+      "title": "Disaster Recovery",
+      "domain": "operations.continuity",
+      "purpose": "Design and test restoration strategy",
+      "activation_signals": [
+        "backup or recovery objective"
+      ],
+      "exclusion_signals": [
+        "ordinary feature"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "recovery runbook and restore evidence"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: recovery runbook and restore evidence",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Continuity specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "cloud-cost-review",
+      "name": "cloud-cost-review",
+      "title": "Cloud Cost Review",
+      "domain": "operations.finops",
+      "purpose": "Analyze cloud spending and waste",
+      "activation_signals": [
+        "cloud cost or capacity review"
+      ],
+      "exclusion_signals": [
+        "non-cloud feature"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "cost evidence and recommendations"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: cost evidence and recommendations",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "FinOps specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "resource-efficiency",
+      "name": "resource-efficiency",
+      "title": "Resource Efficiency",
+      "domain": "operations.sustainability",
+      "purpose": "Evaluate compute/storage efficiency",
+      "activation_signals": [
+        "resource consumption reduction"
+      ],
+      "exclusion_signals": [
+        "unmeasured green marketing"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "baseline and measured resource changes"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: baseline and measured resource changes",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Efficiency specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "secure-coding",
+      "name": "secure-coding",
+      "title": "Secure Coding",
+      "domain": "assurance.security",
+      "purpose": "Identify and prevent common application security defects",
+      "activation_signals": [
+        "auth input handling secrets or vulnerability review"
+      ],
+      "exclusion_signals": [
+        "unauthorized exploitation"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "threat-aware patch and security tests"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: threat-aware patch and security tests",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Security engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 6
+    },
+    {
+      "id": "security-threat-model",
+      "name": "security-threat-model",
+      "title": "Security Threat Model",
+      "domain": "assurance.security",
+      "purpose": "Model threats and mitigations",
+      "activation_signals": [
+        "new trust boundary or sensitive system"
+      ],
+      "exclusion_signals": [
+        "unrelated cosmetic change"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "threat register and controls"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: threat register and controls",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Security engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "supply-chain-review",
+      "name": "supply-chain-review",
+      "title": "Supply Chain Review",
+      "domain": "assurance.devsecops",
+      "purpose": "Review dependencies and build provenance",
+      "activation_signals": [
+        "dependency or CI supply-chain risk"
+      ],
+      "exclusion_signals": [
+        "unrelated UI edit"
+      ],
+      "required_dependencies": [
+        "secure-coding"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "dependency evidence and mitigations"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: dependency evidence and mitigations",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Supply-chain security engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "privacy-review",
+      "name": "privacy-review",
+      "title": "Privacy Review",
+      "domain": "assurance.privacy",
+      "purpose": "Identify and minimize personal data handling",
+      "activation_signals": [
+        "PII storage or telemetry"
+      ],
+      "exclusion_signals": [
+        "public static content only"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "data map and risk controls"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: data map and risk controls",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Privacy specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "test-design",
+      "name": "test-design",
+      "title": "Test Design",
+      "domain": "assurance.testing",
+      "purpose": "Design tests for expected and adverse behavior",
+      "activation_signals": [
+        "new feature regression or coverage request"
+      ],
+      "exclusion_signals": [
+        "documentation-only wording with no behavior"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "test cases and results"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: test cases and results",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "QA engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 5
+    },
+    {
+      "id": "test-automation",
+      "name": "test-automation",
+      "title": "Test Automation",
+      "domain": "assurance.testing",
+      "purpose": "Implement reliable automated checks",
+      "activation_signals": [
+        "repeatable test suite or flaky test"
+      ],
+      "exclusion_signals": [
+        "manual UX opinion only"
+      ],
+      "required_dependencies": [
+        "test-design"
+      ],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "automated checks and evidence"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: automated checks and evidence",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "QA engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "debugging",
+      "name": "debugging",
+      "title": "Debugging",
+      "domain": "assurance.debugging",
+      "purpose": "Reproduce and diagnose a defect",
+      "activation_signals": [
+        "error crash regression or failed check"
+      ],
+      "exclusion_signals": [
+        "new feature without defect"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "root cause and regression fix"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: root cause and regression fix",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 4
+    },
+    {
+      "id": "code-review",
+      "name": "code-review",
+      "title": "Code Review",
+      "domain": "assurance.review",
+      "purpose": "Review changes for correctness and risks",
+      "activation_signals": [
+        "diff PR or independent review"
+      ],
+      "exclusion_signals": [
+        "new implementation request alone"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "findings with severity and evidence"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: findings with severity and evidence",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Senior reviewer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 3
+    },
+    {
+      "id": "performance-profiling",
+      "name": "performance-profiling",
+      "title": "Performance Profiling",
+      "domain": "assurance.performance",
+      "purpose": "Measure and optimize actual bottlenecks",
+      "activation_signals": [
+        "latency throughput memory regression"
+      ],
+      "exclusion_signals": [
+        "unmeasured rewrite request"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "baseline and comparison"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: baseline and comparison",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Performance engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "git-safe-workflow",
+      "name": "git-safe-workflow",
+      "title": "Git Safe Workflow",
+      "domain": "assurance.version-control",
+      "purpose": "Perform safe Git operations with provenance",
+      "activation_signals": [
+        "commit branch merge or recovery task"
+      ],
+      "exclusion_signals": [
+        "non-Git code explanation"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "verified Git state and reversible operation"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: verified Git state and reversible operation",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Software engineer",
+      "target_milestone": "v0.1.0",
+      "priority": "MVP",
+      "rank": 7
+    },
+    {
+      "id": "compliance-mapping",
+      "name": "compliance-mapping",
+      "title": "Compliance Mapping",
+      "domain": "assurance.governance",
+      "purpose": "Map requirements to evidence and controls",
+      "activation_signals": [
+        "audit or regulated requirements"
+      ],
+      "exclusion_signals": [
+        "legal conclusion without qualified review"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "traceability and unresolved questions"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: traceability and unresolved questions",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Governance specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "license-review",
+      "name": "license-review",
+      "title": "License Review",
+      "domain": "assurance.licensing",
+      "purpose": "Inventory license obligations and provenance",
+      "activation_signals": [
+        "third-party dependency or redistribution"
+      ],
+      "exclusion_signals": [
+        "unrelated feature without third-party changes"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "high",
+      "expected_outputs": [
+        "license ledger and escalation"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: license ledger and escalation",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "License specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "change-management",
+      "name": "change-management",
+      "title": "Change Management",
+      "domain": "assurance.itsm",
+      "purpose": "Plan controlled service changes",
+      "activation_signals": [
+        "IT service change or incident process"
+      ],
+      "exclusion_signals": [
+        "isolated code style fix"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "change record and rollback"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: change record and rollback",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "ITSM specialist",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "product-requirements",
+      "name": "product-requirements",
+      "title": "Product Requirements",
+      "domain": "delivery.product",
+      "purpose": "Translate needs into measurable requirements",
+      "activation_signals": [
+        "new product or feature scope"
+      ],
+      "exclusion_signals": [
+        "narrow code bug with known requirement"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "PRD and acceptance criteria"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: PRD and acceptance criteria",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Product manager",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "delivery-planning",
+      "name": "delivery-planning",
+      "title": "Delivery Planning",
+      "domain": "delivery.project",
+      "purpose": "Plan milestones and dependencies",
+      "activation_signals": [
+        "multi-stage project or roadmap"
+      ],
+      "exclusion_signals": [
+        "single trivial change"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "milestone plan and risks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: milestone plan and risks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Project manager",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "technical-documentation",
+      "name": "technical-documentation",
+      "title": "Technical Documentation",
+      "domain": "delivery.documentation",
+      "purpose": "Write verified user or developer documentation",
+      "activation_signals": [
+        "README guide API docs or handoff"
+      ],
+      "exclusion_signals": [
+        "unsupported marketing claim"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "accurate docs and link checks"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: accurate docs and link checks",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Technical writer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "enterprise-integration",
+      "name": "enterprise-integration",
+      "title": "Enterprise Integration",
+      "domain": "delivery.enterprise",
+      "purpose": "Design enterprise system integration",
+      "activation_signals": [
+        "ERP CRM or enterprise workflow integration"
+      ],
+      "exclusion_signals": [
+        "standalone static site"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "integration contract and migration plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: integration contract and migration plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Enterprise engineer",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    },
+    {
+      "id": "open-source-launch",
+      "name": "open-source-launch",
+      "title": "Open Source Launch",
+      "domain": "delivery.go-to-market",
+      "purpose": "Prepare truthful developer launch materials",
+      "activation_signals": [
+        "verified release announcement"
+      ],
+      "exclusion_signals": [
+        "unbuilt feature promotion"
+      ],
+      "required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "supported_stacks": [
+        "technology-neutral unless task evidence requires specialization"
+      ],
+      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "risk": "moderate",
+      "expected_outputs": [
+        "launch copy and demo plan"
+      ],
+      "validation_methods": [
+        "Positive, negative, ambiguous, multi-skill, missing-context and version-mismatch fixtures",
+        "Verify task-specific output: launch copy and demo plan",
+        "Independent expert review and actual applicable checks"
+      ],
+      "reference_sources": [
+        "S01",
+        "S07",
+        "S08"
+      ],
+      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
+      "maturity": "planned",
+      "owner": "project maintainer",
+      "review_expertise": "Developer advocate",
+      "target_milestone": "post-v0.1.0",
+      "priority": "future",
+      "rank": null
+    }
+  ]
+}
