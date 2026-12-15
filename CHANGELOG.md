@@ -10,3 +10,5 @@
 - Phase 05 Batch A: task-planning, test-design and secure-coding drafts, 20 source records, 34 unexecuted labeled behavior cases, six new structural tests; three-platform CI passed after frontmatter correction. Four canonical drafts; independent acceptance remains HOLD.
 
 - Phase 05 Batch B: debugging, code-review and git-safe-workflow drafts; 18 new source records, 37 labeled unexecuted behavior cases, seven structural methods. Initial candidate cross-platform CI PASS; refined candidate evidence in Batch B report. Seven drafts; independent acceptance HOLD.
+
+- Phase 05 Batch C: frontend-engineering, api-design and database-design drafts, 24 sources, 44 labeled unexecuted behavior cases, eight structural methods. Exact dependency edges preserved; draft closure not validated. Batch B refined macOS passed; Batch C CI evidence in report. Independent acceptance HOLD.

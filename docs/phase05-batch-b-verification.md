@@ -66,3 +66,7 @@ Python 3.13 with pinned dependencies in isolated environment; no new dependencie
 Batch B draft authoring complete. Initial candidate three-platform internal structural PASS. Refined candidate qualification limited to completed jobs; remaining platform status recorded above. Formal G03/G04/G05 remain HOLD; independent review and secure-coding specialist review NOT RUN. All 86 behavioral cases NOT RUN, no live native host, target application, debugger, security-control, browser/AT or authorized Git behavioral scenario evaluation. Upstream skills-ref, dependency vulnerability/hash/rights clearance and benchmarks open. No release, deployment, promotion or publication of a package. Phase 05 remains in progress.
 
 Next Batch C: frontend-engineering, api-design and database-design. Required test-design and secure-coding are authored but not validated; draft work only with explicit gate disposition and P12 research. Batch D: backend-engineering and flutter-engineering. Documentation-only checkpoint uses skip-ci; results attach to exact candidates, not a new execution.
+
+## Follow-up during Batch C (2026-12-15)
+
+Refined candidate 7425a04e2beca5334eb220a3ed6623a761a8f6fb, run 49510844087, now completed on all three platforms. macOS job 152424876619: Python 3.13.17, 55 methods in 5.548s, 54 passes and one expected filesystem skip, seven canonical skills, zero warnings. Refined total 163 passes, two skips, zero failures. This supersedes the queued status above, not formal G03/G04/G05 acceptance. See [Batch C verification](phase05-batch-c-verification.md).
