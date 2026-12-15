@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 05 — reference, Batch A/B/C draft candidates  
+**Milestone:** Phase 05 — all 12 MVP drafts authored; independent acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -16,7 +16,8 @@
 - Phase 05 reference: 8d8e84c64fc1cf7147bb2c405b90f15fa51431bf; handoff b4572e5a7cda96f06394d4b63ee76487fec78f7f; CI 49508483960 PASS (42 methods, 124 passing executions, 2 skips). frontend-accessibility draft; 15 behavioral cases NOT RUN.
 - Phase 05 Batch A: initial f64f82189faa4fd7ac6c0863c9e8a59aa6d4444a CI 49509532031 FAIL due unquoted YAML description in secure-coding; corrected candidate 586a13423c0c248b430ea5ee64adaf5cc71ce9dd, CI 49509666435 completed SUCCESS on three platforms. Docs report and state follow as documentation checkpoint, no separate CI run claimed.
 - Phase 05 Batch B: initial 10bcc4510a39c128b239ceab556da761450db492; CI 49510711134 completed three-platform SUCCESS. Refined candidate 7425a04e2beca5334eb220a3ed6623a761a8f6fb; CI 49510844087 now completed three-platform SUCCESS (163 passes, 2 expected skips, zero failures). Handoff 6e67f7fb64e64c662631f3fe0a2dccfb64cc1d1e. Previously queued macOS job 152424876619 now PASS.
-- Phase 05 Batch C: exact candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848. Completed exact-candidate jobs: windows-latest, ubuntu-latest; 125 passes, 1 expected skip(s), zero failures on completed successful jobs (126 scheduled). Remaining exact-candidate status: macos-latest queued. Full matrix not yet verified. Documentation checkpoint follows; no new CI claimed.
+- Phase 05 Batch C: candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848; Linux 63 PASS, Windows 62 PASS + one skip, macOS canceled after Batch D push. Handoff f6452b4e4cf744a045bfa3e88f73842f07ff8134. Exact macOS result not passed.
+- Phase 05 Batch D: candidate aa12e14afc30362851412fc6bdf6a3c155db3325, CI 49513392752. Completed jobs: ubuntu-latest, windows-latest; 141 passes, 1 expected skips, zero failures (142 scheduled). Remaining jobs: macos-latest queued; full matrix not yet verified. Documentation checkpoint follows, no new CI claimed.
 
 ## Skill status
 
@@ -24,8 +25,8 @@
 |---|---:|
 | Catalog candidates | 74 |
 | MVP candidates | 12 |
-| Planned | 64 |
-| Draft canonical | 10 |
+| Planned | 62 |
+| Draft canonical | 12 |
 | Independently reviewed | 0 |
 | Validated/release-accepted | 0 |
 
@@ -41,9 +42,11 @@
 | frontend-engineering | Moderate | 14 | NOT RUN |
 | api-design | Moderate | 15 | NOT RUN |
 | database-design | Moderate | 15 | NOT RUN |
-| Total | | 130 | 0 executed |
+| backend-engineering | Moderate | 18 | NOT RUN |
+| flutter-engineering | Moderate | 22 | NOT RUN |
+| Total | | 170 | 0 executed |
 
-Ten v0.1.0 canonical drafts. Batch C adds 19 skill-package files, extends frontend research and adds API/database research, 24 unique source records S81–S104 (104 total) and eight structural methods (63 total). No scripts, new package dependencies, prior skill-package or foundation code/schema/lock/CI changes. All 74 catalog IDs, edges, ranks and 12 MVP scope unchanged. Four mandatory and one conditional Batch C relationships resolve to draft targets only.
+All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two research documents, 40 new records S105–S144 (144 total), 40 labeled cases (170 total) and eight structural methods (71 total). No new dependencies/scripts or earlier package/foundation changes. All catalog IDs, graph, ranks and priorities unchanged.
 
 ## Dependency gate
 
@@ -52,41 +55,39 @@ Ten v0.1.0 canonical drafts. Batch C adds 19 skill-package files, extends fronte
 | frontend-engineering | test-design | frontend-accessibility | HOLD |
 | api-design | secure-coding, test-design | None | HOLD; specialist review |
 | database-design | test-design | None | HOLD |
+| backend-engineering | api-design, test-design | None | HOLD; transitive secure-coding |
+| flutter-engineering | test-design | None | HOLD |
 
-Required availability 4/4 relationships, validated 0/4. Conditional target available as draft. No automatic activation or authority. Required graph acyclic. Draft dependency must not be treated as validated.
+7/7 required relationships and 1/1 conditional relationship available as draft; 0/7 required validated. No cycles or new edges. No implicit activation or authority.
 
 ## Acceptance ledger
 
 | Check | Status |
 |---|---|
-| G01/G02 planning/documentary scope | PASS |
+| G01/G02 planning/documentary | PASS scoped |
 | G03 internal design review | PASS scoped; independent HOLD |
-| G04 inherited foundation regression | PASS on refined Batch B across platforms; independent HOLD |
-| P12 reference and Batch A/B/C research | Complete for documentary draft scope |
-| P13 ten canonical packages | Draft authoring complete |
-| P14 Batch A/B/C | Internal draft verification; Batch D planned |
-| Refined Batch B CI | PASS: 163 passes, 2 skips, 0 failures |
-| Batch C remote tree/readback/catalog/registry/dependency relationships | PASS, structural |
-| Batch C windows-latest | PASS: 62 passed, 1 skipped (63) |
-| Batch C ubuntu-latest | PASS: 63 passed, 0 skipped (63) |
-| Batch C macos-latest | QUEUED; no completed pass claimed |
-| Validated required dependency closure | HOLD |
-| Labeled behavioral evaluations | NOT RUN: 0/130 |
+| G04 foundation regression | PASS on refined Batch B matrix; independent HOLD |
+| P12/P13/P14 MVP draft research and authoring | COMPLETE 12/12 |
+| Batch C exact macOS | CANCELED; no test pass |
+| Batch D catalog/registry/graph/remote tree | PASS structural |
+| Batch D macos-latest | QUEUED; no completed pass claimed |
+| Batch D ubuntu-latest | PASS: 71 passed, 0 skipped (71) |
+| Batch D windows-latest | PASS: 70 passed, 1 skipped (71) |
+| Validated dependency closure | HOLD |
+| Live behavioral evaluations | NOT RUN 0/170 |
 | Independent G03/G04/G05 audit | NOT RUN |
-| Secure-coding independent specialist review | NOT RUN; high-risk gate HOLD |
-| Target application/browser/AT/API/database/migration/security-control checks | NOT RUN |
+| Secure-coding specialist review | NOT RUN; high-risk HOLD |
+| Actual target application, browser/AT, API, database, backend, Flutter/device checks | NOT RUN |
 | Native host compatibility, upstream skills-ref, benchmarks | NOT RUN |
 | Dependency vulnerability/hash/license clearance | NOT RUN |
-| Release and deployment | NOT RUN |
+| Release/deployment | NOT RUN |
 
-**G05 HOLD:** draft structural verification is not independent acceptance or actual behavior. No promotion or release. Reports: docs/phase05-verification.md, docs/phase05-batch-a-verification.md, docs/phase05-batch-b-verification.md, docs/phase05-batch-c-verification.md, docs/phase04-verification.md.
+**G05 HOLD:** MVP authoring complete, not independently accepted or release-ready. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
 
 ## Decisions and next smallest deliverable
 
-User authorized Batch C draft development with unresolved dependency and independent gates preserved. Reference baselines selected, not mandatory upgrades: React/Next.js/TypeScript actual manifests determine version, OpenAPI 3.1.1 reference (not latest), GraphQL September 2025, PostgreSQL 18 and MySQL 8.4; MongoDB match actual deployment. No runtime/certification claims. Frontend scope owns UI, API scope owns contract, database scope owns schema and local rehearsal; no production mutation or external effect. No paid service, optional router/runtime or new dependency.
-
-Review any outstanding exact-candidate CI. Obtain independent G03/G04/G05 review and secure-coding specialist review; execute all 130 labeled cases on authorized host with exact environment, assertions and action evidence. Actual application checks remain NOT RUN unless exercised. Next planned Batch D: backend-engineering (requires api-design and test-design), flutter-engineering (requires test-design). User-authorized draft work and P12 source research only; do not waive required closure or promote without acceptance. P15–P19 optional only after demonstrated need.
+User authorized final two drafts without waiver. Selected version-aware documentary baselines, no mandatory framework/state package upgrades. Backend uses existing service architecture and modularity, security and transaction boundaries; Flutter preserves installed state system and actual platform capabilities. No paid service, runtime router or new dependency. No production/cloud/store action. Reconcile outstanding CI first. Then obtain independent G03/G04/G05 and qualified security specialist review, execute P20–P22 security and behavioral evaluations for all 170 labeled cases on authorized hosts with exact model/version/action evidence, resolve findings and verify dependencies before promotion. P15–P19 optional, require evidence of need and gate disposition; no speculative implementation. Continue remaining handbook phases only with proper acceptance criteria. P23/P24 release readiness and P25 launch remain unapproved until gates pass. No more MVP drafting necessary; other 62 candidates remain planned.
 
 ## Continuity
 
-Read master instruction, current ledger, verification reports and domain research. Preserve history and existing work. Record exact evidence, blockers and scope; no fillable template values required.
+Read master instruction, this ledger, exact candidate reports, domain research and handbook. Preserve history, verify actual evidence, record blockers and scope. No fillable placeholders required.

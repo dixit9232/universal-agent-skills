@@ -63,3 +63,7 @@ Python 3.13 isolated environment with pinned requirements.lock. Explicit regener
 ## Gate disposition
 
 P12/P13 Batch C draft authoring complete. Internal structural checks PASS on completed Linux and Windows jobs; full exact-candidate macOS qualification remains outstanding at checkpoint. G03/G04/G05 independent HOLD. Required dependency validation HOLD. Secure-coding specialist review NOT RUN. Live skill behavioral cases 0/130; target UI/browser/AT, API/consumer/RPC, database/migration/security controls, actual runtime compatibility, native host activation and upstream skills-ref NOT RUN. Dependency vulnerability/hash/license clearance and benchmarks remain open. No production data, migration, deployment, publication or promoted skill. Phase 05 remains in progress. Next Batch D: backend-engineering requires api-design and test-design; flutter-engineering requires test-design. Draft dependencies do not satisfy validated closure. Require explicit scope and P12 research. Documentation checkpoint uses skip-ci, evidence attached to exact candidate, not a new run.
+
+## Follow-up during Batch D (2026-12-15)
+
+Exact candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, run 49512081848: previously queued macOS job 152429157588 canceled following Batch D push. No test pass inferred. Linux/Windows evidence unchanged. Batch D cumulative regression is separate exact-candidate evidence. See [Batch D verification](phase05-batch-d-verification.md).
