@@ -2221,6 +2221,30 @@
       "confidence": "High for scoped documentary guidance; repository settings not inferred",
       "reuse": "Reference only",
       "evidence": "Public primary-source documentation; maintainer process only"
+    },
+    {
+      "id": "S186",
+      "organization": "Git",
+      "title": "Git bundle documentation",
+      "url": "https://git-scm.com/docs/git-bundle",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Full-history bundle can be verified and cloned into a separate recovery repository; excludes uncommitted data.",
+      "confidence": "High for scoped primary documentation and observed qualification",
+      "reuse": "Reference only; no external code redistributed",
+      "evidence": "Official docs/source inspected; actual CI evidence separately recorded"
+    },
+    {
+      "id": "S187",
+      "organization": "Agent Skills",
+      "title": "Pinned reference validation API",
+      "url": "https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref",
+      "version": "0.1.0; exact upstream commit 83021e2be457a9b6679148719c1f6074f0ad975e",
+      "checked": "2026-12-15",
+      "claim": "Reference validator checks frontmatter and name/description constraints; upstream library explicitly demonstration-only, not production certification.",
+      "confidence": "High for scoped primary documentation and observed qualification",
+      "reuse": "Reference only; no external code redistributed",
+      "evidence": "Official docs/source inspected; actual CI evidence separately recorded"
     }
   ]
 }
