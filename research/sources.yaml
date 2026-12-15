@@ -2161,6 +2161,30 @@
       "confidence": "High for scoped source claim; binary composition unverified",
       "reuse": "Reference only; no third-party code or license text copied",
       "evidence": "Primary public release/source documentation; not legal clearance"
+    },
+    {
+      "id": "S181",
+      "organization": "GitHub",
+      "title": "Managing releases",
+      "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Draft releases can stage assets; published immutable releases restrict modifications where enabled.",
+      "confidence": "High for documented behavior; repository settings not inspected",
+      "reuse": "Reference only",
+      "evidence": "Primary documentation; no release action performed"
+    },
+    {
+      "id": "S182",
+      "organization": "GitHub",
+      "title": "About releases",
+      "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Tag source archives cover repository contents at the tagged revision; custom asset selection alone does not limit source archive contents.",
+      "confidence": "High for documented behavior; repository settings not inspected",
+      "reuse": "Reference only",
+      "evidence": "Primary documentation; no release action performed"
     }
   ]
 }
