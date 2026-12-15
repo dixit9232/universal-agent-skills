@@ -1813,6 +1813,42 @@
       "confidence": "High for scoped documented claim; no native runtime measured",
       "reuse": "Reference only, original analysis; verify rights before additional reuse",
       "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S152",
+      "organization": "OpenAI",
+      "title": "Iterating Development Workflows with Codex",
+      "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
+      "version": "Living documentation/article; exact host runtime version unverified",
+      "checked": "2026-12-15",
+      "claim": "Repository workflow conventions, approvals and verification gates can be documented; measure friction before adding deterministic enforcement.",
+      "confidence": "High for scoped documented claim; target runtime unverified",
+      "reuse": "Reference only; original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; no native workflow execution or comparison"
+    },
+    {
+      "id": "S153",
+      "organization": "Anthropic",
+      "title": "How Claude Code works",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works",
+      "version": "Living documentation/article; exact host runtime version unverified",
+      "checked": "2026-12-15",
+      "claim": "Host permission controls, subagents and checkpoints exist; checkpoint recovery does not cover remote side effects.",
+      "confidence": "High for scoped documented claim; target runtime unverified",
+      "reuse": "Reference only; original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; no native workflow execution or comparison"
+    },
+    {
+      "id": "S154",
+      "organization": "OpenAI",
+      "title": "Codex as a platform: build on the open agent harness",
+      "url": "https://developers.openai.com/blog/codex-as-a-platform",
+      "version": "Living documentation/article; exact host runtime version unverified",
+      "checked": "2026-12-15",
+      "claim": "Codex harness owns agent execution and configured sandbox/approval policies; custom integrations still own application rules.",
+      "confidence": "High for scoped documented claim; target runtime unverified",
+      "reuse": "Reference only; original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; no native workflow execution or comparison"
     }
   ]
 }
