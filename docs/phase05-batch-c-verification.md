@@ -67,3 +67,7 @@ P12/P13 Batch C draft authoring complete. Internal structural checks PASS on com
 ## Follow-up during Batch D (2026-12-15)
 
 Exact candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, run 49512081848: previously queued macOS job 152429157588 canceled following Batch D push. No test pass inferred. Linux/Windows evidence unchanged. Batch D cumulative regression is separate exact-candidate evidence. See [Batch D verification](phase05-batch-d-verification.md).
+
+## Exact historical retry — 2026-12-15
+
+Run 49512081848 retried the canceled job. Latest jobs for original commit 7e1d8ae3c9c2974d1ab9ace52a252a481023351f all SUCCESS. macOS 152579429574: 62 PASS/1 expected skip (5.649 s); Windows 152579432883: 62 PASS/1 expected skip (13.744 s); Ubuntu 152579518666: 63 PASS (11.994 s). All original candidate checkout SHAs and raw test logs verified. 187 passes, two expected skips, zero failures of 189 scheduled. This closes the historical structural CI gap only.
