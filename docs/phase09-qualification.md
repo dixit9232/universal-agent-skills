@@ -21,3 +21,22 @@ For actual behavior, use authorized Codex first, with disposable synthetic repos
 ## Acceptance
 
 G03–G09 independent HOLD; G09 not accepted. Formal dependency artifact hash and license clearance, upstream skills-ref, native/manual comparative evaluation, host qualification and applicable performance/target tests remain unexecuted. No release promotion or Phase 10 release acceptance. Next smallest task: complete macOS exact CI and obtain independent reviewer and authorized runtime; verify artifact bytes and licensing in an isolated environment. No release or deployment.
+
+
+## Artifact integrity and licensing follow-up — 2026-12-15
+
+Exact executable candidate `633b05b38c7e26092813b0839bc078b99b8e6c06`; unchanged requirements.lock blob `f221d6fa57b0475ef6c7b798a114e74e07337fcb`. Official packaging specifications recorded as S174–S175. New `tools/dependency_artifacts.py`, five synthetic archive regression methods and separate read-only [artifact workflow](https://github.com/dixit9232/universal-agent-skills/actions/runs/49520460615). The runner downloads only pinned binary wheels from PyPI, compares exact file size and SHA-256 to the version-specific release JSON, rejects unsafe archive member paths, checks embedded package identity and declared license-file presence, records bundled license-file digests, and installs from the temporary wheelhouse into a clean environment with `--require-hashes --no-index --no-deps --only-binary=:all:`. Runs pip check and registry validation. No wheels committed and no new third-party tooling dependency.
+
+| Runner | Artifact job | Actual result |
+|---|---|---|
+| Linux x86_64 / CPython 3.13.18 | 152458288290 | PASS 12/12, license files 12/12, hash-enforced offline installation PASS |
+| Windows AMD64 / CPython 3.13.17 | 152458287614 | PASS 12/12, license files 12/12, hash-enforced offline installation PASS |
+| macOS | 152458288237 | QUEUED at evidence checkpoint; no artifact pass claimed |
+
+24 artifact observations, 14 unique wheel SHA-256 values; two platform-specific packages (rpds-py and ruamel-yaml-clib) use different binary hashes. Machine-readable logs reconciled in `docs/phase09-artifact-evidence.json`; observed hash allowlist `requirements.verified-wheels.lock` covers only completed runner selections and has not replaced the normal version lock. It is not an independently authenticated lock: PyPI provides both the bytes and the reference digest. No attestation, malicious publisher, build reproducibility or all-platform guarantee.
+
+License metadata: all 12 exact packages declare MIT via License-Expression or legacy fields/classifiers and contain nonempty license files on both completed runners. markdown-it-py includes two license files. Existing framework LICENSE and NOTICE present. This establishes license-file inventory and preliminary permissive-license compatibility, not a complete legal or redistribution determination. Full license texts were not reviewed for every wheel; native embedded Rust/C component provenance and license obligations, source rights, attribution and any redistribution notices still require review. No dependency licenses changed, no wheel redistributed, no new framework license grant.
+
+New [structural run 49520460498](https://github.com/dixit9232/universal-agent-skills/actions/runs/49520460498): Ubuntu job 152458287882, 124 passes (10.310 s); Windows job 152458288422, 123 passes/1 expected skip (23.402 s); macOS job 152458288512, 123 passes/1 expected skip (15.402 s). All five new methods pass on all runners; total 370 passes, 2 expected skips, 0 failures, 372 scheduled. Previous exact macOS job 152456009849 in progress at checkpoint; new macOS structural success is not retroactively a pass for that earlier candidate.
+
+G09 remains HOLD: macOS artifact qualification, earlier exact CI reconciliation, independent reviewer, specialist review, native behavior (0/170), dependency acceptance (0/7), host qualification and release/rights gates. No actual native agent invoked; no production release, deployment or automatic promotion. No confirmed test defect in the new candidate. 
