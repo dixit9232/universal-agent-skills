@@ -454,6 +454,8 @@ def build(root):
                         fail(meta_path, "E_ID", "Duplicate record", "/" + key)
                 if any(x["id"] not in sources for x in data["sources"]):
                     fail(meta_path, "E_SOURCE", "Unknown metadata source")
+                if any(x["url"] != sources[x["id"]].get("url") for x in data["sources"]):
+                    fail(meta_path, "E_SOURCE", "Metadata source URL differs from central ledger")
                 replacement = data["lifecycle"]["deprecation"]
                 if replacement and replacement["replacement_id"] is not None and (
                         replacement["replacement_id"] == dirname or replacement["replacement_id"] not in catalog):
