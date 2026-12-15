@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "skills": [
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Review a supplied short Markdown note for clarity and traceable claims. Use when asked for a read-only review of a note; not for code changes, external research, execution or publishing.",
+      "domain": "engineering.fundamentals",
+      "id": "fixture-review",
+      "maturity": "draft",
+      "path": "skills/fixture-review",
+      "required_dependencies": [],
+      "source_ids": [
+        "S01"
+      ],
+      "version": "0.1.0"
+    }
+  ]
+}

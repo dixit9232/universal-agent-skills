@@ -9,6 +9,7 @@ dependencies = [
   "referencing==0.37.0",
   "rfc3986-validator==0.1.1",
   "rfc3339-validator==0.1.4",
+  "markdown-it-py==4.2.0",
 ]
 
 [tool.uas]

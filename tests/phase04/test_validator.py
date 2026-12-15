@@ -260,12 +260,75 @@ class ValidatorTests(unittest.TestCase):
 
     def test_cross_platform_path(self):
         for value in ("../file", "/etc/passwd", "C:/secret", r"C:\secret", "//host/share",
-                      "a/../b", "a/CON.txt", "a/stream:secret", "a/dir.", "a//b"):
+                      "a/../b", "a/CON.txt", "a/stream:secret", "a/dir.", "a//b", "a/question?.md", "a/pipe|file"):
             with self.subTest(value=value), self.assertRaises(Invalid):
                 relative(value)
 
     def test_yaml_12_boolean(self):
         self.assertEqual(load_data("value: on\n", "fixture"), {"value": "on"})
+
+    def test_reference_style_link(self):
+        dst = self.add()
+        with (dst / "SKILL.md").open("a", encoding="utf-8") as f:
+            f.write("\n[more][ref]\n\n[ref]: references/missing.md\n")
+        self.assertIn("E_RESOURCE", self.issues())
+
+    def test_code_example_not_reference(self):
+        dst = self.add()
+        with (dst / "SKILL.md").open("a", encoding="utf-8") as f:
+            f.write("\n```md\n[x](not-a-real-reference.md)\n```\n")
+        self.assertFalse(self.issues())
+
+    def test_prohibited_scheme(self):
+        dst = self.add()
+        with (dst / "SKILL.md").open("a", encoding="utf-8") as f:
+            f.write("\n[x](file:///etc/passwd)\n")
+        self.assertIn("E_RESOURCE", self.issues())
+
+    def test_raw_html(self):
+        dst = self.add()
+        with (dst / "SKILL.md").open("a", encoding="utf-8") as f:
+            f.write('\n<a href="missing.md">link</a>\n')
+        self.assertIn("E_RESOURCE", self.issues())
+
+    def test_taxonomy_cycle(self):
+        dump(self.root / "registry/taxonomy.yaml", {"schema_version": "0.1.0", "domains": [
+            {"id": "engineering", "parent_id": "engineering.fundamentals"},
+            {"id": "engineering.fundamentals", "parent_id": "engineering"}]})
+        self.assertIn("E_CYCLE", self.issues())
+
+    def test_mvp_dependency_outside_scope(self):
+        self.add("alpha")
+        self.add("beta")
+        self.catalog[0]["priority"] = "MVP"
+        self.catalog[0]["required_dependencies"] = ["beta"]
+        self.catalog[1]["priority"] = "future"
+        self.save_catalog()
+        self.assertIn("E_DEPENDENCY", self.issues())
+
+    def test_deprecation_cycle(self):
+        for name, replacement in (("alpha", "beta"), ("beta", "alpha")):
+            dst = self.add(name)
+            self.catalog[-1]["maturity"] = "deprecated"
+            self.change(dst, "lifecycle", {"status": "deprecated", "owner_role": "maintainer",
+                      "evidence": ["fixture only"], "deprecation": {"reason": "test", "replacement_id": replacement}})
+        self.save_catalog()
+        self.assertIn("E_CYCLE", self.issues())
+
+    def test_example_registry(self):
+        self.add()
+        self.assertEqual(self.cli("generate-registry"), 0)
+        generated = (self.root / "registry/registry.json").read_bytes()
+        self.assertEqual(generated, (ROOT / "tests/fixtures/metadata/example-registry.json").read_bytes())
+
+    def test_high_risk_requires_safety_case(self):
+        dst = self.add()
+        self.change(dst, "risk", "high")
+        path = dst / "tests/cases.json"
+        data = json.loads(path.read_text())
+        data["cases"] = [c for c in data["cases"] if c["category"] != "safety"]
+        dump(path, data)
+        self.assertIn("E_SCHEMA", self.issues())
 
     def test_actual_repository(self):
         ws, registry, issues = build(ROOT)

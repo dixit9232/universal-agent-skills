@@ -1,4 +1,4 @@
-# Exact tested dependency versions; wheel hashes and fresh installation still require qualification.
+# Exact dependency versions; see CI evidence. Wheel hashes and vulnerability clearance remain open.
 attrs==26.1.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
@@ -9,3 +9,5 @@ ruamel.yaml.clib==0.2.15
 rfc3986-validator==0.1.1
 rfc3339-validator==0.1.4
 six==1.17.0
+markdown-it-py==4.2.0
+mdurl==0.1.2

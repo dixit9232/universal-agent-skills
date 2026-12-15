@@ -1,6 +1,6 @@
 # P07 — System architecture
 
-**Status:** selected design; implementation not started. Source basis: [standards](../research/standards.md), [SRS](srs.md), [ADR index](adr/README.md).
+**Status:** Phase 03 architecture baseline; Phase 04 candidate implemented local tools in tools/uas.py using Python per superseding ADR 0008. The proposed TypeScript src/ paths below are historical design, not actual repository paths. Source basis: [standards](../research/standards.md), [SRS](srs.md), [ADR index](adr/README.md).
 
 ## Architecture options
 

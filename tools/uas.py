@@ -12,6 +12,7 @@ import tempfile
 from urllib.parse import unquote, urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
+from markdown_it import MarkdownIt
 from referencing import Registry
 from ruamel.yaml import YAML
 from ruamel.yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
@@ -19,7 +20,6 @@ from ruamel.yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEven
 from ruamel.yaml.error import YAMLError
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK = re.compile(r"(?<!!)\[[^\]\n]*\]\(([^)\n]+)\)|!\[[^\]\n]*\]\(([^)\n]+)\)")
 LIMIT = 128 * 1024
 DATA_LIMIT = 16 * 1024 * 1024
 MAX_ENTRIES = 100_000
@@ -57,7 +57,7 @@ def relative(value):
         fail("", "E_PATH", "Invalid relative path")
     parts = value.split("/")
     if any(p in ("", ".", "..") or p.endswith((".", " ")) or RESERVED.match(p)
-           or any(ord(c) < 32 for c in p) for p in parts):
+           or any(ord(c) < 32 or c in '<>|"?*' for c in p) for p in parts):
         fail("", "E_PATH", "Unsafe path component")
     return PurePosixPath(*parts)
 
@@ -241,6 +241,20 @@ def table(ws, path, key):
     return result
 
 
+def parent_graph(parents, path):
+    """Linear traversal of single-parent chains, including deprecation links."""
+    finished = set()
+    for start in sorted(parents):
+        chain = set()
+        key = start
+        while key is not None and key in parents and key not in finished:
+            if key in chain:
+                fail(path, "E_CYCLE", "Cycle in parent or replacement chain")
+            chain.add(key)
+            key = parents[key]
+        finished.update(chain)
+
+
 def graph_check(items, path):
     indegree = dict.fromkeys(items, 0)
     reverse = {key: [] for key in items}
@@ -298,26 +312,43 @@ def frontmatter(text, path, dirname):
 
 
 def links(ws, path, body, base):
-    for match in LINK.finditer(body):
-        target = (match.group(1) or match.group(2)).strip().split(" ")[0].strip("<>")
+    # Parse tokens only; never render HTML or fetch a target. Accept all link
+    # schemes at tokenization so prohibited targets can be diagnosed below.
+    parser = MarkdownIt("commonmark", {"html": True})
+    parser.validateLink = lambda _: True
+    env = {}
+    todo = list(parser.parse(body, env))
+    targets = {x["href"] for x in env.get("references", {}).values()}
+    while todo:
+        token = todo.pop()
+        if token.type in ("html_inline", "html_block"):
+            fail(path, "E_RESOURCE", "Raw HTML is not supported; use Markdown or fenced code")
+        if token.type == "link_open":
+            targets.add(token.attrs["href"])
+        elif token.type == "image":
+            targets.add(token.attrs["src"])
+        todo.extend(token.children or [])
+    for target in sorted(targets):
         if target.startswith("#"):
             continue
         try:
-            parsed = urlsplit(unquote(target))
+            parsed = urlsplit(target)
         except ValueError:
             fail(path, "E_RESOURCE", "Malformed reference")
         if parsed.scheme in ("http", "https") and parsed.netloc:
             continue
         if parsed.scheme or parsed.netloc or not parsed.path:
             fail(path, "E_RESOURCE", "Prohibited reference target")
-        relative(parsed.path)
-        ref = str(PurePosixPath(path).parent / parsed.path)
+        decoded = unquote(parsed.path)
+        if "%" in decoded:
+            fail(path, "E_RESOURCE", "Ambiguous percent-encoded local reference")
+        relative(decoded)
+        ref = str(PurePosixPath(path).parent / decoded)
         if not ref.startswith(base + "/"):
             fail(path, "E_RESOURCE", "Reference escapes skill")
         target_path = ws.path(ref)
         if not target_path.is_file():
             fail(path, "E_RESOURCE", "Reference is not a file")
-
 
 def case_check(ws, base, risk):
     path = base + "/tests/cases.json"
@@ -359,14 +390,20 @@ def build(root):
         for k, d in taxonomy.items():
             if d.get("parent_id") is not None and (not isinstance(d["parent_id"], str) or d["parent_id"] not in taxonomy):
                 fail("registry/taxonomy.yaml", "E_CATALOG", "Dangling taxonomy parent")
+        parent_graph({k: d.get("parent_id") for k, d in taxonomy.items()}, "registry/taxonomy.yaml")
+        nonleaf = {d.get("parent_id") for d in taxonomy.values()}
         for k, c in catalog.items():
             if (not valid_id(k) or c.get("name") != k or not isinstance(c.get("domain"), str)
-                    or c["domain"] not in taxonomy or c.get("maturity") not in ("planned", "draft", "reviewed", "validated", "deprecated")):
+                    or c["domain"] not in taxonomy or c["domain"] in nonleaf or c.get("maturity") not in ("planned", "draft", "reviewed", "validated", "deprecated")):
                 fail("registry/skill-catalog.yaml", "E_CATALOG", "Invalid catalog identity or maturity")
             refs = c.get("reference_sources")
             if not isinstance(refs, list) or any(not isinstance(s, str) or s not in sources for s in refs):
                 fail("registry/skill-catalog.yaml", "E_SOURCE", "Unknown catalog source")
         graph_check(catalog, "registry/skill-catalog.yaml")
+        for k, c in catalog.items():
+            if c.get("priority") == "MVP" and any(catalog[d].get("priority") != "MVP" for d in c["required_dependencies"]):
+                fail("registry/skill-catalog.yaml", "E_DEPENDENCY", "MVP dependency outside MVP: " + k)
+        replacements = {}
         dirs = ws.entries("skills")
         if sum(is_dir for _, is_dir in dirs) > 10_000:
             fail("skills", "E_LIMIT", "Skill count limit exceeded")
@@ -380,12 +417,15 @@ def build(root):
                 dirname = base.split("/")[-1]
                 if not valid_id(dirname) or dirname not in catalog:
                     fail(base, "E_CATALOG", "Directory is not a catalog skill")
+                reference_files = 0
                 for path, is_subdir in ws.inventory(base):
                     total += 1
                     if total > MAX_ENTRIES:
                         fail("skills", "E_LIMIT", "Global inventory budget exceeded")
-                    if not is_subdir and path.startswith(base + "/references/") and path.endswith(".md"):
-                        links(ws, path, ws.read(path, 2 * 1024 * 1024), base)
+                    if not is_subdir and path.startswith(base + "/references/"):
+                        reference_files += 1
+                        if path.endswith(".md"):
+                            links(ws, path, ws.read(path, 2 * 1024 * 1024), base)
                 main = base + "/SKILL.md"
                 meta_path = base + "/skill.yaml"
                 fm, body = frontmatter(ws.read(main), main, dirname)
@@ -414,8 +454,13 @@ def build(root):
                 if replacement and replacement["replacement_id"] is not None and (
                         replacement["replacement_id"] == dirname or replacement["replacement_id"] not in catalog):
                     fail(meta_path, "E_DEPENDENCY", "Invalid replacement ID")
-                if data["lifecycle"]["status"] == "validated" and any(x["reuse_status"] == "unverified" for x in data["sources"]):
-                    fail(meta_path, "E_RELEASE", "Unverified reuse in validated skill")
+                if replacement:
+                    replacements[dirname] = replacement["replacement_id"]
+                if data["lifecycle"]["status"] == "validated":
+                    if not reference_files:
+                        fail(base, "E_RESOURCE", "Validated skill requires reference resources")
+                    if any(x["reuse_status"] == "unverified" for x in data["sources"]):
+                        fail(meta_path, "E_RELEASE", "Unverified reuse in validated skill")
                 links(ws, main, body, base)
                 case_check(ws, base, data["risk"])
                 if len(body.splitlines()) > 250:
@@ -427,6 +472,7 @@ def build(root):
                                 "conflicts": sorted(data["conflicts"]), "source_ids": sorted(x["id"] for x in data["sources"])})
             except Invalid as exc:
                 issues.append(exc.issue)
+        parent_graph(replacements, "skills")
         by_id = {x["id"]: x for x in records}
         for record in records:
             if record["maturity"] == "validated":
