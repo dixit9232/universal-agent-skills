@@ -1,0 +1,3 @@
+# Portable workflow library
+
+Read [policy precedence](../docs/policy-precedence.md) and [core policies](../core/policies/README.md). Each [workflow record](catalog.json) contains triggers, inputs, conditional ordered steps, dependencies, outputs, validation, rollback and escalation. Select only matching workflow(s); skip conditional stages when irrelevant and record why. A one-line fix can use only discovery, small patch and focused check. High-risk operations require explicit authorization, rollback and applicable independent/specialist review. These are advisory plans, not an executor. Schema validates shape, not permissions or truth.
