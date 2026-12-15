@@ -2762,19 +2762,26 @@
       "domain": "assurance.debugging",
       "purpose": "Reproduce and diagnose a defect",
       "activation_signals": [
-        "error crash regression or failed check"
+        "Observed error, crash, unexpected behavior, regression or failed check.",
+        "Intermittent failure or measured performance regression needing causal diagnosis."
       ],
       "exclusion_signals": [
-        "new feature without defect"
+        "New feature or architecture proposal without a defect.",
+        "Pure review request without authorized reproduction or repair.",
+        "Unauthorized production debugging, sensitive data capture or live third-party testing."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose scoped relevant guidance only; no automatic dependency, execution or grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Technology-neutral debugging",
+        "Python",
+        "JavaScript and Node.js",
+        "Dart and Flutter",
+        "Git regression isolation"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Python 3.13 pdb docs, current Chrome/Node/Dart and Git manuals; inspect target SDK, runtime, platform, debugger and Git versions. No target runtime compatibility claimed.",
       "risk": "moderate",
       "expected_outputs": [
         "root cause and regression fix"
@@ -2787,10 +2794,15 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S63",
+        "S64",
+        "S65",
+        "S66",
+        "S67"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft only; independent and behavioral verification pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Software engineer",
       "target_milestone": "v0.1.0",
@@ -2804,19 +2816,24 @@
       "domain": "assurance.review",
       "purpose": "Review changes for correctness and risks",
       "activation_signals": [
-        "diff PR or independent review"
+        "Review a diff, pull request, exact change or implementation candidate.",
+        "Assess correctness, regression risk, design or test evidence before acceptance."
       ],
       "exclusion_signals": [
-        "new implementation request alone"
+        "New implementation request alone or simple factual explanation.",
+        "Automatic patching, posting approval, merge or release without separate scope.",
+        "Unqualified certification or independent-review claims for one's own work."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose scoped relevant guidance only; no automatic dependency, execution or grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Technology-neutral code review",
+        "Git diffs and pull requests",
+        "Software engineering, security and verification"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Google Engineering Practices and GitHub living review documentation; inspect exact revision, target manifests, project policies and test evidence. No platform or independent reviewer certification.",
       "risk": "moderate",
       "expected_outputs": [
         "findings with severity and evidence"
@@ -2829,10 +2846,14 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S68",
+        "S69",
+        "S70",
+        "S71"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft only; independent and behavioral verification pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Senior reviewer",
       "target_milestone": "v0.1.0",
@@ -2888,19 +2909,24 @@
       "domain": "assurance.version-control",
       "purpose": "Perform safe Git operations with provenance",
       "activation_signals": [
-        "commit branch merge or recovery task"
+        "Inspect or perform explicitly scoped Git status, diff, commit, branch, merge, push or recovery task.",
+        "Resolve Git conflicts or recover a known revision without losing unrelated work."
       ],
       "exclusion_signals": [
-        "non-Git code explanation"
+        "Non-Git code explanation or implementation with no version-control request.",
+        "Unauthorized force-push, deletion, cleanup, reset, credential access or protection bypass.",
+        "Publishing, merging, changing repository settings or releasing without explicit authority."
       ],
       "required_dependencies": [],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "No hard conflict. Compose scoped relevant guidance only; no automatic dependency, execution or grant.",
       "supported_stacks": [
-        "technology-neutral unless task evidence requires specialization"
+        "Git CLI",
+        "Git hosting and protected branches",
+        "Local and remote repository workflows"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Git version-selectable command manuals and GitHub protected-branch docs; detect actual git version, repository, branch, worktrees, remote and protections. No command executed by skill discovery; host/API capabilities vary.",
       "risk": "moderate",
       "expected_outputs": [
         "verified Git state and reversible operation"
@@ -2913,10 +2939,19 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S72",
+        "S73",
+        "S74",
+        "S75",
+        "S76",
+        "S77",
+        "S78",
+        "S79",
+        "S80"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft only; independent and behavioral verification pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Software engineer",
       "target_milestone": "v0.1.0",

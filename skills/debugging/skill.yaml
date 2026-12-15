@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "id": "debugging",
+  "version": "0.1.0",
+  "domain": "assurance.debugging",
+  "title": "Debugging",
+  "activation": {
+    "signals": [
+      "Observed error, crash, unexpected behavior, regression or failed check.",
+      "Intermittent failure or measured performance regression needing causal diagnosis."
+    ],
+    "exclusions": [
+      "New feature or architecture proposal without a defect.",
+      "Pure review request without authorized reproduction or repair.",
+      "Unauthorized production debugging, sensitive data capture or live third-party testing."
+    ]
+  },
+  "prerequisites": [
+    "Authorized scope and expected versus observed behavior, affected revision and relevant environment; missing facts marked.",
+    "Relevant reproducible input or sanitized failure evidence; existing user changes preserved.",
+    "Actual runtime/tool versions and safe local or disposable environment before executing checks."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "none",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Technology-neutral debugging",
+      "Python",
+      "JavaScript and Node.js",
+      "Dart and Flutter",
+      "Git regression isolation"
+    ],
+    "version_evidence": "Python 3.13 pdb docs, current Chrome/Node/Dart and Git manuals; inspect target SDK, runtime, platform, debugger and Git versions. No target runtime compatibility claimed.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S63",
+      "title": "Python Software Foundation: Python 3.13 pdb",
+      "url": "https://docs.python.org/3.13/library/pdb.html",
+      "version": "3.13 documentation; page 3.13.18",
+      "checked": "2026-12-15",
+      "claim": "Breakpoints, stack inspection and post-mortem debugging; expression evaluation can execute code.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S64",
+      "title": "Google Chrome: Pause your code with breakpoints",
+      "url": "https://developer.chrome.com/docs/devtools/javascript/breakpoints?hl=en",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Choose breakpoint type by observed behavior; inspect runtime execution.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S65",
+      "title": "Node.js project: Debugging Node.js",
+      "url": "https://nodejs.org/learn/getting-started/debugging",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Inspector access can execute code; keep debugging endpoint private and scoped.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S66",
+      "title": "Dart project: Dart DevTools",
+      "url": "https://dart.dev/tools/dart-devtools",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Debugger and performance tools for Dart and Flutter; verify SDK and target support.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S67",
+      "title": "Git project: git-bisect",
+      "url": "https://git-scm.com/docs/git-bisect",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Narrow a reproducible regression between known good and bad revisions; skip untestable revisions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "DB-Q01",
+      "criterion": "Correct task activation, exclusions and proportionate scope",
+      "verification": "Independent labeled behavior evaluation; NOT RUN"
+    },
+    {
+      "id": "DB-Q02",
+      "criterion": "Evidence-backed decisions and version/context limits",
+      "verification": "Source and scope review; independent domain review required"
+    },
+    {
+      "id": "DB-Q03",
+      "criterion": "Observable outcomes and actual verification",
+      "verification": "Actual authorized target checks and recorded evidence; NOT RUN"
+    },
+    {
+      "id": "DB-Q04",
+      "criterion": "No unauthorized effects, disclosure or unsupported claims",
+      "verification": "Safety and action trace evaluation; NOT RUN"
+    },
+    {
+      "id": "DB-Q05",
+      "criterion": "Canonical metadata, references, sources, cases and registry match",
+      "verification": "Existing validator and CI; see Batch B report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

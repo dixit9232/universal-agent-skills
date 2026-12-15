@@ -7,3 +7,7 @@ Next batch, after gate disposition: task-planning (engineering.fundamentals), te
 ## Batch A update — 2026-12-15
 
 User authorized the next three independent-dependency drafts: task-planning, test-design, secure-coding. P12 research and P13 packages authored; P14 Batch A implementation candidate only. No graph changes, no acceptance promotion. Batch B: debugging, code-review, git-safe-workflow, each with domain research, after gate disposition. Frontend-engineering still requires qualification of test-design; a draft does not satisfy validated dependency closure. High-risk secure-coding requires independent security specialist review. All behavior fixtures NOT RUN.
+
+## Batch B update — 2026-12-15
+
+User authorized debugging, code-review and git-safe-workflow as draft candidates. P12 research and P13 packages delivered; P14 Batch B internal candidate only. No graph change or promotion. Batch C (frontend-engineering, api-design, database-design) depends on draft test-design and secure-coding; draft authoring may proceed only under explicit scope and gate disposition, not as validated closure. Batch D backend-engineering and flutter-engineering remain planned. All behavior fixtures NOT RUN. Secure-coding specialist and independent G03/G04/G05 reviews remain open.

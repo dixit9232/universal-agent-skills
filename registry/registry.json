@@ -4,6 +4,41 @@
     {
       "conditional_dependencies": [],
       "conflicts": [],
+      "description": "Review a scoped code diff or change for correctness, regression risk, security, maintainability and test adequacy. Use for pull requests, independent review requests or pre-merge quality checks; not for new implementation alone, automatic approval or unauthorized modifications.",
+      "domain": "assurance.review",
+      "id": "code-review",
+      "maturity": "draft",
+      "path": "skills/code-review",
+      "required_dependencies": [],
+      "source_ids": [
+        "S68",
+        "S69",
+        "S70",
+        "S71"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Diagnose reproducible defects, crashes, failed checks and regressions using evidence, controlled experiments and minimal verified fixes. Use for unexpected behavior, error traces, flaky failures or performance regressions; not for feature-only work, unauthorized production access or speculative rewrites.",
+      "domain": "assurance.debugging",
+      "id": "debugging",
+      "maturity": "draft",
+      "path": "skills/debugging",
+      "required_dependencies": [],
+      "source_ids": [
+        "S63",
+        "S64",
+        "S65",
+        "S66",
+        "S67"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
       "description": "Audit or improve web accessibility for HTML, CSS, JavaScript, TypeScript, React and Next.js against WCAG 2.2 AA. Use for keyboard access, focus, semantic controls, accessible names, forms, dialogs, contrast, reflow and route changes; not for native-only UI, backend tasks, generic redesign or unsupported conformance claims.",
       "domain": "applications.frontend",
       "id": "frontend-accessibility",
@@ -28,6 +63,28 @@
         "S40",
         "S41",
         "S42"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Perform scoped Git inspection, staging, commits, branching, integration and recovery while preserving user work and history. Use for Git operations, conflicts, safe pushes and rollback planning; not for unrelated code explanations, unauthorized history rewrites or destructive cleanup.",
+      "domain": "assurance.version-control",
+      "id": "git-safe-workflow",
+      "maturity": "draft",
+      "path": "skills/git-safe-workflow",
+      "required_dependencies": [],
+      "source_ids": [
+        "S72",
+        "S73",
+        "S74",
+        "S75",
+        "S76",
+        "S77",
+        "S78",
+        "S79",
+        "S80"
       ],
       "version": "0.1.0"
     },

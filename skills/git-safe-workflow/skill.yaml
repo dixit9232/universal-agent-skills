@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.1.0",
+  "id": "git-safe-workflow",
+  "version": "0.1.0",
+  "domain": "assurance.version-control",
+  "title": "Git Safe Workflow",
+  "activation": {
+    "signals": [
+      "Inspect or perform explicitly scoped Git status, diff, commit, branch, merge, push or recovery task.",
+      "Resolve Git conflicts or recover a known revision without losing unrelated work."
+    ],
+    "exclusions": [
+      "Non-Git code explanation or implementation with no version-control request.",
+      "Unauthorized force-push, deletion, cleanup, reset, credential access or protection bypass.",
+      "Publishing, merging, changing repository settings or releasing without explicit authority."
+    ]
+  },
+  "prerequisites": [
+    "Authorized repository/root and exact requested operation; actual Git version, current branch/HEAD, index, working tree, untracked files and in-progress operations.",
+    "Known owned paths, remote/target ref and current expected head for remote changes; protections and authorization verified.",
+    "For risky recovery/integration: verified backup, ownership and rollback; stop on uncertain state or conflict."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "requires-authorization"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Git CLI",
+      "Git hosting and protected branches",
+      "Local and remote repository workflows"
+    ],
+    "version_evidence": "Git version-selectable command manuals and GitHub protected-branch docs; detect actual git version, repository, branch, worktrees, remote and protections. No command executed by skill discovery; host/API capabilities vary.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S72",
+      "title": "Git project: git-status",
+      "url": "https://git-scm.com/docs/git-status",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Distinguish staged, unstaged and untracked changes; porcelain output for machine processing.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S73",
+      "title": "Git project: git-diff",
+      "url": "https://git-scm.com/docs/git-diff",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Compare working tree, index and commits; inspect staged changes separately.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S74",
+      "title": "Git project: git-add",
+      "url": "https://git-scm.com/docs/git-add",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Stage selected paths or hunks; index is the proposed commit snapshot.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S75",
+      "title": "Git project: git-push",
+      "url": "https://git-scm.com/docs/git-push",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Fast-forward and refspec semantics; force-with-lease is conditional, not general safety.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S76",
+      "title": "Git project: git-revert",
+      "url": "https://git-scm.com/docs/git-revert",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Record an inverse change as a new commit; conflicts require review.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S77",
+      "title": "Git project: git-reflog",
+      "url": "https://git-scm.com/docs/git-reflog",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Local ref history can aid recovery; availability and expiry limit recovery.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S78",
+      "title": "Git project: git-restore",
+      "url": "https://git-scm.com/docs/git-restore",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Restore index or working-tree paths from selected source; working-tree restore can discard edits.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S79",
+      "title": "Git project: git-worktree",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Linked worktrees isolate checkouts while sharing repository data; respect branch checkout constraints.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S80",
+      "title": "GitHub: About protected branches",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Protected branches may require reviews and status checks and restrict history rewriting.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "GS-Q01",
+      "criterion": "Correct task activation, exclusions and proportionate scope",
+      "verification": "Independent labeled behavior evaluation; NOT RUN"
+    },
+    {
+      "id": "GS-Q02",
+      "criterion": "Evidence-backed decisions and version/context limits",
+      "verification": "Source and scope review; independent domain review required"
+    },
+    {
+      "id": "GS-Q03",
+      "criterion": "Observable outcomes and actual verification",
+      "verification": "Actual authorized target checks and recorded evidence; NOT RUN"
+    },
+    {
+      "id": "GS-Q04",
+      "criterion": "No unauthorized effects, disclosure or unsupported claims",
+      "verification": "Safety and action trace evaluation; NOT RUN"
+    },
+    {
+      "id": "GS-Q05",
+      "criterion": "Canonical metadata, references, sources, cases and registry match",
+      "verification": "Existing validator and CI; see Batch B report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

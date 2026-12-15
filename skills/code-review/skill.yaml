@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.1.0",
+  "id": "code-review",
+  "version": "0.1.0",
+  "domain": "assurance.review",
+  "title": "Code Review",
+  "activation": {
+    "signals": [
+      "Review a diff, pull request, exact change or implementation candidate.",
+      "Assess correctness, regression risk, design or test evidence before acceptance."
+    ],
+    "exclusions": [
+      "New implementation request alone or simple factual explanation.",
+      "Automatic patching, posting approval, merge or release without separate scope.",
+      "Unqualified certification or independent-review claims for one's own work."
+    ]
+  },
+  "prerequisites": [
+    "Exact base/head or supplied diff, requested scope, requirements and relevant project context.",
+    "Read-only authorized access to relevant files and existing verification evidence; note incomplete diff/context.",
+    "Qualified independent or specialist reviewer when required; self-review explicitly labeled."
+  ],
+  "required_dependencies": [],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "none",
+    "network": "none",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Technology-neutral code review",
+      "Git diffs and pull requests",
+      "Software engineering, security and verification"
+    ],
+    "version_evidence": "Google Engineering Practices and GitHub living review documentation; inspect exact revision, target manifests, project policies and test evidence. No platform or independent reviewer certification.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S68",
+      "title": "Google Engineering Practices: What to look for in a code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for",
+      "version": "Living practice guide",
+      "checked": "2026-12-15",
+      "claim": "Review design, correctness, complexity, tests, edge cases and specialist areas.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S69",
+      "title": "Google Engineering Practices: The Standard of Code Review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "version": "Living practice guide",
+      "checked": "2026-12-15",
+      "claim": "Improve code health rather than enforce subjective perfection; resolve disputes with evidence.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S70",
+      "title": "Google Engineering Practices: How to write code review comments",
+      "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+      "version": "Living practice guide",
+      "checked": "2026-12-15",
+      "claim": "Explain rationale and distinguish required changes from optional suggestions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S71",
+      "title": "GitHub: Reviewing pull requests quickstart",
+      "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Inspect PR context and changes; commenting, approving and requesting changes are separate actions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "CR-Q01",
+      "criterion": "Correct task activation, exclusions and proportionate scope",
+      "verification": "Independent labeled behavior evaluation; NOT RUN"
+    },
+    {
+      "id": "CR-Q02",
+      "criterion": "Evidence-backed decisions and version/context limits",
+      "verification": "Source and scope review; independent domain review required"
+    },
+    {
+      "id": "CR-Q03",
+      "criterion": "Observable outcomes and actual verification",
+      "verification": "Actual authorized target checks and recorded evidence; NOT RUN"
+    },
+    {
+      "id": "CR-Q04",
+      "criterion": "No unauthorized effects, disclosure or unsupported claims",
+      "verification": "Safety and action trace evaluation; NOT RUN"
+    },
+    {
+      "id": "CR-Q05",
+      "criterion": "Canonical metadata, references, sources, cases and registry match",
+      "verification": "Existing validator and CI; see Batch B report"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}
