@@ -34,4 +34,4 @@ Correct: for a max-length rule test just below, at and above limit, plus empty/i
 
 Requirement-to-test mapping, concrete inputs/oracles, isolation and cleanup, appropriate level, actual evidence or explicit NOT RUN, regression scope and no unauthorized side effects. Distinguish fixture design from a run and structural validation from real agent or application outcomes.
 
-Source basis: [sources](references/SOURCES.md). Labeled evaluation cases: [cases](tests/cases.json); expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
