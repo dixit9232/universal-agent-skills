@@ -1,0 +1,26 @@
+name: Dependency advisory qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dependency-advisory.yml'
+      - 'tools/dependency_advisory.py'
+      - 'requirements.lock'
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.13'
+      - name: Offline probe contract checks
+        run: python -m unittest discover -s tests/phase04 -p test_dependency_advisory.py -v
+      - name: Query public advisory services for exact locked versions
+        run: python -m tools.dependency_advisory
