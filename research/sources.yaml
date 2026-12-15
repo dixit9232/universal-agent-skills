@@ -2053,6 +2053,30 @@
       "confidence": "Limited to official indexed excerpt",
       "reuse": "Reference only; original analysis; rights review before further reuse",
       "evidence": "Primary documentation or indexed excerpt; no native behavior or security certification"
+    },
+    {
+      "id": "S172",
+      "organization": "PyPI",
+      "title": "JSON API — Get a release",
+      "url": "https://docs.pypi.org/api/json/",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Release-specific JSON endpoint exposes advisory array and upload-provided metadata; metadata is not a verified installed artifact.",
+      "confidence": "High for documented API contract; external advisory coverage limited",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation reviewed; exact advisory workflow results recorded separately"
+    },
+    {
+      "id": "S173",
+      "organization": "OSV",
+      "title": "POST /v1/querybatch",
+      "url": "https://google.github.io/osv.dev/post-v1-querybatch/",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Batch package/version queries have ordered responses and potential per-query pagination; incomplete results must not be interpreted as clear.",
+      "confidence": "High for documented API contract; external advisory coverage limited",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation reviewed; exact advisory workflow results recorded separately"
     }
   ]
 }
