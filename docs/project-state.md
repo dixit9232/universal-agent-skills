@@ -36,7 +36,7 @@
 
 - Phase 09.4 Batch A follow-up: 24 priority cases/69 planned runs, 21 proposed synthetic scenario files, 3 deliberately empty contexts. Controller-only docs/phase09-batch-a-inputs.json and docs/phase09-batch-a.md created; mappings and fixture pins checked. Both prior exact CI matrices fully reconciled. No authorized native execution endpoint or configured model API key available; no actual runs, no new framework code or CI, no skill promotion. Batch A 0/24 cases, 0/69 runs; G09 HOLD.
 
-- Phase 10 preparation: P23/P24 bounded documentation, NO-GO snapshot, release checklist and plan, quickstart and troubleshooting. Two source records S181–S182 (182 total). Three new structural methods (132 expected total); exact CI pending. Zero approved release skills; no tag, archive, publication or deployment. Prior Phase 09 native execution and independent gates remain BLOCKED/HOLD. See docs/phase10-verification.md.
+- Phase 10 preparation: P23/P24 bounded documentation, NO-GO snapshot, release checklist and plan, quickstart and troubleshooting. Two source records S181–S182 (182 total). Three new structural methods (132 expected total); exact candidate 8428fe44127d5d18044ed2a52a70a998b31de881, CI 49523849964: validate (windows-latest) job 152470132104: in_progress; validate (ubuntu-latest) job 152470132870: completed / success (Ran 132 tests in 20.622s; OK); validate (macos-latest) job 152470132997: in_progress. Zero approved release skills; no tag, archive, publication or deployment. Prior Phase 09 native execution and independent gates remain BLOCKED/HOLD. See docs/phase10-verification.md.
 
 ## Skill status
 
