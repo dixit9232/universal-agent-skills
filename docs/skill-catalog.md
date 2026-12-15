@@ -1,6 +1,6 @@
 # P05 — Master skill catalog
 
-Canonical machine-readable planning registry: registry/skill-catalog.yaml. 74 candidate records across 54 child domains. 64 planned, ten drafts (frontend-accessibility, task-planning, test-design, secure-coding, debugging, code-review, git-safe-workflow, frontend-engineering, api-design, database-design); zero reviewed or validated. Initial target: v0.1.0, twelve candidates, author at most three per batch.
+Canonical machine-readable planning registry: registry/skill-catalog.yaml. 74 candidate records across 54 child domains. 62 planned, all twelve MVP drafts (frontend-accessibility, task-planning, test-design, secure-coding, debugging, code-review, git-safe-workflow, frontend-engineering, api-design, database-design, backend-engineering, flutter-engineering); zero reviewed or validated. Initial target: v0.1.0, twelve candidates, author at most three per batch.
 
 ## Ranking method
 

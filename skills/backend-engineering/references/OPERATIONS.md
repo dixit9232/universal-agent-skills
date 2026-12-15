@@ -1,0 +1,15 @@
+# Security, reliability, performance and operations
+
+Production-oriented guidance, not production authority. Use S51/S53/S54/S55/S59 and actual stack controls. Authenticate via established libraries, validate token signature and expected issuer/audience/expiry for relevant token type; derive tenant/actor from trusted context, use policy checks for objects and actions, deny by default. OAuth/OIDC redirect and token flows use established provider/library configuration. Do not invent cryptography, disable TLS verification, expose debug or log credentials. Use parameterized values and allowlisted dynamic identifiers; prevent mass assignment and unsafe serialization. Rate-limit costly actions with appropriate identity and storage; distinguish abuse controls from authorization. Limit request body and file processing, validate content and isolate untrusted data. Use environment-specific secret stores, least privilege, redaction and rotation; no live secret retrieval.
+
+| Failure mode | Decision | Evidence |
+|---|---|---|
+| Duplicate command/delivery | Atomic business invariant and durable deduplication if contract requires | Duplicate, concurrent and retry cases |
+| Timeout/dependency outage | Bounded deadline, retry only safe operation, backoff/jitter, circuit/bulkhead when justified | Fault injection and recovery |
+| Commit vs message publication | After-commit for visibility; outbox for atomic persistence of publication intent, retry/reconcile | Crash between commit and dispatch, duplicate consumer |
+| Pool/queue pressure | Bound concurrent work and queue length; reject/degrade predictably | Representative saturation metrics |
+| Tenant-specific caching | Private scoped keys or no cache; invalidate after relevant state change | Cross-tenant denial and stale-data cases |
+
+S116 OpenTelemetry signals: use existing structured logging and correlation identifiers; traces/metrics where installed and appropriate. Measure p50/p95/p99 latency with sample count, throughput, errors, saturation, event-loop delay or worker/DB/queue metrics as relevant. Avoid sensitive payloads and unbounded metric labels. No exporter or external telemetry endpoint without authorization. Measure comparable workload and environment before optimization; test query shape/index before cache or architecture changes. Local health/readiness checks should avoid exposing internal data; readiness reflects dependencies needed for service traffic, liveness should not amplify dependency outages. Graceful shutdown stops admission and drains/cancels bounded in-flight work according to runtime. No guaranteed SLA without measurement.
+
+Rollout plan: backwards-compatible contract/schema, configuration and artifact integrity, local tests, recovery trigger, previous compatible artifact and verified data recovery. Separate approval for deployment, infrastructure, production migration and secrets. Do not claim rollback reverses committed external effects. Microservices introduce network failure, consistency and observability costs; require evidence before splitting.

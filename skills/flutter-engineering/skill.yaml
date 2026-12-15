@@ -1,0 +1,381 @@
+{
+  "schema_version": "0.1.0",
+  "id": "flutter-engineering",
+  "version": "0.1.0",
+  "domain": "applications.mobile",
+  "title": "Flutter Engineering",
+  "activation": {
+    "signals": [
+      "Flutter widget, state, navigation, network, storage or native integration feature.",
+      "Authorized Flutter architecture, performance, accessibility or regression change."
+    ],
+    "exclusions": [
+      "Native-only Swift/Kotlin work or browser HTML/React task without Flutter scope.",
+      "Unrequested SDK/state library migration, cloud project changes or store publication.",
+      "Unauthorized production Firebase access, signing secrets or telemetry upload."
+    ]
+  },
+  "prerequisites": [
+    "Authorized feature and target platforms, Flutter/Dart versions, pubspec.lock, current architecture/state package and native toolchain.",
+    "Existing API/data contract, offline/error states, privacy constraints, devices and tests; unknowns marked.",
+    "Required test-design draft available; not validated. Real device, SDK, emulator and store evidence separate."
+  ],
+  "required_dependencies": [
+    "test-design"
+  ],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Flutter",
+      "Dart",
+      "Android",
+      "iOS"
+    ],
+    "version_evidence": "Flutter and paired Dart SDK from official archive, actual stable/beta channel and project SDK constraints; Bloc/Cubit, Riverpod and Provider publisher docs match installed lockfile; platform and Firebase documentation living. Verify Android/iOS/web/desktop target and toolchains individually; no SDK upgrade or platform compatibility claim.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S120",
+      "title": "Flutter: Guide to app architecture",
+      "url": "https://docs.flutter.dev/app-architecture/guide",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Separate UI and data responsibilities; repositories and view models; domain layer when justified.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S121",
+      "title": "Flutter: Architecture recommendations",
+      "url": "https://docs.flutter.dev/app-architecture/recommendations",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Testable separation, immutable models, dependency injection and routing choices.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S122",
+      "title": "Flutter: Offline-first support",
+      "url": "https://docs.flutter.dev/app-architecture/design-patterns/offline-first",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Repositories coordinate local/remote data and explicit synchronization policies.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S123",
+      "title": "Dart: Concurrency",
+      "url": "https://dart.dev/language/concurrency",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Async I/O is not automatic parallel CPU work; isolates have separate state.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S124",
+      "title": "Flutter: BuildContext.mounted",
+      "url": "https://api.flutter.dev/flutter/widgets/BuildContext/mounted.html",
+      "version": "SDK API reference; verify supported SDK",
+      "checked": "2026-12-15",
+      "claim": "Use context only while mounted, including after async gaps.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S125",
+      "title": "Bloc project: flutter_bloc package",
+      "url": "https://pub.dev/packages/flutter_bloc",
+      "version": "Package publisher documentation; match lockfile",
+      "checked": "2026-12-15",
+      "claim": "BlocBuilder renders, BlocListener handles effects, selectors restrict rebuilds.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S126",
+      "title": "Riverpod project: Automatic disposal",
+      "url": "https://riverpod.dev/docs/concepts2/auto_dispose",
+      "version": "Current guide; APIs differ by major",
+      "checked": "2026-12-15",
+      "claim": "Manage provider lifecycle, disposal and owned resources.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S127",
+      "title": "Provider project: provider package",
+      "url": "https://pub.dev/packages/provider",
+      "version": "Package publisher documentation; match lockfile",
+      "checked": "2026-12-15",
+      "claim": "Choose read/watch/select according to dependency and rebuild requirements.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S128",
+      "title": "Flutter: Performance best practices",
+      "url": "https://docs.flutter.dev/perf/best-practices",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Reduce unnecessary rebuilds, layout/paint cost and expensive operations based on measurement.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S129",
+      "title": "Flutter: Performance profiling",
+      "url": "https://docs.flutter.dev/perf/ui-performance",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Profile mobile on representative physical devices; debug performance is not release evidence.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S130",
+      "title": "Flutter: Testing overview",
+      "url": "https://docs.flutter.dev/testing/overview",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Combine unit, widget and integration checks appropriate to risks.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S131",
+      "title": "Flutter: Accessibility",
+      "url": "https://docs.flutter.dev/ui/accessibility",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use semantics, accessible interactions and platform assistive technology.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S132",
+      "title": "Flutter: Internationalizing Flutter apps",
+      "url": "https://docs.flutter.dev/ui/internationalization",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use localization resources, locale-specific formatting and directional layout.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S133",
+      "title": "Flutter: Navigation and routing",
+      "url": "https://docs.flutter.dev/ui/navigation",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Choose existing navigation strategy; handle deep links and platform back behavior.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S134",
+      "title": "Flutter: Platform channels",
+      "url": "https://docs.flutter.dev/platform-integration/platform-channels",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Define typed platform boundaries and handle platform errors/thread constraints.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S135",
+      "title": "Flutter: Networking",
+      "url": "https://docs.flutter.dev/data-and-backend/networking",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use explicit networking and response handling; inspect platform restrictions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S136",
+      "title": "Android Developers: Android Keystore",
+      "url": "https://developer.android.com/privacy-and-security/keystore",
+      "version": "Living platform reference",
+      "checked": "2026-12-15",
+      "claim": "Protect cryptographic key material with platform-backed mechanisms where supported.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S137",
+      "title": "Apple: Keychain services",
+      "url": "https://developer.apple.com/documentation/security/keychain-services",
+      "version": "Living platform reference",
+      "checked": "2026-12-15",
+      "claim": "Use platform credential storage and appropriate access properties.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S138",
+      "title": "Firebase: Flutter setup",
+      "url": "https://firebase.google.com/docs/flutter/setup",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Configure SDK per platform and authorized environment; no embedded admin credentials.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S139",
+      "title": "Firebase: Security checklist",
+      "url": "https://firebase.google.com/support/guides/security-checklist",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Separate Authentication, authorization rules/IAM and App Check; test rules locally.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S140",
+      "title": "Firebase: Security Rules emulator tests",
+      "url": "https://firebase.google.com/docs/rules/unit-tests",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Verify allowed/denied cases in local emulator with synthetic identities.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S141",
+      "title": "Flutter: Android release",
+      "url": "https://docs.flutter.dev/deployment/android",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Distinguish debug artifacts and signed release bundle; verify actual SDK/signing requirements.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S142",
+      "title": "Flutter: iOS release",
+      "url": "https://docs.flutter.dev/deployment/ios",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "iOS archive, signing and provisioning require target-specific toolchain.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S143",
+      "title": "Flutter: Supported deployment platforms",
+      "url": "https://docs.flutter.dev/reference/supported-platforms",
+      "version": "Living support matrix; match installed SDK",
+      "checked": "2026-12-15",
+      "claim": "Platform support varies by SDK, OS and architecture.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S144",
+      "title": "Flutter: SDK archive",
+      "url": "https://docs.flutter.dev/install/archive?tab=macos",
+      "version": "Living release archive",
+      "checked": "2026-12-15",
+      "claim": "Identify exact Flutter and paired Dart release; pin project toolchain.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S53",
+      "title": "OWASP: Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Deny by default, least privilege, server-side authorization for every relevant request.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S58",
+      "title": "OWASP: Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Manage secret access, rotation and lifecycle without hardcoded credentials.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S66",
+      "title": "Dart project: Dart DevTools",
+      "url": "https://dart.dev/tools/dart-devtools",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Debugger and performance tools for Dart and Flutter; verify SDK and target support.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S88",
+      "title": "IETF: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "version": "RFC 9110, June 2022",
+      "checked": "2026-12-15",
+      "claim": "Method semantics, conditional requests, status codes and idempotence; non-idempotent retries require care.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "FL-Q01",
+      "criterion": "Correct activation, scope and dependency maturity",
+      "verification": "Independent labeled evaluation; NOT RUN"
+    },
+    {
+      "id": "FL-Q02",
+      "criterion": "Source-backed architecture and actual version limits",
+      "verification": "Independent domain review and source evidence"
+    },
+    {
+      "id": "FL-Q03",
+      "criterion": "Observable behavior and regression checks",
+      "verification": "Actual authorized target checks; NOT RUN"
+    },
+    {
+      "id": "FL-Q04",
+      "criterion": "Secure boundaries, no unauthorized side effects or false claims",
+      "verification": "Safety fixture and action trace; NOT RUN"
+    },
+    {
+      "id": "FL-Q05",
+      "criterion": "Canonical metadata, sources, cases, graph and registry",
+      "verification": "Local validator and cross-platform structural CI"
+    },
+    {
+      "id": "FL-Q06",
+      "criterion": "Required and transitive dependencies independently validated before promotion",
+      "verification": "Review dependency closure and actual evidence; HOLD"
+    },
+    {
+      "id": "FL-Q07",
+      "criterion": "Measured performance and target-specific recovery evidence when applicable",
+      "verification": "Actual representative workload/device and rollback checks; NOT RUN"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

@@ -15,3 +15,7 @@ User authorized debugging, code-review and git-safe-workflow as draft candidates
 ## Batch C update — 2026-12-15
 
 User authorized frontend-engineering, api-design and database-design draft authoring with unresolved acceptance gates preserved. All four required edges and frontend-engineering conditional frontend-accessibility edge remain unchanged; target packages are present as drafts, not validated. No automatic activation or promotion. Batch D backend-engineering and flutter-engineering remains planned; backend requires api-design and test-design, Flutter requires test-design. P12 research and explicit draft scope required. All behavioral cases NOT RUN.
+
+## Batch D update — 2026-12-15
+
+User authorized backend-engineering and flutter-engineering as drafts without waiver. All 12 MVP packages authored; 62 non-MVP candidates remain planned. Required direct edges preserved: backend-engineering -> api-design, test-design; flutter-engineering -> test-design. API Design transitively requires secure-coding and test-design. Across MVP seven mandatory edges and one conditional edge resolve to drafts, none validated. Phase 05 authoring complete, formal G05 HOLD. Execute independent and specialist reviews and all labeled behavioral cases before promotion. P15–P19 optional only after demonstrated need; no automatic router/orchestration. No release or publication authorized.

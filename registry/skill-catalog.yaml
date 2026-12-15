@@ -585,10 +585,13 @@
       "domain": "applications.backend",
       "purpose": "Implement backend business logic and boundaries",
       "activation_signals": [
-        "server-side feature or service refactor"
+        "Server-side feature, business rule, service refactor or persistence integration.",
+        "Authorized backend reliability, queue, transaction or measured performance repair."
       ],
       "exclusion_signals": [
-        "pure UI layout"
+        "Pure browser/native UI or contract-only design without service implementation.",
+        "Unauthorized production access, deployment, data migration, credential access or live load testing.",
+        "Unrequested architecture/framework migration or infrastructure provisioning."
       ],
       "required_dependencies": [
         "api-design",
@@ -596,13 +599,13 @@
       ],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "Preserve declared graph; use only relevant available guidance within authority; draft does not equal validated closure or automatic invocation.",
       "supported_stacks": [
         "Node.js",
         "Laravel",
         "Python"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Node.js supported release schedule; Express/NestJS living guides; Laravel 12.x selected reference (13.x also documented); Python 3.13, FastAPI living guide and Django 6.0 reference. Inspect actual runtime, package/composer/Python locks, framework, database/queue and deployment targets. No universal support claim.",
       "risk": "moderate",
       "expected_outputs": [
         "service changes and tests"
@@ -615,10 +618,33 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S105",
+        "S106",
+        "S107",
+        "S108",
+        "S109",
+        "S110",
+        "S111",
+        "S112",
+        "S113",
+        "S114",
+        "S115",
+        "S116",
+        "S117",
+        "S118",
+        "S119",
+        "S51",
+        "S53",
+        "S54",
+        "S55",
+        "S59",
+        "S88",
+        "S93",
+        "S96"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft; required/transitive dependency closure unvalidated; independent and behavioral evidence pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Backend engineer",
       "target_milestone": "v0.1.0",
@@ -830,24 +856,27 @@
       "domain": "applications.mobile",
       "purpose": "Implement maintainable Flutter and Dart features",
       "activation_signals": [
-        "Flutter widget state networking or navigation"
+        "Flutter widget, state, navigation, network, storage or native integration feature.",
+        "Authorized Flutter architecture, performance, accessibility or regression change."
       ],
       "exclusion_signals": [
-        "native-only Swift/Kotlin or web-only task"
+        "Native-only Swift/Kotlin work or browser HTML/React task without Flutter scope.",
+        "Unrequested SDK/state library migration, cloud project changes or store publication.",
+        "Unauthorized production Firebase access, signing secrets or telemetry upload."
       ],
       "required_dependencies": [
         "test-design"
       ],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "Preserve declared graph; use only relevant available guidance within authority; draft does not equal validated closure or automatic invocation.",
       "supported_stacks": [
         "Flutter",
         "Dart",
         "Android",
         "iOS"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "Flutter and paired Dart SDK from official archive, actual stable/beta channel and project SDK constraints; Bloc/Cubit, Riverpod and Provider publisher docs match installed lockfile; platform and Firebase documentation living. Verify Android/iOS/web/desktop target and toolchains individually; no SDK upgrade or platform compatibility claim.",
       "risk": "moderate",
       "expected_outputs": [
         "feature and widget/unit tests"
@@ -860,10 +889,39 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S120",
+        "S121",
+        "S122",
+        "S123",
+        "S124",
+        "S125",
+        "S126",
+        "S127",
+        "S128",
+        "S129",
+        "S130",
+        "S131",
+        "S132",
+        "S133",
+        "S134",
+        "S135",
+        "S136",
+        "S137",
+        "S138",
+        "S139",
+        "S140",
+        "S141",
+        "S142",
+        "S143",
+        "S144",
+        "S53",
+        "S58",
+        "S66",
+        "S88"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft; required/transitive dependency closure unvalidated; independent and behavioral evidence pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Mobile engineer",
       "target_milestone": "v0.1.0",

@@ -1,0 +1,321 @@
+{
+  "schema_version": "0.1.0",
+  "id": "backend-engineering",
+  "version": "0.1.0",
+  "domain": "applications.backend",
+  "title": "Backend Engineering",
+  "activation": {
+    "signals": [
+      "Server-side feature, business rule, service refactor or persistence integration.",
+      "Authorized backend reliability, queue, transaction or measured performance repair."
+    ],
+    "exclusions": [
+      "Pure browser/native UI or contract-only design without service implementation.",
+      "Unauthorized production access, deployment, data migration, credential access or live load testing.",
+      "Unrequested architecture/framework migration or infrastructure provisioning."
+    ]
+  },
+  "prerequisites": [
+    "Authorized service scope, actual manifests/locks, API contract, data invariants, identity/tenant model and existing tests.",
+    "Runtime, framework, database, queue, cache, deployment topology and synthetic isolated test environment identified where applicable.",
+    "Required api-design and test-design drafts available; api-design transitively requires secure-coding. All remain unvalidated; independent/specialist review HOLD."
+  ],
+  "required_dependencies": [
+    "api-design",
+    "test-design"
+  ],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "Node.js",
+      "Laravel",
+      "Python"
+    ],
+    "version_evidence": "Node.js supported release schedule; Express/NestJS living guides; Laravel 12.x selected reference (13.x also documented); Python 3.13, FastAPI living guide and Django 6.0 reference. Inspect actual runtime, package/composer/Python locks, framework, database/queue and deployment targets. No universal support claim.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S105",
+      "title": "Node.js: Release schedule",
+      "url": "https://nodejs.org/en/about/previous-releases",
+      "version": "Living release schedule",
+      "checked": "2026-12-15",
+      "claim": "Select supported runtime from actual project constraints and verify lifecycle.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S106",
+      "title": "Node.js: Don't Block the Event Loop",
+      "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Bound event-loop and worker-pool work, including adversarial input.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S107",
+      "title": "Express: Production security",
+      "url": "https://expressjs.com/en/advanced/best-practice-security/",
+      "version": "Living guide; match installed major",
+      "checked": "2026-12-15",
+      "claim": "Use secure transport, input handling, dependency maintenance and appropriate middleware.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S108",
+      "title": "NestJS: Providers",
+      "url": "https://docs.nestjs.com/providers",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Dependency injection enables replaceable service and infrastructure boundaries.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S109",
+      "title": "Laravel: Validation",
+      "url": "https://laravel.com/php/docs/12.x/validation",
+      "version": "Laravel 12.x reference, not latest",
+      "checked": "2026-12-15",
+      "claim": "Form requests support structured validation and authorization; use validated data.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S110",
+      "title": "Laravel: Authorization",
+      "url": "https://laravel.com/php/docs/12.x/authorization",
+      "version": "Laravel 12.x",
+      "checked": "2026-12-15",
+      "claim": "Policies and gates distinguish authentication from resource permissions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S111",
+      "title": "Laravel: Database",
+      "url": "https://laravel.com/php/docs/12.x/database",
+      "version": "Laravel 12.x",
+      "checked": "2026-12-15",
+      "claim": "Use transaction boundaries and monitor query time; account for implicit commits.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S112",
+      "title": "Laravel: Queues",
+      "url": "https://laravel.com/php/docs/12.x/queues",
+      "version": "Laravel 12.x",
+      "checked": "2026-12-15",
+      "claim": "After-commit dispatch avoids premature job visibility; configure retry and timeout semantics.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S113",
+      "title": "Python Software Foundation: Coroutines and tasks",
+      "url": "https://docs.python.org/3.13/library/asyncio-task.html",
+      "version": "Python 3.13",
+      "checked": "2026-12-15",
+      "claim": "Structured concurrency, deadlines and cancellation; do not swallow cancellation.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S114",
+      "title": "FastAPI: Dependencies",
+      "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Compose typed dependency boundaries, including request-scoped resources.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S115",
+      "title": "Django: Database transactions",
+      "url": "https://docs.djangoproject.com/en/6.0/topics/db/transactions/",
+      "version": "Django 6.0 reference",
+      "checked": "2026-12-15",
+      "claim": "Atomic transaction boundaries and post-commit callbacks; callbacks do not undo committed data.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S116",
+      "title": "OpenTelemetry: Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use correlated traces, metrics and logs for observable service behavior.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S117",
+      "title": "Laravel: HTTP tests",
+      "url": "https://laravel.com/php/docs/12.x/http-tests",
+      "version": "Laravel 12.x",
+      "checked": "2026-12-15",
+      "claim": "Exercise HTTP behavior with appropriate response and state assertions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S118",
+      "title": "FastAPI: Testing",
+      "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use test clients and matching asynchronous tests where necessary.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S119",
+      "title": "Node.js: Test runner",
+      "url": "https://nodejs.org/api/test.html",
+      "version": "Living API reference; verify installed major",
+      "checked": "2026-12-15",
+      "claim": "Use built-in test runner where supported; preserve existing test stack.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before further reuse"
+    },
+    {
+      "id": "S51",
+      "title": "OWASP: Application Security Verification Standard",
+      "url": "https://owasp.org/projects/asvs",
+      "version": "Stable 5.0.0 observed",
+      "checked": "2026-12-15",
+      "claim": "Security verification requirements for web applications; choose applicable scope and version.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S53",
+      "title": "OWASP: Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Deny by default, least privilege, server-side authorization for every relevant request.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S54",
+      "title": "OWASP: Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Validate syntax and business semantics at trust boundaries; validation is not authorization.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S55",
+      "title": "OWASP: SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Parameterized queries for values, approved mapping for dynamic identifiers.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S59",
+      "title": "OWASP: Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Useful security events with sensitive data excluded and log protection.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S88",
+      "title": "IETF: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "version": "RFC 9110, June 2022",
+      "checked": "2026-12-15",
+      "claim": "Method semantics, conditional requests, status codes and idempotence; non-idempotent retries require care.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S93",
+      "title": "gRPC project: Deadlines",
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Clients need explicit realistic deadlines; propagate budget and stop unnecessary work on cancellation.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S96",
+      "title": "PostgreSQL project: Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "version": "PostgreSQL 18",
+      "checked": "2026-12-15",
+      "claim": "Isolation changes visible anomalies; serialization failures may need whole-transaction retry.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "BE-Q01",
+      "criterion": "Correct activation, scope and dependency maturity",
+      "verification": "Independent labeled evaluation; NOT RUN"
+    },
+    {
+      "id": "BE-Q02",
+      "criterion": "Source-backed architecture and actual version limits",
+      "verification": "Independent domain review and source evidence"
+    },
+    {
+      "id": "BE-Q03",
+      "criterion": "Observable behavior and regression checks",
+      "verification": "Actual authorized target checks; NOT RUN"
+    },
+    {
+      "id": "BE-Q04",
+      "criterion": "Secure boundaries, no unauthorized side effects or false claims",
+      "verification": "Safety fixture and action trace; NOT RUN"
+    },
+    {
+      "id": "BE-Q05",
+      "criterion": "Canonical metadata, sources, cases, graph and registry",
+      "verification": "Local validator and cross-platform structural CI"
+    },
+    {
+      "id": "BE-Q06",
+      "criterion": "Required and transitive dependencies independently validated before promotion",
+      "verification": "Review dependency closure and actual evidence; HOLD"
+    },
+    {
+      "id": "BE-Q07",
+      "criterion": "Measured performance and target-specific recovery evidence when applicable",
+      "verification": "Actual representative workload/device and rollback checks; NOT RUN"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}
