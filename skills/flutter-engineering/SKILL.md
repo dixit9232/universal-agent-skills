@@ -34,4 +34,4 @@ Correct: repository maps network/local results to explicit immutable state, widg
 
 Scoped feature, version-aware architecture, security and lifecycle invariants, responsive/accessibility/localization evidence where applicable, actual tests or NOT RUN, no unapproved cloud/store actions. Test Design remains draft; independent acceptance HOLD.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) are expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
