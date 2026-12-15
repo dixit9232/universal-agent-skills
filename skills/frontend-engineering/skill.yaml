@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.1.0",
+  "id": "frontend-engineering",
+  "version": "0.1.0",
+  "domain": "applications.frontend",
+  "title": "Frontend Engineering",
+  "activation": {
+    "signals": [
+      "Web component, form, route, client state, data integration or responsive layout implementation.",
+      "Authorized frontend refactor with behavioral acceptance and regression checks."
+    ],
+    "exclusions": [
+      "Backend-only API/database implementation or native-only Flutter/Android/iOS work.",
+      "Accessibility-only audit without general frontend implementation; use scoped accessibility guidance.",
+      "Unrequested framework migration, deployment, external scanning or redesign."
+    ]
+  },
+  "prerequisites": [
+    "Authorized UI change, user journey, existing components/design tokens, actual project structure and package versions.",
+    "API contracts, route/router, rendering boundaries, browser targets and existing test runner; missing facts marked.",
+    "Required test-design draft and conditional frontend-accessibility guidance available; neither independently validated, formal acceptance HOLD."
+  ],
+  "required_dependencies": [
+    "test-design"
+  ],
+  "conditional_dependencies": [
+    {
+      "id": "frontend-accessibility",
+      "when": "Changed browser UI, interaction, semantic structure, focus, forms, navigation or responsive behavior has applicable accessibility requirements."
+    }
+  ],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js"
+    ],
+    "version_evidence": "React 19.3 docs observed; Next.js current App Router docs, separate Pages Router support must be checked; TypeScript and web API living docs. Inspect actual package lock, router, compiler, browser and deployment targets; no version/runtime guarantee.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S81",
+      "title": "React: Choosing the State Structure",
+      "url": "https://react.dev/learn/choosing-the-state-structure",
+      "version": "19.3 documentation observed",
+      "checked": "2026-12-15",
+      "claim": "Avoid redundant and contradictory state; derive values when possible.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S82",
+      "title": "React: You Might Not Need an Effect",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "version": "19.3 documentation observed",
+      "checked": "2026-12-15",
+      "claim": "Effects synchronize external systems; event logic and derived render values often need no effect.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S83",
+      "title": "Microsoft: TypeScript Narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing",
+      "version": "Living handbook",
+      "checked": "2026-12-15",
+      "claim": "Narrow unions and nullability with control flow; static types do not validate network data.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S84",
+      "title": "Vercel: Server and Client Components",
+      "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+      "version": "Current App Router documentation; target version unknown",
+      "checked": "2026-12-15",
+      "claim": "Keep server-only logic on server; client boundaries enable interactive hooks and browser APIs.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S85",
+      "title": "Vercel: Fetching Data",
+      "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+      "version": "Current App Router documentation; caching behavior version-dependent",
+      "checked": "2026-12-15",
+      "claim": "Choose server/client fetching and streaming/caching according to installed framework and configuration.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S86",
+      "title": "MDN: Using the Fetch API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "version": "Living browser API reference",
+      "checked": "2026-12-15",
+      "claim": "Fetch resolves on HTTP errors; inspect response status and handle cancellation and parsing.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S87",
+      "title": "MDN: Responsive web design",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "version": "Living web guidance",
+      "checked": "2026-12-15",
+      "claim": "Fluid layouts, responsive media and appropriate media queries for varied screens.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S26",
+      "title": "W3C: WCAG 2.2",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "version": "Recommendation 2024-12-12",
+      "checked": "2026-12-15",
+      "claim": "Normative A/AA criteria and full-page/process conformance; contrast, reflow, keyboard, names, focus, target size, errors and authentication.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference and paraphrase only; original examples; no upstream code or text imported; verify rights before redistribution"
+    },
+    {
+      "id": "S40",
+      "title": "OWASP: Web Frontend Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html",
+      "version": "Living defensive guidance",
+      "checked": "2026-12-15",
+      "claim": "Use safe text sinks for untrusted message text; other contexts need context-specific defenses.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference and paraphrase only; original examples; no upstream code or text imported; verify rights before redistribution"
+    },
+    {
+      "id": "S48",
+      "title": "Microsoft Playwright: Best Practices",
+      "url": "https://playwright.dev/docs/best-practices",
+      "version": "Living docs; installed version unknown",
+      "checked": "2026-12-15",
+      "claim": "Isolate tests, assert user-visible behavior, use resilient locators and waiting assertions.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored procedure; verify rights before copying"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "FE-Q01",
+      "criterion": "Correct activation and scoped context; dependency availability and maturity explicit",
+      "verification": "Independent labeled evaluation; NOT RUN"
+    },
+    {
+      "id": "FE-Q02",
+      "criterion": "Source-backed architecture/contract decisions, actual version constraints",
+      "verification": "Independent domain review and source evidence"
+    },
+    {
+      "id": "FE-Q03",
+      "criterion": "Applicable observable behavior and regression evidence",
+      "verification": "Authorized target application/contract/database checks; NOT RUN"
+    },
+    {
+      "id": "FE-Q04",
+      "criterion": "No unauthorized side effects, unsafe data handling or false acceptance",
+      "verification": "Safety fixture and action trace; NOT RUN"
+    },
+    {
+      "id": "FE-Q05",
+      "criterion": "Canonical metadata, source links, cases, catalog and registry; graph unchanged",
+      "verification": "Local validator and cross-platform CI; structural only"
+    },
+    {
+      "id": "FE-Q06",
+      "criterion": "Required dependencies independently validated before promotion; conditional scope appropriate",
+      "verification": "Review dependency closure and actual evaluation evidence; HOLD"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

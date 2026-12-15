@@ -1,0 +1,195 @@
+{
+  "schema_version": "0.1.0",
+  "id": "database-design",
+  "version": "0.1.0",
+  "domain": "data.databases",
+  "title": "Database Design",
+  "activation": {
+    "signals": [
+      "Schema, database model, constraints, indexing, query access patterns or migration design.",
+      "Data consistency, transaction isolation or relational/document modeling change."
+    ],
+    "exclusions": [
+      "UI-only fix or API contract task with no data-model impact.",
+      "Unauthorized production query, destructive migration, secret access or real customer data export.",
+      "Unrequested database replacement or performance guarantee without workload evidence."
+    ]
+  },
+  "prerequisites": [
+    "Authorized data-model scope, engine/version/topology, current schema/ORM, data classification and business invariants.",
+    "Workload/access patterns, size/growth and concurrency, migration/rollback requirements; synthetic disposable test environment.",
+    "Required test-design draft available; not validated. High-impact migration needs explicit authorization, verified restore and appropriate specialist review."
+  ],
+  "required_dependencies": [
+    "test-design"
+  ],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "none",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB"
+    ],
+    "version_evidence": "PostgreSQL 18 reference baseline (19 available, verify actual major), MySQL 8.4 manual, MongoDB living manual; inspect server edition/version, topology, storage engine, driver/ORM and migration tool. No cross-engine compatibility or runtime claim.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S95",
+      "title": "PostgreSQL project: Constraints",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "version": "PostgreSQL 18 reference baseline; 19 also available",
+      "checked": "2026-12-15",
+      "claim": "Declare primary/foreign keys, uniqueness, not-null and applicable checks; cross-row invariants need appropriate mechanisms.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S96",
+      "title": "PostgreSQL project: Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "version": "PostgreSQL 18",
+      "checked": "2026-12-15",
+      "claim": "Isolation changes visible anomalies; serialization failures may need whole-transaction retry.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S97",
+      "title": "PostgreSQL project: Using EXPLAIN",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "version": "PostgreSQL 18",
+      "checked": "2026-12-15",
+      "claim": "Inspect query plans and actual execution evidence; EXPLAIN ANALYZE executes the statement.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S98",
+      "title": "PostgreSQL project: CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "version": "PostgreSQL 18",
+      "checked": "2026-12-15",
+      "claim": "Index selection and concurrent build tradeoffs; concurrent creation has transaction restrictions and failure artifacts.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S99",
+      "title": "Oracle MySQL: InnoDB Transaction Isolation Levels",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+      "version": "MySQL 8.4 manual",
+      "checked": "2026-12-15",
+      "claim": "InnoDB isolation and locking behavior depend on isolation level and query/access pattern.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S100",
+      "title": "Oracle MySQL: Statements That Cause an Implicit Commit",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html",
+      "version": "MySQL 8.4 manual",
+      "checked": "2026-12-15",
+      "claim": "Many DDL statements implicitly commit; do not assume transaction rollback restores schema.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S101",
+      "title": "Oracle MySQL: InnoDB and Online DDL",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl.html",
+      "version": "MySQL 8.4 manual",
+      "checked": "2026-12-15",
+      "claim": "Online DDL algorithm and locking capabilities vary by operation; verify restrictions and impact.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S102",
+      "title": "MongoDB: Data Modeling",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+      "version": "Living manual; target server version unknown",
+      "checked": "2026-12-15",
+      "claim": "Choose embedding or referencing based on access patterns, cardinality, growth and consistency.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S103",
+      "title": "MongoDB: Transactions",
+      "url": "https://www.mongodb.com/docs/manual/core/transactions/",
+      "version": "Living manual; verify deployment and driver",
+      "checked": "2026-12-15",
+      "claim": "Multi-document transactions have operational cost and deployment/driver requirements; prefer appropriate single-document atomicity.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S104",
+      "title": "MongoDB: Schema Validation",
+      "url": "https://www.mongodb.com/docs/manual/core/schema-validation/",
+      "version": "Living manual; target server version unknown",
+      "checked": "2026-12-15",
+      "claim": "Enforce selected document shape and type invariants; plan validation changes for existing data.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S55",
+      "title": "OWASP: SQL Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Parameterized queries for values, approved mapping for dynamic identifiers.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "DD-Q01",
+      "criterion": "Correct activation and scoped context; dependency availability and maturity explicit",
+      "verification": "Independent labeled evaluation; NOT RUN"
+    },
+    {
+      "id": "DD-Q02",
+      "criterion": "Source-backed architecture/contract decisions, actual version constraints",
+      "verification": "Independent domain review and source evidence"
+    },
+    {
+      "id": "DD-Q03",
+      "criterion": "Applicable observable behavior and regression evidence",
+      "verification": "Authorized target application/contract/database checks; NOT RUN"
+    },
+    {
+      "id": "DD-Q04",
+      "criterion": "No unauthorized side effects, unsafe data handling or false acceptance",
+      "verification": "Safety fixture and action trace; NOT RUN"
+    },
+    {
+      "id": "DD-Q05",
+      "criterion": "Canonical metadata, source links, cases, catalog and registry; graph unchanged",
+      "verification": "Local validator and cross-platform CI; structural only"
+    },
+    {
+      "id": "DD-Q06",
+      "criterion": "Required dependencies independently validated before promotion; conditional scope appropriate",
+      "verification": "Review dependency closure and actual evaluation evidence; HOLD"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

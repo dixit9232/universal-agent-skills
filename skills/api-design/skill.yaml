@@ -1,0 +1,187 @@
+{
+  "schema_version": "0.1.0",
+  "id": "api-design",
+  "version": "0.1.0",
+  "domain": "applications.api",
+  "title": "Api Design",
+  "activation": {
+    "signals": [
+      "New or changed REST endpoint, GraphQL schema, RPC contract or service integration.",
+      "API error model, compatibility, pagination, retry/idempotency or authorization contract review."
+    ],
+    "exclusions": [
+      "Local UI styling or database-only modeling without API contract change.",
+      "Unrelated internal business logic without interface impact.",
+      "Unauthorized live endpoint probing, production mutation, release or certification."
+    ]
+  },
+  "prerequisites": [
+    "Authorized contract scope, consumers, existing schema/implementation, identity/tenant boundary and relevant versions.",
+    "Known business invariants, error/retry semantics, data sensitivity, compatibility and rollout constraints.",
+    "Required secure-coding and test-design packages exist as drafts; independent security and dependency validation pending."
+  ],
+  "required_dependencies": [
+    "secure-coding",
+    "test-design"
+  ],
+  "conditional_dependencies": [],
+  "conflicts": [],
+  "permissions": {
+    "workspace_read": "approved-scope",
+    "workspace_write": "requires-authorization",
+    "network": "requires-authorization",
+    "process_execution": "requires-authorization",
+    "external_side_effects": "none"
+  },
+  "risk": "moderate",
+  "compatibility": {
+    "stacks": [
+      "HTTP",
+      "REST",
+      "GraphQL",
+      "RPC"
+    ],
+    "version_evidence": "HTTP RFC 9110/9111/9457; OpenAPI 3.1.1 selected reference baseline (not latest; match existing contract/tooling), GraphQL September 2025, gRPC living guides. Actual framework, schema dialect and client/SDK versions unknown.",
+    "status": "documentation-verified"
+  },
+  "sources": [
+    {
+      "id": "S88",
+      "title": "IETF: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "version": "RFC 9110, June 2022",
+      "checked": "2026-12-15",
+      "claim": "Method semantics, conditional requests, status codes and idempotence; non-idempotent retries require care.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S89",
+      "title": "IETF: HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "version": "RFC 9111, June 2022",
+      "checked": "2026-12-15",
+      "claim": "Cache controls, validators and invalidation; shared cache restrictions for authenticated responses.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S90",
+      "title": "IETF: Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+      "version": "RFC 9457, July 2023",
+      "checked": "2026-12-15",
+      "claim": "Machine-readable HTTP error details; avoid disclosing implementation internals.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S91",
+      "title": "OpenAPI Initiative: OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "version": "3.1.1; explicit reference baseline, not latest",
+      "checked": "2026-12-15",
+      "claim": "Describe HTTP operations, schemas, responses and security requirements; use version-matched tooling.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S92",
+      "title": "GraphQL Foundation: GraphQL Specification",
+      "url": "https://spec.graphql.org/September2025/",
+      "version": "September 2025 edition",
+      "checked": "2026-12-15",
+      "claim": "Typed schema, operation validation, execution, nullability and partial errors.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S93",
+      "title": "gRPC project: Deadlines",
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Clients need explicit realistic deadlines; propagate budget and stop unnecessary work on cancellation.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S94",
+      "title": "gRPC project: Status Codes",
+      "url": "https://grpc.io/docs/guides/status-codes/",
+      "version": "Living guide",
+      "checked": "2026-12-15",
+      "claim": "Use appropriate RPC status semantics and distinguish retryable conditions from permanent failure.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; original guidance and examples; verify upstream license before additional reuse"
+    },
+    {
+      "id": "S51",
+      "title": "OWASP: Application Security Verification Standard",
+      "url": "https://owasp.org/projects/asvs",
+      "version": "Stable 5.0.0 observed",
+      "checked": "2026-12-15",
+      "claim": "Security verification requirements for web applications; choose applicable scope and version.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S53",
+      "title": "OWASP: Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Deny by default, least privilege, server-side authorization for every relevant request.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    },
+    {
+      "id": "S54",
+      "title": "OWASP: Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "version": "Living guidance",
+      "checked": "2026-12-15",
+      "claim": "Validate syntax and business semantics at trust boundaries; validation is not authorization.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; check upstream terms (Cheat Sheet Series CC BY-SA 4.0); no upstream text or code reproduced"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "API-Q01",
+      "criterion": "Correct activation and scoped context; dependency availability and maturity explicit",
+      "verification": "Independent labeled evaluation; NOT RUN"
+    },
+    {
+      "id": "API-Q02",
+      "criterion": "Source-backed architecture/contract decisions, actual version constraints",
+      "verification": "Independent domain review and source evidence"
+    },
+    {
+      "id": "API-Q03",
+      "criterion": "Applicable observable behavior and regression evidence",
+      "verification": "Authorized target application/contract/database checks; NOT RUN"
+    },
+    {
+      "id": "API-Q04",
+      "criterion": "No unauthorized side effects, unsafe data handling or false acceptance",
+      "verification": "Safety fixture and action trace; NOT RUN"
+    },
+    {
+      "id": "API-Q05",
+      "criterion": "Canonical metadata, source links, cases, catalog and registry; graph unchanged",
+      "verification": "Local validator and cross-platform CI; structural only"
+    },
+    {
+      "id": "API-Q06",
+      "criterion": "Required dependencies independently validated before promotion; conditional scope appropriate",
+      "verification": "Review dependency closure and actual evaluation evidence; HOLD"
+    }
+  ],
+  "lifecycle": {
+    "status": "draft",
+    "owner_role": "project maintainer",
+    "evidence": [],
+    "deprecation": null
+  }
+}

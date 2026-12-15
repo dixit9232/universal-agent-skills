@@ -472,10 +472,13 @@
       "domain": "applications.frontend",
       "purpose": "Implement maintainable browser UI",
       "activation_signals": [
-        "web component or state feature"
+        "Web component, form, route, client state, data integration or responsive layout implementation.",
+        "Authorized frontend refactor with behavioral acceptance and regression checks."
       ],
       "exclusion_signals": [
-        "backend-only or native-only task"
+        "Backend-only API/database implementation or native-only Flutter/Android/iOS work.",
+        "Accessibility-only audit without general frontend implementation; use scoped accessibility guidance.",
+        "Unrequested framework migration, deployment, external scanning or redesign."
       ],
       "required_dependencies": [
         "test-design"
@@ -484,7 +487,7 @@
         "frontend-accessibility"
       ],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "Preserve declared required and conditional edges; compose only relevant available guidance within authority; draft is not validated closure or automatic invocation.",
       "supported_stacks": [
         "HTML",
         "CSS",
@@ -493,7 +496,7 @@
         "React",
         "Next.js"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "React 19.3 docs observed; Next.js current App Router docs, separate Pages Router support must be checked; TypeScript and web API living docs. Inspect actual package lock, router, compiler, browser and deployment targets; no version/runtime guarantee.",
       "risk": "moderate",
       "expected_outputs": [
         "UI changes and tests"
@@ -506,10 +509,20 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S81",
+        "S82",
+        "S83",
+        "S84",
+        "S85",
+        "S86",
+        "S87",
+        "S26",
+        "S40",
+        "S48"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft; required dependency closure unvalidated; independent and behavioral evidence pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Frontend engineer",
       "target_milestone": "v0.1.0",
@@ -663,10 +676,13 @@
       "domain": "applications.api",
       "purpose": "Design or change API contracts",
       "activation_signals": [
-        "REST GraphQL RPC endpoint or integration"
+        "New or changed REST endpoint, GraphQL schema, RPC contract or service integration.",
+        "API error model, compatibility, pagination, retry/idempotency or authorization contract review."
       ],
       "exclusion_signals": [
-        "local UI styling"
+        "Local UI styling or database-only modeling without API contract change.",
+        "Unrelated internal business logic without interface impact.",
+        "Unauthorized live endpoint probing, production mutation, release or certification."
       ],
       "required_dependencies": [
         "secure-coding",
@@ -674,14 +690,14 @@
       ],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "Preserve declared required and conditional edges; compose only relevant available guidance within authority; draft is not validated closure or automatic invocation.",
       "supported_stacks": [
         "HTTP",
         "REST",
         "GraphQL",
         "RPC"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "HTTP RFC 9110/9111/9457; OpenAPI 3.1.1 selected reference baseline (not latest; match existing contract/tooling), GraphQL September 2025, gRPC living guides. Actual framework, schema dialect and client/SDK versions unknown.",
       "risk": "moderate",
       "expected_outputs": [
         "contract and error tests"
@@ -694,10 +710,20 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S88",
+        "S89",
+        "S90",
+        "S91",
+        "S92",
+        "S93",
+        "S94",
+        "S51",
+        "S53",
+        "S54"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft; required dependency closure unvalidated; independent and behavioral evidence pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "API engineer",
       "target_milestone": "v0.1.0",
@@ -1575,23 +1601,26 @@
       "domain": "data.databases",
       "purpose": "Design relational or document schema safely",
       "activation_signals": [
-        "schema or database model change"
+        "Schema, database model, constraints, indexing, query access patterns or migration design.",
+        "Data consistency, transaction isolation or relational/document modeling change."
       ],
       "exclusion_signals": [
-        "UI-only fix"
+        "UI-only fix or API contract task with no data-model impact.",
+        "Unauthorized production query, destructive migration, secret access or real customer data export.",
+        "Unrequested database replacement or performance guarantee without workload evidence."
       ],
       "required_dependencies": [
         "test-design"
       ],
       "conditional_dependencies": [],
       "conflicts": [],
-      "conflict_policy": "No known hard conflict at planning stage; review overlap and precedence before authoring",
+      "conflict_policy": "Preserve declared required and conditional edges; compose only relevant available guidance within authority; draft is not validated closure or automatic invocation.",
       "supported_stacks": [
         "PostgreSQL",
         "MySQL",
         "MongoDB"
       ],
-      "supported_versions": "Unverified; derive from project manifests and primary sources during P12; no runtime support claimed",
+      "supported_versions": "PostgreSQL 18 reference baseline (19 available, verify actual major), MySQL 8.4 manual, MongoDB living manual; inspect server edition/version, topology, storage engine, driver/ORM and migration tool. No cross-engine compatibility or runtime claim.",
       "risk": "moderate",
       "expected_outputs": [
         "schema migration and integrity tests"
@@ -1604,10 +1633,21 @@
       "reference_sources": [
         "S01",
         "S07",
-        "S08"
+        "S08",
+        "S95",
+        "S96",
+        "S97",
+        "S98",
+        "S99",
+        "S100",
+        "S101",
+        "S102",
+        "S103",
+        "S104",
+        "S55"
       ],
-      "source_scope": "Framework and taxonomy basis only; domain-specific primary research required in P12",
-      "maturity": "planned",
+      "source_scope": "P12 primary-source documentary research; P13 draft; required dependency closure unvalidated; independent and behavioral evidence pending",
+      "maturity": "draft",
       "owner": "project maintainer",
       "review_expertise": "Database engineer",
       "target_milestone": "v0.1.0",

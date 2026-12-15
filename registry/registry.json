@@ -4,6 +4,32 @@
     {
       "conditional_dependencies": [],
       "conflicts": [],
+      "description": "Design and evolve API contracts for HTTP REST, GraphQL and RPC with validated schemas, authorization boundaries, error semantics, compatibility, pagination and contract tests. Use for endpoint or integration contracts; not local UI styling, unrelated business logic or unapproved live deployment.",
+      "domain": "applications.api",
+      "id": "api-design",
+      "maturity": "draft",
+      "path": "skills/api-design",
+      "required_dependencies": [
+        "secure-coding",
+        "test-design"
+      ],
+      "source_ids": [
+        "S51",
+        "S53",
+        "S54",
+        "S88",
+        "S89",
+        "S90",
+        "S91",
+        "S92",
+        "S93",
+        "S94"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
       "description": "Review a scoped code diff or change for correctness, regression risk, security, maintainability and test adequacy. Use for pull requests, independent review requests or pre-merge quality checks; not for new implementation alone, automatic approval or unauthorized modifications.",
       "domain": "assurance.review",
       "id": "code-review",
@@ -15,6 +41,32 @@
         "S69",
         "S70",
         "S71"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [],
+      "conflicts": [],
+      "description": "Design relational and document database schemas, integrity constraints, indexes, transaction boundaries and safe migration plans for PostgreSQL, MySQL and MongoDB. Use for schema/model and data consistency changes; not UI-only work, unauthorized data access or production migration execution.",
+      "domain": "data.databases",
+      "id": "database-design",
+      "maturity": "draft",
+      "path": "skills/database-design",
+      "required_dependencies": [
+        "test-design"
+      ],
+      "source_ids": [
+        "S100",
+        "S101",
+        "S102",
+        "S103",
+        "S104",
+        "S55",
+        "S95",
+        "S96",
+        "S97",
+        "S98",
+        "S99"
       ],
       "version": "0.1.0"
     },
@@ -64,6 +116,36 @@
         "S40",
         "S41",
         "S42"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "conditional_dependencies": [
+        {
+          "id": "frontend-accessibility",
+          "when": "Changed browser UI, interaction, semantic structure, focus, forms, navigation or responsive behavior has applicable accessibility requirements."
+        }
+      ],
+      "conflicts": [],
+      "description": "Implement maintainable browser UI, components, state, data fetching and responsive interactions using HTML, CSS, JavaScript, TypeScript, React or Next.js. Use for web feature changes and refactoring; not backend-only, native-only, or accessibility-only audit tasks.",
+      "domain": "applications.frontend",
+      "id": "frontend-engineering",
+      "maturity": "draft",
+      "path": "skills/frontend-engineering",
+      "required_dependencies": [
+        "test-design"
+      ],
+      "source_ids": [
+        "S26",
+        "S40",
+        "S48",
+        "S81",
+        "S82",
+        "S83",
+        "S84",
+        "S85",
+        "S86",
+        "S87"
       ],
       "version": "0.1.0"
     },

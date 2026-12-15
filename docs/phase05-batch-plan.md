@@ -11,3 +11,7 @@ User authorized the next three independent-dependency drafts: task-planning, tes
 ## Batch B update — 2026-12-15
 
 User authorized debugging, code-review and git-safe-workflow as draft candidates. P12 research and P13 packages delivered; P14 Batch B internal candidate only. No graph change or promotion. Batch C (frontend-engineering, api-design, database-design) depends on draft test-design and secure-coding; draft authoring may proceed only under explicit scope and gate disposition, not as validated closure. Batch D backend-engineering and flutter-engineering remain planned. All behavior fixtures NOT RUN. Secure-coding specialist and independent G03/G04/G05 reviews remain open.
+
+## Batch C update — 2026-12-15
+
+User authorized frontend-engineering, api-design and database-design draft authoring with unresolved acceptance gates preserved. All four required edges and frontend-engineering conditional frontend-accessibility edge remain unchanged; target packages are present as drafts, not validated. No automatic activation or promotion. Batch D backend-engineering and flutter-engineering remains planned; backend requires api-design and test-design, Flutter requires test-design. P12 research and explicit draft scope required. All behavioral cases NOT RUN.
