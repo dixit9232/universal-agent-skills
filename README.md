@@ -27,3 +27,7 @@ The checked-in registry contains all twelve MVP draft canonical skills: [api-des
 ## Optional Phase 06 diagnostics
 
 See [context marker probe and explicit selection preflight](docs/phase06-diagnostics.md). No automatic router; native/manual discovery remains default. These are contributor diagnostics only, not validated host behavior.
+
+## Phase 08 compatibility and lifecycle
+
+See [host evidence](docs/phase08-compatibility.md) and [manual lifecycle](docs/phase08-lifecycle.md). No host is certified; all 12 skills remain drafts. Use the isolated educational fixture only for disposable compatibility tests, not a production install.
