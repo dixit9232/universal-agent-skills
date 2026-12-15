@@ -1,0 +1,53 @@
+name: Recovery and reference qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recovery-qualification.yml'
+      - 'tools/recovery_check.py'
+      - 'tools/reference_check.py'
+      - 'skills/**'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.13'
+      - name: Install exact observed Linux wheel hashes
+        run: python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.verified-wheels.lock
+      - name: Restore and validate exact committed history
+        run: python -m tools.recovery_check
+  upstream-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: agentskills/agentskills
+          ref: 83021e2be457a9b6679148719c1f6074f0ad975e
+          path: .reference-source
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.13'
+      - name: Isolated optional reference dependencies
+        run: python -m pip install --only-binary=:all: --no-deps strictyaml==1.7.3 python-dateutil==2.9.0.post0 six==1.17.0
+      - name: Validate using inspected pinned upstream source
+        env:
+          PYTHONPATH: .reference-source/skills-ref/src
+          PYTHONUTF8: '1'
+        run: |
+          python -m pip check
+          python -m tools.reference_check .reference-source
