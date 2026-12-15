@@ -34,4 +34,4 @@ Correct: use a scoped use case and atomic update for an authorized account chang
 
 Business invariant, secure contract, bounded architecture, transaction/resilience semantics, actual checks or NOT RUN, recovery and limitations. Required and transitive dependencies still drafts; independent and qualified security review required before promotion.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) are expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
