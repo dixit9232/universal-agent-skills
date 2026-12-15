@@ -22,9 +22,9 @@
 - Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: All three exact-candidate jobs SUCCESS: 277 passes, two expected skips, zero failures (279 scheduled); macOS job 152440151690 log retrieved during Phase 07, 92 passed and one skip in 15.715 s. Handoff bb5ccd645ddd4846d60d7e1890f3895ac71adbc2.
 - Phase 07: test change 96d208a4425a18ccc1e85b53e8afd539a806bbaf; evidence/ADR/source records S152–S154 (154 total). Exact candidate 20a443640ed3786f280cdb2bb4f2f06c09d03b04; CI 49517062740 completed SUCCESS on all three platforms: 295 passes, two expected filesystem skips, zero failures (297 scheduled). All six new methods passed on each platform.
 
-- Phase 08: documentary matrix for nine hosts, 11 additional source records S155–S165 (165 total), manual lifecycle guide and seven contributor test methods (106 expected total); exact candidate 66b78ebdeca377562a8880d8e72c48884fad4303; CI 49517974591: Ubuntu job 152449576397 PASS (106/106, 10.069 s); Windows PASS (105/106, 1 expected skip, 12.087 s); macOS queued at checkpoint.
+- Phase 08: documentary matrix for nine hosts, 11 additional source records S155–S165 (165 total), manual lifecycle guide and seven contributor test methods (106 expected total); exact candidate 66b78ebdeca377562a8880d8e72c48884fad4303; CI 49517974591: Ubuntu job 152449576397 PASS (106/106, 10.069 s); Windows PASS (105/106, 1 expected skip, 12.087 s); macOS PASS (105/106, 1 expected skip, 15.573 s); 316 passes, 2 expected skips, zero failures (318 scheduled).
 
-- Phase 09: sources S166–S171 (171 total), fixture inventory and evaluation protocol, validator expectation integrity hardening, eight new methods (114 expected total); exact CI pending.
+- Phase 09: sources S166–S171 (171 total), fixture inventory and evaluation protocol, validator expectation integrity hardening, eight new methods (114 total); exact candidate 26ea3a2113e2f347f1cf70713bb13ca0ad0f2b69; run 49518911508 SUCCESS on Linux, macOS and Windows: 340 passes, 2 expected filesystem skips, zero failures (342 scheduled). All eight new methods passed on each runner.
 
 ## Skill status
 
@@ -92,9 +92,10 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Phase 07 exact-candidate CI | PASS: Linux 99/99; macOS 98/99 and Windows 98/99 (one expected case-insensitive filesystem skip each) |
 | G07 independent acceptance | HOLD; T-F020 runtime NOT RUN |
 | Phase 08 documentation | Nine host records; no certified compatibility |
-| Phase 08 filesystem simulations / matrix checks | Ubuntu PASS (106/106); Windows PASS (105/106, 1 skip); macOS pending |
+| Phase 08 filesystem simulations / matrix checks | PASS all three platforms: 316 passes, 2 expected skips |
 | G08 independent acceptance | HOLD; H01–H12 native NOT RUN; FR-021/022 deferred |
-| Phase 09 internal review | Scoped candidate; QA-01 remediation CI pending |
+| Phase 09 internal review | Scoped candidate; QA-01 regression PASS on all three platforms |
+| Phase 09 exact-candidate CI | PASS: Linux 114/114; Windows and macOS 113/114 each (one expected case-insensitive filesystem skip each) |
 | Phase 09 behavioral evidence | 170 fixtures inventoried; 0 executed |
 | G09 independent acceptance | HOLD; security specialist and release evidence missing |
 | Validated dependency closure | HOLD |
@@ -114,7 +115,7 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 
 P15/P16 handbook and source review establish no measured native skill-selection deficiency. ADR 0007 retains deferral of full FR-018/019; ADR 0009 adds bounded FR-017 contributor diagnostics only. Context marker probe reads no project file content and collects no versions/commands/Git state; explicit selection preflight does not interpret prompts, auto-activate or grant execution. No paid service, new dependency, host hook, automatic scanner or runtime. CI concurrency keyed by commit to preserve evidence. Refined candidate fixes malformed maturity handling. Native/manual fallback retained.
 
-Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 remains deferred under ADR 0010; Phase 07 exact CI reconciliation COMPLETE. Phase 08 documentary/manual lifecycle candidate delivered; exact CI and independent review pending. Native host checks start with Codex when an authorized runtime is accessible. FR-021/022 deferred; no speculative adapter or installer. Phase 09 internal review, fixture integrity hardening and evaluation protocol delivered; reconcile Phase 08 macOS and Phase 09 exact CI. Obtain authorized separate native runtime and independent reviewers before behavior/release acceptance; do not promote skills. Obtain independent G03–G07 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection or workflow planner require measured gap, dependency disposition and independent ADR review. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
+Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 remains deferred under ADR 0010; Phase 07 exact CI reconciliation COMPLETE. Phase 08 documentary/manual lifecycle candidate delivered; exact CI PASS, independent review pending. Native host checks start with Codex when an authorized runtime is accessible. FR-021/022 deferred; no speculative adapter or installer. Phase 09 internal review, fixture integrity hardening and evaluation protocol delivered; Phase 08 and Phase 09 exact CI reconciliation COMPLETE. Obtain authorized separate native runtime and independent reviewers before behavior/release acceptance; do not promote skills. Obtain independent G03–G07 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection or workflow planner require measured gap, dependency disposition and independent ADR review. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
 
 ## Continuity
 
