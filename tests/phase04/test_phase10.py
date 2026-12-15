@@ -7,7 +7,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/quickstart.md",
         "docs/troubleshooting.md", "docs/release-checklist.md",
-        "docs/phase10-release-plan.md")
+        "docs/phase10-release-plan.md", "docs/phase11-demo.md",
+        "docs/phase11-launch.md", "docs/maintenance.md",
+        "docs/phase11-verification.md")
 
 
 class ReleaseReadinessTests(unittest.TestCase):
