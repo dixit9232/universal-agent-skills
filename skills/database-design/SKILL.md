@@ -34,4 +34,4 @@ Correct: enforce uniqueness for tenant-scoped business key and test two concurre
 
 Explicit invariants, model and query rationale, version-aware transaction/index/migration plan, authorized local evidence or NOT RUN, safe recovery and dependency qualification limits. No production migration or performance claim.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) are expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
