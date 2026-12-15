@@ -100,7 +100,8 @@ class Workspace:
             fail(rel, "E_PATH", "Expected single-link regular file")
         if before.st_size > limit:
             fail(rel, "E_LIMIT", "File exceeds read budget")
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        flags = (os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) |
+                 getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
         fd = os.open(p, flags)
         with os.fdopen(fd, "rb") as f:
             opened = os.fstat(f.fileno())
@@ -134,7 +135,9 @@ class Workspace:
                 if key in seen:
                     fail(rel, "E_ID", "Case-insensitive path collision")
                 seen.add(key)
-                st = e.stat(follow_symlinks=False)
+                # DirEntry.stat() reports zero inode/device/link count on Windows.
+                # Use a fresh lstat and keep the hard-link/reparse rejection intact.
+                st = os.stat(e.path, follow_symlinks=False)
                 if linked(st) or not (stat.S_ISDIR(st.st_mode) or stat.S_ISREG(st.st_mode)):
                     fail(child, "E_SYMLINK" if linked(st) else "E_PATH", "Unsafe filesystem entry")
                 if stat.S_ISREG(st.st_mode) and st.st_nlink != 1:

@@ -13,12 +13,13 @@ python -m venv .venv
 # Activate using the shell-appropriate command, then:
 python -m pip install --only-binary=:all: --no-deps -r requirements.lock
 python -m pip check
+python -m tools.check_style
 python -m tools.uas validate
 python -m unittest discover -s tests/phase04 -p "test_*.py" -v
 python -m tools.uas generate-registry
 python -m tools.uas check-registry
 ```
 
-macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided, fresh platform installation and hashes are not yet qualified. See [developer checks](docs/developer-checks.md).
+macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided, see platform installation evidence in the project-state ledger; wheel hashes remain unqualified. See [developer checks](docs/developer-checks.md).
 
 The checked-in registry initially has zero canonical skills. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
