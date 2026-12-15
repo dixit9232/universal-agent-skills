@@ -39,3 +39,7 @@ See [internal QA report](docs/phase09-verification.md) and [behavioral evaluatio
 ## Start here and release status
 
 See [quickstart](docs/quickstart.md), [troubleshooting](docs/troubleshooting.md), [release checklist](docs/release-checklist.md) and [release plan](docs/phase10-release-plan.md). Release decision **NO-GO**: 12 drafts, zero validated skills, zero certified hosts, 0/170 live behavioral cases, 0/7 accepted required relationships. No v0.1.0 release or release candidate has been approved.
+
+## Maintenance and development demonstration
+
+See [maintenance guidance](docs/maintenance.md) and the [reproducible structural demonstration](docs/phase11-demo.md). Native behavior and formal release acceptance remain unverified. [Launch planning](docs/phase11-launch.md) contains drafts only; no public launch is authorized.
