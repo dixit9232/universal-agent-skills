@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 04, P09–P11 — foundation candidate  
+**Milestone:** Phase 05, P12–P13 reference draft; P14 plan only  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -9,52 +9,53 @@
 
 ## Checkpoints
 
-- Phase 01 P01–P02: planning documents complete and committed; baseline 03580b1349124ab81e058efd0dd6e8c014b5f58a.
-- Phase 02 P03–P05: 25 sources, seven root groups, 54 domains, 74 planned skills and 12 MVP; structural/readback checks PASS; baseline 6a2f8759c5e6371bab99a978c0f8adf48fe30540.
-- Phase 03 P06–P08: 36 requirements, 7 ADRs, 14 modeled threats, 35 controlled design checks PASS; baseline 705d1b5cfad45ab2681c3504c75d587f942b0e5d. Internal re-review documented in docs/phase03-review.md; independent acceptance remains HOLD.
-- Phase 04 P09–P11: implemented foundation candidate at 8c70e9157c8ca7f0684f55df29c51273cb0371ca; actual CI run 49507442702. Report docs/phase04-verification.md includes previous failures, fixes, exact candidate evidence and reproduction.
+- Phase 01 planning: 03580b1349124ab81e058efd0dd6e8c014b5f58a.
+- Phase 02 research/catalog: 6a2f8759c5e6371bab99a978c0f8adf48fe30540; 54 child domains, 74 candidates, 12 MVP.
+- Phase 03 design: 705d1b5cfad45ab2681c3504c75d587f942b0e5d; 36 requirements, 14 threats, 35 controlled checks; internal review PASS, formal independent HOLD.
+- Phase 04 foundation: executable 8c70e9157c8ca7f0684f55df29c51273cb0371ca; handoff ca1590d87dec1fc3fa07efbe90c0b0f244d9e9b7. Linux 42 passed, Windows 41 passed/1 skip; exact final macOS canceled after Phase 05 push. Previous macOS candidate passed; Phase 05 macOS verifies unchanged inherited validator plus new draft. Formal G04 HOLD. See docs/phase04-verification.md and docs/phase05-verification.md.
+- Phase 05 reference candidate: 8d8e84c64fc1cf7147bb2c405b90f15fa51431bf; CI run 49508483960. P12 sources/research, P13 draft skill, P14 plan committed. Documentation-only checkpoint follows candidate; no new CI claimed.
 
-## Delivered in Phase 04
+## Skill status
 
-P09: core/policies/ three substantive policies and index; docs/policy-precedence.md; workflows/catalog.json twelve portable advisory workflows, workflows/README.md, schemas/workflow.schema.json, representative automated checks.
+| Status | Count |
+|---|---:|
+| Catalog candidates | 74 |
+| MVP candidates | 12 |
+| Planned | 73 |
+| Draft canonical | 1 |
+| Independently reviewed | 0 |
+| Validated/release-accepted | 0 |
 
-P10: README.md, LICENSE (Apache-2.0), NOTICE, AGENTS.md, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, docs/governance.md, pyproject.toml, requirements.lock, .gitignore, .gitattributes, .editorconfig, docs/developer-checks.md, tools/check_style.py and least-privilege matrix GitHub Actions. ADR 0008 supersedes the toolchain part of ADR 0003: Python 3.13 rather than TypeScript/Node/pnpm, justified by available verified local environment. Actual package install and tests executed in GitHub CI. Manual skill consumption remains Markdown-only. Intended license original project; third-party clearance pending.
+frontend-accessibility v0.1.0 is the sole canonical skill, draft. Seven package files, four progressive references, five quality gates, fifteen labeled behavior cases, no scripts or mandatory dependencies. Sources S26–S42 added (42 total ledger sources). WCAG 2.2 AA target, not certification; no actual target app or installed framework/browser/host version. Portable HTML/CSS/JS/TS/React/Next guidance, actual versions discovered at use.
 
-P11: tools/uas.py, registry/registry.json, tests/phase04/test_validator.py, tests/phase04/test_workflows.py, isolated example registry and existing template/invalid fixtures. Strict YAML 1.2 and JSON Schema, safe bounded paths, canonical discovery, required graph/conflict and metadata/source checks, CommonMark reference checks, deterministic sorted generated registry. No discovery script execution or external network. Canonical skills/ only has README; all 74 catalog entries are planned. No actual skill behavior claimed.
-
-## Gate and test ledger
+## Acceptance ledger
 
 | Check | Status |
 |---|---|
-| G01 planning and repo integration | PASS (scoped) |
-| G02 documentary/catalog planning | PASS (scoped) |
-| G03 internal design and re-review | PASS for internal design scope; independent HOLD |
-| P09 shared policies/workflows | Implemented; schema/order/negative tests in CI |
-| P10 bootstrap/pins/license/CI | Implemented; completed jobs passed installation/pip check, style/compile |
-| P11 validator and registry | Implemented; completed jobs pass actual validation, tests and registry consistency |
-| Final candidate windows-latest | PASS: 41 passed, 1 skipped (42 cases) |
-| Final candidate ubuntu-latest | PASS: 42 passed, 0 skipped (42 cases) |
-| Final candidate macos-latest | QUEUED; exact candidate not verified yet |
-| Independent Phase 03/04 audit | NOT RUN — no separate reviewer available |
-| Upstream skills-ref | NOT RUN — docs compared; executable unavailable |
-| Dependency vulnerability scan/wheel hashes/rights clearance | NOT RUN — pinned install and pip check are not security audit |
-| Real agent installation/behavior, production skill evaluations | NOT RUN |
-| Benchmarks/hostile concurrent filesystem qualification | NOT RUN |
+| G01/G02 planning/documentary scope | PASS |
+| G03 internal design review | PASS scoped; independent HOLD |
+| G04 foundation regression | Completed Linux/Windows on Phase 04; Phase 05 macOS inherited regression PASS; formal HOLD |
+| P12 frontend/accessibility research | Documentary reference scope complete |
+| P13 draft authoring | Complete, canonical registry/catalog aligned |
+| Remote artifact readback | 15/15 files; 14/14 consistency assertions PASS |
+| Candidate macos-latest | PASS: 41 passed, 1 skipped (42 cases); 1 canonical draft, 0 warnings |
+| Candidate windows-latest | PASS: 41 passed, 1 skipped (42 cases); 1 canonical draft, 0 warnings |
+| Candidate ubuntu-latest | PASS: 42 passed, 0 skipped (42 cases); 1 canonical draft, 0 warnings |
+| Labeled skill behavior evaluations | 0/15 executed; all NOT RUN |
+| Independent G03/G04/G05 audit | NOT RUN |
+| Browser/assistive technology and target-app conformance | NOT RUN |
+| P14 expansion | Planned only; dependencies and review gates remain open |
+| Dependency vulnerability/hash/license clearance and skills-ref | NOT RUN |
+| Host installation/compatibility, release and benchmark | NOT RUN |
 
-**G04:** Internal candidate verification PASS for completed Linux and Windows jobs; final macOS candidate run open (prior macOS candidate passed). Formal acceptance remains HOLD pending independent design/foundation review and open qualification evidence. No production-readiness assertion.
+**G05 HOLD:** draft structural verification is not independent or behavioral acceptance. No production skill promoted, no release published. Phase 05 overall remains in progress.
 
-## Key decisions and limits
+## Decisions and next smallest deliverable
 
-- No paid service, mandatory API, custom router, workflow executor, installer or database. Current workflows advisory, host permissions external.
-- Adopted Python 3.13 contributor tooling and exact dependency pins; no runtime requirement for Markdown consumption. Pinned CommonMark parser used only for token inspection, not rendering/fetching; raw HTML in skill docs disallowed, code examples fenced.
-- Windows portability defect verified and corrected using fresh os.stat with follow_symlinks=False; hard-link safety checks retained. CI YAML syntax defect fixed with literal block commands. Previous failed runs retained as evidence.
-- Validator is not a filesystem sandbox against concurrent privileged mutation. No remote schema fetch, no automatic script execution, no secrets or transmission. Reference anchors, unresolved plain-text labels and source truth remain review items.
-- Candidate commit contains no production skills, package publication, release tag or deployment.
+User-authorized reference work proceeded as a draft candidate despite unresolved independent foundation gate; no waiver of formal acceptance. Retain Python 3.13 local validator, no runtime/network or paid service. No changes to approved dependency graph, 74 catalog IDs or 12 MVP scope. Keep framework-specific examples version-conditional. Exact Phase 05 CI evidence and scope in docs/phase05-verification.md.
 
-## Next smallest deliverable
-
-Resolve independent G03/G04 review and any pending platform evidence; do not call self-review independent. Phase 05 P12: source-backed frontend accessibility research (HTML/CSS/JavaScript/TypeScript, React/Next.js where relevant, WCAG 2.2 AA; exact versions/primary sources), document research/domains/frontend.md and update source ledger. P13: author frontend-accessibility draft in canonical skills/frontend-accessibility/ only once required foundation gate disposition is established, matching catalog and strict schema; add real source/eval evidence, validate, independent review and promote only when supported. P14 bounded packs at most three. All 12 initial candidates unchanged; no unverified release claim.
+First obtain independent review of Phase 03/04 and reference candidate; execute FA-01–FA-15 on an authorized host, record environment, actual assertions and action safety, resolve findings and rerun relevant tests. Where target application/browser/AT absent, explicitly record NOT RUN. Do not fabricate acceptance. Then P14 batch A: research/author task-planning, test-design and secure-coding (specialist security review), max three, all draft until evidence. Frontend-engineering depends on test-design; web-performance is future and depends on performance-profiling. See docs/phase05-batch-plan.md. P15–P19 optional, deferred pending measured need.
 
 ## Continuity
 
-Read master instruction, this ledger, phase04-verification.md, phase03-review.md and ADR 0008 first. Use actual current Git evidence; preserve existing files, record all results and blockers. This documentation checkpoint follows executable candidate 8c70e9157c8ca7f0684f55df29c51273cb0371ca; no new CI run claimed.
+Read docs/master-instruction.md, this ledger, docs/phase05-verification.md, docs/phase04-verification.md, docs/phase03-review.md and relevant domain sources. Preserve history and user changes; use exact Git evidence, actual tests and honest statuses. No fillable template values required.
