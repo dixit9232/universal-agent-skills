@@ -9,3 +9,4 @@ Checked 2026-12-15. Documentary evidence only, original guidance and examples, n
 | S65 | [Node.js project: Debugging Node.js](https://nodejs.org/learn/getting-started/debugging) | Living documentation | Inspector access can execute code; keep debugging endpoint private and scoped. |
 | S66 | [Dart project: Dart DevTools](https://dart.dev/tools/dart-devtools) | Living documentation | Debugger and performance tools for Dart and Flutter; verify SDK and target support. |
 | S67 | [Git project: git-bisect](https://git-scm.com/docs/git-bisect) | Living version-selectable manual | Narrow a reproducible regression between known good and bad revisions; skip untestable revisions. |
+| S79 | [Git project: git-worktree](https://git-scm.com/docs/git-worktree) | Living version-selectable manual | Linked worktrees isolate checkouts while sharing repository data; respect branch checkout constraints. |

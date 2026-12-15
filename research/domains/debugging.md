@@ -9,6 +9,7 @@ Checked 2026-12-15; domain assurance.debugging. Scope: Reproduce and diagnose a 
 | S65 | [Debugging Node.js](https://nodejs.org/learn/getting-started/debugging) | Living documentation; Inspector access can execute code; keep debugging endpoint private and scoped. | Reference only; independently authored guidance and examples; verify upstream terms before copying |
 | S66 | [Dart DevTools](https://dart.dev/tools/dart-devtools) | Living documentation; Debugger and performance tools for Dart and Flutter; verify SDK and target support. | Reference only; independently authored guidance and examples; verify upstream terms before copying |
 | S67 | [git-bisect](https://git-scm.com/docs/git-bisect) | Living version-selectable manual; Narrow a reproducible regression between known good and bad revisions; skip untestable revisions. | Reference only; independently authored guidance and examples; verify upstream terms before copying |
+| S79 | [git-worktree](https://git-scm.com/docs/git-worktree) | Living version-selectable manual; Linked worktrees isolate checkouts while sharing repository data; respect branch checkout constraints. | Reference only; independently authored guidance and examples; verify upstream terms before copying |
 
 ## Task and decision research
 

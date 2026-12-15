@@ -92,6 +92,16 @@
       "claim": "Narrow a reproducible regression between known good and bad revisions; skip untestable revisions.",
       "reuse_status": "reference-only",
       "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
+    },
+    {
+      "id": "S79",
+      "title": "Git project: git-worktree",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "version": "Living version-selectable manual",
+      "checked": "2026-12-15",
+      "claim": "Linked worktrees isolate checkouts while sharing repository data; respect branch checkout constraints.",
+      "reuse_status": "reference-only",
+      "license_note": "Reference only; independently authored guidance and examples; verify upstream terms before copying"
     }
   ],
   "quality_gates": [

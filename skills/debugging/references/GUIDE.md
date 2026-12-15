@@ -1,6 +1,6 @@
 # Diagnostic decisions
 
-Use S63–S67 as tool references, not mandatory dependencies. Inspect actual installed version and target configuration. Choose the smallest diagnostic that distinguishes hypotheses.
+Use S63–S67 and S79 as tool references, not mandatory dependencies. Inspect actual installed version and target configuration. Choose the smallest diagnostic that distinguishes hypotheses.
 
 | Symptom | Evidence and experiment | Safe response |
 |---|---|---|
