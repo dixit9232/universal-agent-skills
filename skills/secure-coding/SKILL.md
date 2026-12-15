@@ -41,4 +41,4 @@ Correct: check authenticated identity and resource ownership in the server query
 
 Authorized scope, documented trust boundary, evidence-backed finding, bounded repair or recommendation, appropriate defensive regression checks, redacted evidence, explicit limits and specialist review requirement. No unsupported vulnerability, conformance, host safety or test claims.
 
-Source basis: [sources](references/SOURCES.md). Labeled evaluation cases: [cases](tests/cases.json); expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
