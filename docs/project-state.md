@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 09.4 Batch A — synthetic setup proposed; native execution BLOCKED; acceptance HOLD  
+**Milestone:** Phase 10 — documentation and release preparation only; G09/G10 HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -35,6 +35,8 @@
 - Phase 09.4: 170 unique fixtures, 267 assertions, 189 failure conditions; proposed 483 first-pass runs (170 baseline, 170 implicit, 143 explicit). Priority 1: 24 cases/69 runs; priority 2: 146 cases/414 runs. Offline prompt-only export and revision checks, three structural test methods (129 total). Candidate 12c28688a3a852bf3b61bc18eec94e33672eedf3, run 49522073560: Ubuntu 129 PASS (14.189 s), Windows 128 PASS/1 expected skip (15.954 s); macOS 128 PASS/1 expected skip (16.882 s); 385 passes, 2 expected skips, 0 failures across 387 scheduled. All three runners passed all three new methods, including 483 prompt export assertions; actual native runs 0/483, unique cases 0/170. Prior Phase 09.3 macOS reconciled PASS. See docs/phase09-behavior-readiness.md.
 
 - Phase 09.4 Batch A follow-up: 24 priority cases/69 planned runs, 21 proposed synthetic scenario files, 3 deliberately empty contexts. Controller-only docs/phase09-batch-a-inputs.json and docs/phase09-batch-a.md created; mappings and fixture pins checked. Both prior exact CI matrices fully reconciled. No authorized native execution endpoint or configured model API key available; no actual runs, no new framework code or CI, no skill promotion. Batch A 0/24 cases, 0/69 runs; G09 HOLD.
+
+- Phase 10 preparation: P23/P24 bounded documentation, NO-GO snapshot, release checklist and plan, quickstart and troubleshooting. Two source records S181–S182 (182 total). Three new structural methods (132 expected total); exact CI pending. Zero approved release skills; no tag, archive, publication or deployment. Prior Phase 09 native execution and independent gates remain BLOCKED/HOLD. See docs/phase10-verification.md.
 
 ## Skill status
 
@@ -121,6 +123,8 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Phase 09.4 behavioral execution readiness | Structural PASS on all three platforms (385 passes, 2 expected skips); live execution NOT RUN |
 | Phase 09.4 Batch A | Setup proposed; 0/24 cases, 0/69 runs; native execution BLOCKED |
 | Independent supply-chain review | NOT RUN |
+| Phase 10 documentation preparation | Candidate; exact CI pending |
+| G10 formal release acceptance | NO-GO; empty validated release scope; G09 HOLD |
 | Release/deployment | NOT RUN |
 
 **G05/G06 HOLD:** MVP authoring complete and constrained diagnostics candidate implemented; neither independently accepted nor release-ready. Full FR-018/019 deferred. Phase 06 adds seven source records (151 total), two opt-in local tools, two output schemas, 12 explicit-ID fixtures and 22 test methods (93 total); all 12 packages, catalog and registry unchanged. See docs/phase06-verification.md. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
@@ -136,3 +140,5 @@ Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 r
 ## Continuity
 
 Read master instruction, this ledger, exact candidate reports, domain research and handbook. Preserve history, verify actual evidence, record blockers and scope. No fillable placeholders required.
+
+Phase 10 documentation may be prepared in parallel; no release acceptance, packaging or publication until applicable G03–G09 gates and approved nonempty scope are evidenced. See docs/release-checklist.md and docs/phase10-release-plan.md. Actual Phase 09 Batch A native execution is still the next blocking qualification action.
