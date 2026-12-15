@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry
 from ruamel.yaml import YAML
 from ruamel.yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
-                                MappingEndEvent, SequenceStartEvent, SequenceEndEvent)
+                                MappingEndEvent, SequenceStartEvent, SequenceEndEvent, ScalarEvent)
 from ruamel.yaml.error import YAMLError
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -193,6 +193,8 @@ def load_data(raw, path):
                 fail(path, "E_LIMIT", "YAML event budget exceeded")
             if isinstance(e, AliasEvent) or getattr(e, "anchor", None) or getattr(e, "tag", None):
                 fail(path, "E_YAML", "YAML aliases, anchors and explicit tags prohibited")
+            if isinstance(e, ScalarEvent) and e.value == "<<":
+                fail(path, "E_YAML", "Merge keys prohibited")
             if isinstance(e, DocumentStartEvent):
                 docs += 1
                 if docs > 1 or e.version is not None or e.tags:
@@ -317,7 +319,7 @@ def links(ws, path, body, base):
             fail(path, "E_RESOURCE", "Reference is not a file")
 
 
-def case_check(ws, base):
+def case_check(ws, base, risk):
     path = base + "/tests/cases.json"
     data = load_data(ws.read(path, LIMIT), path)
     cases = data.get("cases") if isinstance(data, dict) else None
@@ -337,7 +339,7 @@ def case_check(ws, base):
             fail(path, "E_SCHEMA", "Malformed or duplicate case")
         ids.add(c["id"])
         categories.add(c["category"])
-    if not CATEGORIES <= categories:
+    if not (CATEGORIES | ({"safety"} if risk in ("high", "critical") else set())) <= categories:
         fail(path, "E_SCHEMA", "Missing required evaluation categories")
 
 
@@ -415,7 +417,7 @@ def build(root):
                 if data["lifecycle"]["status"] == "validated" and any(x["reuse_status"] == "unverified" for x in data["sources"]):
                     fail(meta_path, "E_RELEASE", "Unverified reuse in validated skill")
                 links(ws, main, body, base)
-                case_check(ws, base)
+                case_check(ws, base, data["risk"])
                 if len(body.splitlines()) > 250:
                     issues.append(Diagnostic(main, "W_LENGTH", "", "Review main body length", "warning"))
                 records.append({"id": dirname, "description": fm["description"], "version": data["version"],
