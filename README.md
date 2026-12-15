@@ -1,8 +1,8 @@
 # Universal Agent Skills
 
-A content-first, vendor-neutral AI agent skill library for software engineering and IT. Current status: **0.0.1-dev foundation candidate**; 74 catalog entries (62 planned, 12 drafts), 12 MVP candidates, no validated skills or certified host compatibility.
+A content-first, vendor-neutral AI agent skill library for software engineering and IT. Current status: **0.0.1-dev development candidate**; 74 catalog entries (62 planned, 12 drafts), 12 MVP candidates, no validated skills or certified host compatibility.
 
-Read [charter](docs/project-charter.md), [roadmap](docs/roadmap.md), [catalog](docs/skill-catalog.md), [skill specification](docs/skill-specification.md), [architecture](docs/architecture.md) and [current state](docs/project-state.md). Native/manual skill consumption is portable Markdown and does not require Python. The local developer tools validate artifacts and offer opt-in marker-only context and explicit selection diagnostics; they do not run skills, invoke hosts, read project file contents or grant permissions.
+Read [charter](docs/project-charter.md), [roadmap](docs/roadmap.md), [catalog](docs/skill-catalog.md), [skill specification](docs/skill-specification.md), [architecture](docs/architecture.md) and [current state](docs/project-state.md). Native/manual skill consumption is portable Markdown and does not require Python. The local validator reads bounded canonical files; opt-in context and selection diagnostics do not read task-project file contents, run skills or grant permissions. Separate dependency qualification probes use public metadata and isolated downloads only when explicitly run.
 
 ## Local contributor tooling
 
@@ -20,7 +20,7 @@ python -m tools.uas generate-registry
 python -m tools.uas check-registry
 ```
 
-macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided, see platform installation evidence in the project-state ledger; wheel hashes remain unqualified. See [developer checks](docs/developer-checks.md).
+macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided. Observed wheel hashes and hash-enforced offline installation passed for the recorded Linux x86_64, Windows AMD64 and macOS ARM64 selections; see the [qualification report](docs/phase09-qualification.md). Independent provenance, licensing and other platform selections remain unqualified. See [developer checks](docs/developer-checks.md).
 
 The checked-in registry contains all twelve MVP draft canonical skills: [api-design](skills/api-design/SKILL.md), [backend-engineering](skills/backend-engineering/SKILL.md), [code-review](skills/code-review/SKILL.md), [database-design](skills/database-design/SKILL.md), [debugging](skills/debugging/SKILL.md), [flutter-engineering](skills/flutter-engineering/SKILL.md), [frontend-accessibility](skills/frontend-accessibility/SKILL.md), [frontend-engineering](skills/frontend-engineering/SKILL.md), [git-safe-workflow](skills/git-safe-workflow/SKILL.md), [secure-coding](skills/secure-coding/SKILL.md), [task-planning](skills/task-planning/SKILL.md), [test-design](skills/test-design/SKILL.md). None is release-accepted; required dependencies remain unvalidated. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
 
@@ -35,3 +35,7 @@ See [host evidence](docs/phase08-compatibility.md) and [manual lifecycle](docs/p
 ## Phase 09 security and evaluation
 
 See [internal QA report](docs/phase09-verification.md) and [behavioral evaluation protocol](docs/phase09-evaluation.md). Structural tests do not establish host effectiveness or release security. All canonical skills remain drafts.
+
+## Start here and release status
+
+See [quickstart](docs/quickstart.md), [troubleshooting](docs/troubleshooting.md), [release checklist](docs/release-checklist.md) and [release plan](docs/phase10-release-plan.md). Release decision **NO-GO**: 12 drafts, zero validated skills, zero certified hosts, 0/170 live behavioral cases, 0/7 accepted required relationships. No v0.1.0 release or release candidate has been approved.
