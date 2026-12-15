@@ -24,10 +24,10 @@ Initial candidate 46c180967f9b42b88b48deba0de725221e2cdb81, [run 49515167350](ht
 | Runner | Job | Status at checkpoint | Test runtime |
 |---|---|---|---|
 | windows-latest | 152440151203 | 92 passed, 1 skipped (93) | 17.769 s |
-| macos-latest | 152440151690 | SUCCESS at CI job level; exact test totals not retrieved | — |
+| macos-latest | 152440151690 | 92 passed, 1 skipped (93) | 15.715 s |
 | ubuntu-latest | 152440151766 | 93 passed, 0 skipped (93) | 10.149 s |
 
-Reconciliation (2026-12-15): GitHub Actions jobs endpoint confirms all three exact-candidate jobs completed SUCCESS, including the macOS automated tests step. Earlier Linux/Windows logs account for 185 passes and one expected skip; exact macOS test totals and runtime were not retrieved in this reconciliation.
+Reconciliation (2026-12-15): GitHub Actions jobs endpoint confirms all three exact-candidate jobs completed SUCCESS, including the macOS automated tests step. Phase 07 reconciliation retrieved the macOS log: 93 methods, 92 passed, one skip in 15.715 s; 12/12 explicit-ID cases exact, TP=16 FP=0 FN=0. Full refined matrix: 277 passes, two expected skips, zero failures (279 scheduled).
 
 Completed successful refined jobs report 12/12 explicit-ID cases exact and TP=16 FP=0 FN=0 per run, twelve canonical drafts and zero warnings, style/syntax, compile, dependency install/check and registry consistency. Explicit-ID fixture set precision=16/(16+0)=100%, recall=16/(16+0)=100%; includes six blocked and six permitted cases. This is controlled dependency-plan set accuracy, not prompt intent accuracy, host activation or actual agent behavior. Do not pool duplicated platform runs as unique cases. Native discovery comparison, latency/context-budget benchmark and actual independent review NOT RUN. No target project contents were read in the marker fixtures.
 
