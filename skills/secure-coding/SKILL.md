@@ -1,6 +1,6 @@
 ---
 name: secure-coding
-description: Review or repair authorized application security controls: authentication, authorization, input validation, injection prevention, sensitive data, sessions and safe error handling. Use for defensive code changes and controlled regression tests; not for unauthorized access, offensive exploitation, live scanning or compliance certification.
+description: "Review or repair authorized application security controls: authentication, authorization, input validation, injection prevention, sensitive data, sessions and safe error handling. Use for defensive code changes and controlled regression tests; not for unauthorized access, offensive exploitation, live scanning or compliance certification."
 ---
 # Secure Coding
 
