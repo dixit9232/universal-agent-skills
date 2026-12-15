@@ -43,3 +43,7 @@ See [quickstart](docs/quickstart.md), [troubleshooting](docs/troubleshooting.md)
 ## Maintenance and development demonstration
 
 See [maintenance guidance](docs/maintenance.md) and the [reproducible structural demonstration](docs/phase11-demo.md). Native behavior and formal release acceptance remain unverified. [Launch planning](docs/phase11-launch.md) contains drafts only; no public launch is authorized.
+
+## Continuity and qualification
+
+See [recovery and handoff](docs/phase12-continuity.md) and [test ledger](docs/phase12-test-ledger.md). Upstream reference format validation passed 12/12 at the historical recovery candidate. Native behavior and formal release acceptance remain blocked.
