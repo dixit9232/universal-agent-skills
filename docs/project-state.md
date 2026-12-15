@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 11 — launch/maintenance preparation; G09/G10 HOLD; public launch BLOCKED  
+**Milestone:** Phase 12 — production stabilization and recovery; independent/native acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -16,7 +16,7 @@
 - Phase 05 reference: 8d8e84c64fc1cf7147bb2c405b90f15fa51431bf; handoff b4572e5a7cda96f06394d4b63ee76487fec78f7f; CI 49508483960 PASS (42 methods, 124 passing executions, 2 skips). frontend-accessibility draft; 15 behavioral cases NOT RUN.
 - Phase 05 Batch A: initial f64f82189faa4fd7ac6c0863c9e8a59aa6d4444a CI 49509532031 FAIL due unquoted YAML description in secure-coding; corrected candidate 586a13423c0c248b430ea5ee64adaf5cc71ce9dd, CI 49509666435 completed SUCCESS on three platforms. Docs report and state follow as documentation checkpoint, no separate CI run claimed.
 - Phase 05 Batch B: initial 10bcc4510a39c128b239ceab556da761450db492; CI 49510711134 completed three-platform SUCCESS. Refined candidate 7425a04e2beca5334eb220a3ed6623a761a8f6fb; CI 49510844087 now completed three-platform SUCCESS (163 passes, 2 expected skips, zero failures). Handoff 6e67f7fb64e64c662631f3fe0a2dccfb64cc1d1e. Previously queued macOS job 152424876619 now PASS.
-- Phase 05 Batch C: candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848; Linux 63 PASS, Windows 62 PASS + one skip, macOS canceled after Batch D push. Handoff f6452b4e4cf744a045bfa3e88f73842f07ff8134. Exact macOS result not passed.
+- Phase 05 Batch C: candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848; initial macOS canceled; exact rerun SUCCESS on all platforms: Ubuntu 63 PASS, Windows 62 PASS/1 skip, macOS 62 PASS/1 skip (5.649 s), 187 passes, two skips, zero failures. Handoff f6452b4e4cf744a045bfa3e88f73842f07ff8134.
 - Phase 05 Batch D: candidate aa12e14afc30362851412fc6bdf6a3c155db3325, CI 49513392752 now completed three-platform SUCCESS: 211 passes, 2 expected skips, zero failures (213 scheduled). Exact macOS job 152433706270 PASS (70/71 with 1 expected skip). Handoff 687e194e0fba3ea6a83fdd5f4841d6aabee8368d.
 
 - Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: All three exact-candidate jobs SUCCESS: 277 passes, two expected skips, zero failures (279 scheduled); macOS job 152440151690 log retrieved during Phase 07, 92 passed and one skip in 15.715 s. Handoff bb5ccd645ddd4846d60d7e1890f3895ac71adbc2.
@@ -38,7 +38,9 @@
 
 - Phase 10 preparation: P23/P24 bounded documentation, NO-GO snapshot, release checklist and plan, quickstart and troubleshooting. Two source records S181–S182 (182 total). Three new structural methods (132 total); exact candidate 8428fe44127d5d18044ed2a52a70a998b31de881, CI 49523849964 all three SUCCESS: Ubuntu 132 PASS (20.622 s), Windows 131 PASS/1 expected skip (23.813 s), macOS 131 PASS/1 expected skip (23.423 s); 394 passes, two skips, zero failures across 396 scheduled. Zero approved release skills; no tag, archive, publication or deployment. Prior Phase 09 native execution and independent gates remain BLOCKED/HOLD. See docs/phase10-verification.md.
 
-- Phase 11: P25/P26 preparation only; launch claims and draft copy, historical reproducible structural demo, and maintenance/triage guidance. Initial GitHub searches returned 0 open issues/PRs. Sources S183–S185 (185 total). Existing link test extended, 132 methods unchanged; exact candidate 9099f0d225b6f2a1be23d7fc98dcc4abdf2e1296, CI 49525294968: validate (ubuntu-latest) job 152475158063: in_progress; validate (windows-latest) job 152475158763: in_progress; validate (macos-latest) job 152475158824: in_progress. No native demo, launch, publication or repository settings changed. See docs/phase11-verification.md.
+- Phase 11: P25/P26 preparation only; launch claims and draft copy, historical reproducible structural demo, and maintenance/triage guidance. Initial GitHub searches returned 0 open issues/PRs. Sources S183–S185 (185 total). Existing link test extended, 132 methods unchanged; exact candidate 9099f0d225b6f2a1be23d7fc98dcc4abdf2e1296, CI 49525294968: Ubuntu 132 PASS (11.664 s), Windows 131 PASS/1 skip (24.848 s), macOS 131 PASS/1 skip (17.180 s), 394 passes, 2 expected skips, zero failures (396 scheduled). No native demo, launch, publication or repository settings changed. See docs/phase11-verification.md.
+
+- Phase 12 stabilization: initial recovery/reference workflow c4a01d5 failed pre-job YAML parse (plain scalar colon); corrected 40d764bf70c0024e326d5c0fdef8ae32dd6db5ca, run 49557754883 SUCCESS. Upstream pinned 83021e2be457a9b6679148719c1f6074f0ad975e reference API 12/12 format PASS, recovery 227 files/1,405,389 bytes, Git tree and SHA-256 inventory match, restored 132 tests PASS. Historical manifest in docs/phase12-recovery-manifest.json. Phase 04 canceled exact macOS job retried; result pending. Twelve agent-facing SKILL.md files corrected to remove evaluation rubric links, fixture blobs unchanged; two new regression methods and synthetic 12/100/1000 calibration added. Final candidate CI pending; no promotion. See docs/phase12-continuity.md and docs/phase12-test-ledger.md.
 
 ## Skill status
 
@@ -89,7 +91,7 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | G03 internal design review | PASS scoped; independent HOLD |
 | G04 foundation regression | PASS on refined Batch B matrix; independent HOLD |
 | P12/P13/P14 MVP draft research and authoring | COMPLETE 12/12 |
-| Batch C exact macOS | CANCELED; no test pass |
+| Batch C exact macOS | Rerun PASS (62/63, 1 expected skip); all three exact jobs SUCCESS |
 | Batch D catalog/registry/graph/remote tree | PASS structural |
 | Batch D macos-latest | PASS: 70 passed, 1 expected skip (71) |
 | Batch D ubuntu-latest | PASS: 71 passed, 0 skipped (71) |
@@ -117,7 +119,9 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Independent G03/G04/G05 audit | NOT RUN |
 | Secure-coding specialist review | NOT RUN; high-risk HOLD |
 | Actual target application, browser/AT, API, database, backend, Flutter/device checks | NOT RUN |
-| Native host compatibility, upstream skills-ref, benchmarks | NOT RUN |
+| Upstream skills-ref reference format | PASS 12/12 at candidate 40d764b; repeat after subject-content fixes pending |
+| Native host compatibility | NOT RUN |
+| Validator resource benchmark | New calibration pending CI |
 | Public dependency advisory query | PASS scoped: 12/12 exact pins; PyPI and OSV returned no listed advisories |
 | Dependency artifact integrity | PASS scoped: Linux x86_64, Windows AMD64, macOS ARM64 exact wheels (36/36 checks, 16 distinct hashes) |
 | Dependency license evidence | 12/12 packages declare MIT and include license files on all three runners; native compiled component attribution and formal redistribution review HOLD |
@@ -127,7 +131,9 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Independent supply-chain review | NOT RUN |
 | Phase 10 documentation preparation | Scoped structural PASS across all three platforms; full FR-015 acceptance pending |
 | G10 formal release acceptance | NO-GO; empty validated release scope; G09 HOLD |
-| Phase 11 launch preparation | Delivered; exact CI pending; public launch BLOCKED |
+| Phase 11 launch preparation | Structural PASS across all three platforms; public launch BLOCKED |
+| Phase 12 recovery | Actual Git bundle restore PASS (227/227 tracked files, 132 tests); final candidate repeat pending |
+| Agent-facing content isolation | Removed rubric links from 12 main files; projection test pending |
 | Release/deployment | NOT RUN |
 
 **G05/G06 HOLD:** MVP authoring complete and constrained diagnostics candidate implemented; neither independently accepted nor release-ready. Full FR-018/019 deferred. Phase 06 adds seven source records (151 total), two opt-in local tools, two output schemas, 12 explicit-ID fixtures and 22 test methods (93 total); all 12 packages, catalog and registry unchanged. See docs/phase06-verification.md. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
@@ -147,3 +153,5 @@ Read master instruction, this ledger, exact candidate reports, domain research a
 Phase 10 documentation may be prepared in parallel; no release acceptance, packaging or publication until applicable G03–G09 gates and approved nonempty scope are evidenced. See docs/release-checklist.md and docs/phase10-release-plan.md. Actual Phase 09 Batch A native execution is still the next blocking qualification action.
 
 Phase 11 preparation may proceed internally. Launch claims must be rechecked against the final approved revision. No announcements or distribution until appropriate authorization; v0.1.0 remains NO-GO. Next blocking qualification is actual native Batch A execution and independent review, followed by release acceptance. See docs/phase11-launch.md and docs/maintenance.md.
+
+Phase 12 recovery performed on a disposable Linux checkout. No permanent offsite backup or release archive created. Continue from the exact verified commit and preserve independent, live behavior, rights, host and dependency acceptance gates. Next blocking action remains authenticated native Batch A and separate reviewer; no paid service or publication.
