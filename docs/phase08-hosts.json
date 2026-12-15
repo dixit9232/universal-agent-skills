@@ -1,0 +1,162 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "documentary evidence only; no supported host claim",
+  "hosts": [
+    {
+      "id": "codex",
+      "host": "OpenAI Codex",
+      "documentation": "documented",
+      "sources": [
+        "S155"
+      ],
+      "project_path": ".agents/skills",
+      "user_path": "~/.agents/skills",
+      "notes": "First target; inspect ancestor/user duplicate IDs.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "claude-code",
+      "host": "Claude Code",
+      "documentation": "documented",
+      "sources": [
+        "S156"
+      ],
+      "project_path": ".claude/skills",
+      "user_path": "~/.claude/skills",
+      "notes": "Check enterprise/personal/nested precedence and exact version.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "antigravity",
+      "host": "Google Antigravity",
+      "documentation": "partial",
+      "sources": [
+        "S157"
+      ],
+      "project_path": ".agents/skills",
+      "user_path": null,
+      "notes": "Official indexed path only; full source unavailable; verify app versus CLI.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "copilot",
+      "host": "GitHub Copilot CLI",
+      "documentation": "documented",
+      "sources": [
+        "S158"
+      ],
+      "project_path": ".github/skills",
+      "user_path": "~/.copilot/skills",
+      "notes": "CLI only; .claude/skills and .agents/skills also documented; cloud separate.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "cursor",
+      "host": "Cursor",
+      "documentation": "partial",
+      "sources": [
+        "S159",
+        "S164"
+      ],
+      "project_path": null,
+      "user_path": null,
+      "notes": "Historical native support and installer mapping only; confirm current product/path.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "gemini-cli",
+      "host": "Gemini CLI",
+      "documentation": "legacy",
+      "sources": [
+        "S161",
+        "S162"
+      ],
+      "project_path": ".gemini/skills",
+      "user_path": "~/.gemini/skills",
+      "notes": "Legacy docs; individual-account transition 2026-06-18; no new adapter.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "windsurf",
+      "host": "Windsurf",
+      "documentation": "unverified",
+      "sources": [
+        "S16"
+      ],
+      "project_path": null,
+      "user_path": null,
+      "notes": "Prior research found redirect to Devin Local docs; no verified current Windsurf scope.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "cline",
+      "host": "Cline",
+      "documentation": "partial",
+      "sources": [
+        "S160",
+        "S164"
+      ],
+      "project_path": null,
+      "user_path": null,
+      "notes": "Native activation documented; installer mapping not proof of native path.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "roo-code",
+      "host": "Roo Code",
+      "documentation": "legacy",
+      "sources": [
+        "S163"
+      ],
+      "project_path": null,
+      "user_path": null,
+      "notes": "Official sunset 2026-05-15; no new adapter.",
+      "version": null,
+      "platform": null,
+      "installation": "NOT RUN",
+      "behavior": "NOT RUN",
+      "fallback": "Read reviewed SKILL.md and required relative references manually within authorized scope; no host certification.",
+      "checked": "2026-12-15"
+    }
+  ]
+}
