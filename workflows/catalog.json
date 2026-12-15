@@ -1,0 +1,589 @@
+{
+  "schema_version": "0.1.0",
+  "workflows": [
+    {
+      "id": "project-discovery",
+      "title": "Project discovery",
+      "triggers": [
+        "Unknown project context or new repository"
+      ],
+      "inputs": [
+        "Authorized root and task"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Read relevant manifests, state and conventions",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Identify constraints and unknowns",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "For sensitive or unavailable data, stop affected inspection",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Context summary and scope"
+      ],
+      "validation": [
+        "Verify evidence paths and version claims"
+      ],
+      "rollback": "No changes; discard erroneous assumptions",
+      "escalation": "Essential inaccessible context",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "feature-development",
+      "title": "Feature development",
+      "triggers": [
+        "New or changed behavior"
+      ],
+      "inputs": [
+        "Acceptance criteria, relevant code and context"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Inspect existing behavior and plan small slice",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Implement bounded change using existing patterns",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "If boundary/UI changes, add relevant security/accessibility checks",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Run focused and applicable integration tests",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Feature patch and test evidence"
+      ],
+      "validation": [
+        "Acceptance criteria and regression checks"
+      ],
+      "rollback": "Revert only owned patch if authorized; preserve unrelated edits",
+      "escalation": "Unresolved mandatory acceptance or high-risk change",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "bug-fixing",
+      "title": "Bug fixing",
+      "triggers": [
+        "Reported error, crash or regression"
+      ],
+      "inputs": [
+        "Reproduction, observed error and relevant files"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Reproduce or mark blocked",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Identify confirmed root cause",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Apply smallest correction and regression test",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Compare observed outcome",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Root cause and verified fix"
+      ],
+      "validation": [
+        "Reproduction no longer fails; regressions checked"
+      ],
+      "rollback": "Revert owned patch",
+      "escalation": "Missing reproduction or unsafe fix",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "refactoring",
+      "title": "Refactoring",
+      "triggers": [
+        "Maintainability issue without desired behavior change"
+      ],
+      "inputs": [
+        "Existing behavior and tests"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Establish behavior baseline",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Plan small reversible refactor",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Preserve public contract and rerun tests",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Refactor and behavior evidence"
+      ],
+      "validation": [
+        "Before/after tests; no unintended behavior change"
+      ],
+      "rollback": "Revert owned refactor",
+      "escalation": "Breaking change without authorization",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "code-review",
+      "title": "Code review",
+      "triggers": [
+        "Review diff, PR or skill"
+      ],
+      "inputs": [
+        "Exact revision, requirements and evidence"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Inspect changed scope and risk",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Check correctness, security and tests",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Report severity and evidence; do not auto-fix without scope",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Prioritized findings and verdict"
+      ],
+      "validation": [
+        "Trace findings to files and actual checks"
+      ],
+      "rollback": "No edits in review-only mode",
+      "escalation": "Missing diff or unresolved high/critical issue",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "security-review",
+      "title": "Defensive security review",
+      "triggers": [
+        "Authorized security or trust-boundary assessment"
+      ],
+      "inputs": [
+        "Authorized target scope and threat model"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Identify assets and trust boundaries",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Inspect defensive controls and dependencies",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Use controlled synthetic tests only",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Report severity and mitigation",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Threat findings and mitigations"
+      ],
+      "validation": [
+        "Applicable adversarial tests and authorization evidence"
+      ],
+      "rollback": "Remove only owned test artifacts",
+      "escalation": "Unauthorized target, sensitive data or specialist risk",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "migration",
+      "title": "Migration",
+      "triggers": [
+        "Schema, dependency, platform or state migration"
+      ],
+      "inputs": [
+        "Current target, backup and authorized change"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Assess compatibility and data integrity",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Plan dry-run, backup, rollback and verification",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "If high-impact, obtain explicit approval before applying",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Validate state and restore if safe on failure",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Migration plan/evidence and rollback record"
+      ],
+      "validation": [
+        "Integrity, compatibility and rollback tests"
+      ],
+      "rollback": "Restore verified backup only if safe; stop on conflict",
+      "escalation": "Missing backup, approval or data integrity failure",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "release",
+      "title": "Release readiness",
+      "triggers": [
+        "Candidate scope and release request"
+      ],
+      "inputs": [
+        "Verified artifact, version, licenses and test ledger"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Freeze scope and check mandatory gates",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Check provenance, dependency and compatibility evidence",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Prepare changelog and candidate",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Publish only with explicit authorization",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Go/no-go and release candidate"
+      ],
+      "validation": [
+        "All applicable mandatory gates and independent review"
+      ],
+      "rollback": "Document rollback to prior verified artifact",
+      "escalation": "Any unresolved high/critical finding",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "deployment-readiness",
+      "title": "Deployment readiness",
+      "triggers": [
+        "Deployability or infrastructure change"
+      ],
+      "inputs": [
+        "Authorized environment and release artifact"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Check environment, config and secret handling",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Prepare dry-run, health checks and rollback",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Do not deploy unless explicitly authorized",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Readiness report and safe rollout plan"
+      ],
+      "validation": [
+        "Health, configuration and rollback evidence"
+      ],
+      "rollback": "Restore previous verified configuration",
+      "escalation": "Unclear environment/authority or failed check",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "incident-response",
+      "title": "Incident response",
+      "triggers": [
+        "Authorized service incident"
+      ],
+      "inputs": [
+        "Symptoms, affected service and scope"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Assess severity and preserve evidence",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Mitigate only within authority",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Verify recovery and report root cause hypotheses",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Document prevention and follow-up",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Incident timeline, mitigation and evidence"
+      ],
+      "validation": [
+        "Observed health and regression checks"
+      ],
+      "rollback": "Rollback owned mitigation when safe",
+      "escalation": "Production impact or missing incident authority",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation",
+      "triggers": [
+        "Guide, API reference or handoff update"
+      ],
+      "inputs": [
+        "Actual supported behavior and evidence"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Inspect real commands and capabilities",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Write accessible accurate docs",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Check relative links and examples",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Documentation patch"
+      ],
+      "validation": [
+        "Link, command and clarity checks"
+      ],
+      "rollback": "Revert inaccurate owned doc edit",
+      "escalation": "Unverified capability or missing required evidence",
+      "execution": "advisory-only"
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance",
+      "triggers": [
+        "Source drift, dependency change or issue"
+      ],
+      "inputs": [
+        "Project-state, issue and verified sources"
+      ],
+      "dependencies": [],
+      "steps": [
+        {
+          "id": "S1",
+          "action": "Prioritize confirmed risk",
+          "depends_on": [],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S2",
+          "action": "Reproduce and isolate affected scope",
+          "depends_on": [
+            "S1"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S3",
+          "action": "Apply reviewed minimal patch",
+          "depends_on": [
+            "S2"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        },
+        {
+          "id": "S4",
+          "action": "Run regression and update source/state records",
+          "depends_on": [
+            "S3"
+          ],
+          "condition": "Applicable to authorized scope; skip only if irrelevant and record reason"
+        }
+      ],
+      "outputs": [
+        "Maintenance patch and evidence"
+      ],
+      "validation": [
+        "Relevant tests, version and license review"
+      ],
+      "rollback": "Restore previous verified revision",
+      "escalation": "Unresolved security, licensing or compatibility risk",
+      "execution": "advisory-only"
+    }
+  ]
+}
