@@ -8,3 +8,5 @@
 - Phase 05 reference candidate: frontend-accessibility draft, 17 new documentary source records, 15 labeled but unexecuted behavioral cases, one canonical registry entry. P14 expansion planned; independent review and release acceptance open.
 
 - Phase 05 Batch A: task-planning, test-design and secure-coding drafts, 20 source records, 34 unexecuted labeled behavior cases, six new structural tests; three-platform CI passed after frontmatter correction. Four canonical drafts; independent acceptance remains HOLD.
+
+- Phase 05 Batch B: debugging, code-review and git-safe-workflow drafts; 18 new source records, 37 labeled unexecuted behavior cases, seven structural methods. Initial candidate cross-platform CI PASS; refined candidate evidence in Batch B report. Seven drafts; independent acceptance HOLD.
