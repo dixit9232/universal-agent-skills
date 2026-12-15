@@ -33,4 +33,4 @@ Correct: inspect staged and unstaged changes, stage only owned patch, verify sta
 
 Record operation and authority, repo/branch, before/after IDs, owned paths, verification and rollback/remaining risks. No claim of successful remote mutation without remote evidence. Never treat this skill as permission to publish.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) contain expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
