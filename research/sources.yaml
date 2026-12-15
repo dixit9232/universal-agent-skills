@@ -1729,6 +1729,90 @@
       "confidence": "High for scoped documentary claim; target runtime unverified",
       "reuse": "Reference only; original guidance and examples; verify upstream license before further reuse",
       "evidence": "Primary project/vendor/standards documentation retrieved; no target execution"
+    },
+    {
+      "id": "S145",
+      "organization": "Agent Skills",
+      "title": "Specification",
+      "url": "https://agentskills.io/specification",
+      "version": "Living specification",
+      "checked": "2026-12-15",
+      "claim": "Portable frontmatter and progressive disclosure; no project-specific lifecycle/dependency planner defined in the standard.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S146",
+      "organization": "OpenAI",
+      "title": "Testing Agent Skills Systematically with Evals",
+      "url": "https://developers.openai.com/blog/eval-skills",
+      "version": "Living article",
+      "checked": "2026-12-15",
+      "claim": "Compare explicit and implicit activation with actual agent runs and outcome evidence.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S147",
+      "organization": "Anthropic",
+      "title": "Extend Claude with skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "version": "Living host documentation",
+      "checked": "2026-12-15",
+      "claim": "Native discovery and invocation controls, including nested directories and description-trigger troubleshooting.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S148",
+      "organization": "GitHub",
+      "title": "Adding agent skills for GitHub Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+      "version": "Living documentation",
+      "checked": "2026-12-15",
+      "claim": "Copilot selects skills based on prompt and description; host-specific locations and tooling.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S149",
+      "organization": "Python Software Foundation",
+      "title": "os — Miscellaneous operating system interfaces",
+      "url": "https://docs.python.org/3.13/library/os.html",
+      "version": "Python 3.13",
+      "checked": "2026-12-15",
+      "claim": "lstat and file metadata; avoid following links, account for platform-specific stat behavior.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S150",
+      "organization": "Python Software Foundation",
+      "title": "json — JSON encoder and decoder",
+      "url": "https://docs.python.org/3.13/library/json.html",
+      "version": "Python 3.13",
+      "checked": "2026-12-15",
+      "claim": "Bound untrusted JSON parsing; deterministic structured output options.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
+    },
+    {
+      "id": "S151",
+      "organization": "Python Software Foundation",
+      "title": "tomllib — Parse TOML files",
+      "url": "https://docs.python.org/3.13/library/tomllib.html",
+      "version": "Python 3.13",
+      "checked": "2026-12-15",
+      "claim": "Untrusted manifest parsing can consume resources; deferred rather than read arbitrary manifests by default.",
+      "confidence": "High for scoped documented claim; no native runtime measured",
+      "reuse": "Reference only, original analysis; verify rights before additional reuse",
+      "evidence": "Public primary documentation retrieved; host activation not executed"
     }
   ]
 }

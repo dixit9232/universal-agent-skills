@@ -1,0 +1,235 @@
+{
+  "schema_version": "0.1.0",
+  "note": "Explicit-ID preflight cases only; not native intent routing or behavioral evaluations.",
+  "cases": [
+    {
+      "id": "css-explicit",
+      "requested": [
+        "frontend-accessibility"
+      ],
+      "allowed": [
+        "frontend-accessibility"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "frontend-accessibility"
+        ]
+      }
+    },
+    {
+      "id": "backend-explicit",
+      "requested": [
+        "backend-engineering"
+      ],
+      "allowed": [
+        "backend-engineering",
+        "api-design",
+        "test-design",
+        "secure-coding"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "secure-coding",
+          "test-design",
+          "api-design",
+          "backend-engineering"
+        ]
+      }
+    },
+    {
+      "id": "missing-transitive-allow",
+      "requested": [
+        "backend-engineering"
+      ],
+      "allowed": [
+        "backend-engineering",
+        "api-design",
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    },
+    {
+      "id": "default-maturity",
+      "requested": [
+        "test-design"
+      ],
+      "allowed": [
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "validated-only",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    },
+    {
+      "id": "frontend-defer",
+      "requested": [
+        "frontend-engineering"
+      ],
+      "allowed": [
+        "frontend-engineering",
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "test-design",
+          "frontend-engineering"
+        ]
+      }
+    },
+    {
+      "id": "frontend-conditional",
+      "requested": [
+        "frontend-engineering"
+      ],
+      "allowed": [
+        "frontend-engineering",
+        "test-design",
+        "frontend-accessibility"
+      ],
+      "conditional": [
+        [
+          "frontend-engineering",
+          "frontend-accessibility"
+        ]
+      ],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "frontend-accessibility",
+          "test-design",
+          "frontend-engineering"
+        ]
+      }
+    },
+    {
+      "id": "unknown-request",
+      "requested": [
+        "unknown-skill"
+      ],
+      "allowed": [
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    },
+    {
+      "id": "unrelated-no-selection",
+      "requested": [],
+      "allowed": [
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    },
+    {
+      "id": "flutter-explicit",
+      "requested": [
+        "flutter-engineering"
+      ],
+      "allowed": [
+        "flutter-engineering",
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "test-design",
+          "flutter-engineering"
+        ]
+      }
+    },
+    {
+      "id": "conditional-not-allowed",
+      "requested": [
+        "frontend-engineering"
+      ],
+      "allowed": [
+        "frontend-engineering",
+        "test-design"
+      ],
+      "conditional": [
+        [
+          "frontend-engineering",
+          "frontend-accessibility"
+        ]
+      ],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    },
+    {
+      "id": "mixed-explicit",
+      "requested": [
+        "flutter-engineering",
+        "api-design"
+      ],
+      "allowed": [
+        "flutter-engineering",
+        "api-design",
+        "secure-coding",
+        "test-design"
+      ],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": [
+          "secure-coding",
+          "test-design",
+          "api-design",
+          "flutter-engineering"
+        ]
+      }
+    },
+    {
+      "id": "invalid-conditional",
+      "requested": [
+        "test-design"
+      ],
+      "allowed": [
+        "test-design"
+      ],
+      "conditional": [
+        [
+          "test-design",
+          "secure-coding"
+        ]
+      ],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": []
+      }
+    }
+  ]
+}

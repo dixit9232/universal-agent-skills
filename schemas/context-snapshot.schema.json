@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universal-agent-skills:context-snapshot:0.1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "scopes",
+    "content_bytes_read",
+    "commands_executed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "mode": {
+      "const": "marker-only"
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "root",
+          "markers",
+          "hints",
+          "git_marker",
+          "unknowns",
+          "risk_flags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "markers": {
+            "type": "array",
+            "maxItems": 13,
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "kind",
+                "status",
+                "hint"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "manifest",
+                    "lockfile",
+                    "configuration",
+                    "instructions"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "present",
+                    "unsafe",
+                    "unavailable"
+                  ]
+                },
+                "hint": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "git_marker": {
+            "enum": [
+              "present",
+              "absent",
+              "unsafe",
+              "unavailable"
+            ]
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "risk_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "content_bytes_read": {
+      "const": 0
+    },
+    "commands_executed": {
+      "const": 0
+    }
+  }
+}

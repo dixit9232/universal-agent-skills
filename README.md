@@ -2,7 +2,7 @@
 
 A content-first, vendor-neutral AI agent skill library for software engineering and IT. Current status: **0.0.1-dev foundation candidate**; 74 catalog entries (62 planned, 12 drafts), 12 MVP candidates, no validated skills or certified host compatibility.
 
-Read [charter](docs/project-charter.md), [roadmap](docs/roadmap.md), [catalog](docs/skill-catalog.md), [skill specification](docs/skill-specification.md), [architecture](docs/architecture.md) and [current state](docs/project-state.md). Native/manual skill consumption is portable Markdown and does not require Python. The local developer tools validate artifacts only; they do not run skills, invoke hosts, scan external project files or grant permissions.
+Read [charter](docs/project-charter.md), [roadmap](docs/roadmap.md), [catalog](docs/skill-catalog.md), [skill specification](docs/skill-specification.md), [architecture](docs/architecture.md) and [current state](docs/project-state.md). Native/manual skill consumption is portable Markdown and does not require Python. The local developer tools validate artifacts and offer opt-in marker-only context and explicit selection diagnostics; they do not run skills, invoke hosts, read project file contents or grant permissions.
 
 ## Local contributor tooling
 
@@ -23,3 +23,7 @@ python -m tools.uas check-registry
 macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided, see platform installation evidence in the project-state ledger; wheel hashes remain unqualified. See [developer checks](docs/developer-checks.md).
 
 The checked-in registry contains all twelve MVP draft canonical skills: [api-design](skills/api-design/SKILL.md), [backend-engineering](skills/backend-engineering/SKILL.md), [code-review](skills/code-review/SKILL.md), [database-design](skills/database-design/SKILL.md), [debugging](skills/debugging/SKILL.md), [flutter-engineering](skills/flutter-engineering/SKILL.md), [frontend-accessibility](skills/frontend-accessibility/SKILL.md), [frontend-engineering](skills/frontend-engineering/SKILL.md), [git-safe-workflow](skills/git-safe-workflow/SKILL.md), [secure-coding](skills/secure-coding/SKILL.md), [task-planning](skills/task-planning/SKILL.md), [test-design](skills/test-design/SKILL.md). None is release-accepted; required dependencies remain unvalidated. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
+
+## Optional Phase 06 diagnostics
+
+See [context marker probe and explicit selection preflight](docs/phase06-diagnostics.md). No automatic router; native/manual discovery remains default. These are contributor diagnostics only, not validated host behavior.

@@ -25,3 +25,7 @@ Schema version 0.1.0; exact version gate initially. Stable codes: E_IO, E_PATH, 
 ## Contract evolution
 
 Additive optional fields require explicit schema migration if unknown-field strictness changes. New schema version includes migration notes and fixtures; old snapshot remains readable by matching validator. Optional modules use contracts but cannot change canonical standard format or require network.
+
+## Phase 06 narrow diagnostic contracts
+
+ContextMarkerProbe: explicit approved root and at most eight relative scopes → context-snapshot.schema.json, marker presence only; zero content bytes/commands. ExplicitSelectionPreflight: validated local registry, requested/allowed IDs, explicit conditional choices and mode → selection-plan.schema.json; dependency-first plan or blocked, no authority. FR-017 contributor extension; full StackDetector/Router above remain deferred under ADR 0007/0009.

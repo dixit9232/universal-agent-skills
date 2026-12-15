@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universal-agent-skills:selection-plan:0.1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "mode",
+    "order",
+    "requested",
+    "supporting",
+    "unvalidated",
+    "deferred",
+    "reasons",
+    "execution_authorized"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "blocked",
+        "review-only",
+        "plan-only"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "validated-only",
+        "draft-review",
+        "invalid"
+      ]
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "requested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "supporting": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "unvalidated": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "deferred": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "execution_authorized": {
+      "const": false
+    }
+  }
+}

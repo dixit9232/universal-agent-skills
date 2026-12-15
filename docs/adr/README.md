@@ -11,3 +11,5 @@ Decisions selected for Phase 03 design only. No dependencies installed and no pu
 - [0007-defer-orchestration](0007-defer-orchestration.md)
 
 - [0008-python-local-validator](0008-python-local-validator.md) — supersedes 0003 toolchain; Phase 04 candidate.
+
+- [0009-phase06-diagnostics](0009-phase06-diagnostics.md) — optional explicit diagnostics; FR-018/019 remain deferred.

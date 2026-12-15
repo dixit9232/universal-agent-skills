@@ -124,3 +124,7 @@ Text equivalent: compare, block collision, back up, apply, validate and restore 
 ## Migration and constraints
 
 Phase 04 builds bounded validator, registry and policies; Phase 05 authors skills, measures actual usefulness; Phase 06–07 optional only after baseline/ADR; Phase 08 native/manual compatibility and optional packaging; Phase 09–10 security/release. Contracts in [interface map](interface-map.md) are designs. No package installs, CI, host adapters or production skills in P07.
+
+## Phase 06 disposition (ADR 0009)
+
+FR-018/019 full context/routing remain deferred. Optional contributor-only tools/context_probe.py observes fixed markers without content access; tools/selection_plan.py preflights explicitly chosen skill IDs, not automatic activation. No reverse dependency from canonical content or native hosts. See [diagnostics](phase06-diagnostics.md) and [ADR 0009](adr/0009-phase06-diagnostics.md).
