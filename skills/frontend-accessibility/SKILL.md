@@ -53,4 +53,4 @@ Correct: confirm React version before using useId; verify client navigation anno
 
 ## Definition of done
 
-Scoped acceptance criteria and user impact documented; minimal changes or read-only findings; applicable semantic, keyboard, visual, form/state and regression checks recorded; actual unavailable checks explicitly NOT RUN; no unsupported version or conformance claims; source basis in [sources](references/SOURCES.md). Use [evaluation cases](tests/cases.json) for independent skill evaluation; they are expected assertions, not executed host evidence.
+Scoped acceptance criteria and user impact documented; minimal changes or read-only findings; applicable semantic, keyboard, visual, form/state and regression checks recorded; actual unavailable checks explicitly NOT RUN; no unsupported version or conformance claims; source basis in [sources](references/SOURCES.md).
