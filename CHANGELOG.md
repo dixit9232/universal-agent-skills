@@ -21,3 +21,4 @@
 - Phase 08: nine host documentary records, manual lifecycle guidance and isolated filesystem scenarios; no host certified.
 - Phase 09: evidence-integrity and source URL consistency hardening; dated public advisory checks, scoped wheel digest and license evidence on Linux/Windows/macOS; 129-method structural matrix PASS (385 passes, 2 expected skips). Actual behavior 0/170; 483 first-pass runs planned; independent and redistribution gates remain HOLD.
 - Phase 10 preparation: quickstart, troubleshooting, release checklist, release plan and NO-GO snapshot. No release candidate or publication; current version unchanged.
+- Phase 11 preparation: unpublished launch copy and claims register, historical reproducible structural demonstration, maintenance and triage process, Phase 10 three-platform CI reconciled (394 passes, two expected skips). No native demo or public launch.
