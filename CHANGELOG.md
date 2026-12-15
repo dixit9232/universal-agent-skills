@@ -14,3 +14,5 @@
 - Phase 05 Batch C: frontend-engineering, api-design and database-design drafts, 24 sources, 44 labeled unexecuted behavior cases, eight structural methods. Exact dependency edges preserved; draft closure not validated. Batch B refined macOS passed; Batch C CI evidence in report. Independent acceptance HOLD.
 
 - Phase 05 Batch D: backend-engineering and flutter-engineering drafts, 40 new source records, 40 labeled unexecuted cases, eight structural methods. All 12 MVP drafts authored; exact graph preserved. Independent, security specialist and dependency acceptance HOLD; see Batch D report.
+
+- Phase 06: optional marker-only context probe and explicit-ID preflight, seven documentary sources, 12 plan fixtures and 22 test methods; full automatic context/routing deferred. Initial matrix PASS; refined evidence in report. Batch D matrix now PASS. Independent acceptance HOLD.

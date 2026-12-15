@@ -51,3 +51,7 @@ python -m tools.uas check-registry
 ## Acceptance and next work
 
 Phase 05 MVP authoring COMPLETE (12/12). Completed Linux/Windows structural checks PASS; outstanding exact macOS qualification. Formal G03/G04/G05 HOLD, validated dependency closure HOLD, independent audits and secure-coding specialist review NOT RUN. 0/170 live behavioral cases; native host installation/activation, target app/browser/AT/API/database/backend/Flutter/device tests, dependency vulnerability/hash/license clearance, upstream skills-ref and benchmarks NOT RUN. No promotion, release, deployment or package publication authorized. P15–P19 optional pending demonstrated need; do not implement context/routing/orchestration automatically. Next reconcile remaining CI and execute independent review, P20–P22 security/behavioral evaluation and remediation under authorized scope, followed by actual release readiness gates. Documentation checkpoint uses skip-ci; no separate test run claimed.
+
+## Follow-up during Phase 06
+
+Exact candidate aa12e14afc30362851412fc6bdf6a3c155db3325, run 49513392752, completed all three platforms. macOS job 152433706270: 71 methods in 13.784s, 70 passes, 1 expected filesystem skip, zero failures; 12 canonical drafts, zero warnings. Total 211 passed, 2 skips, 0 failures. This supersedes queued status above, not formal acceptance. Batch C exact macOS remains canceled. See [Phase 06 report](phase06-verification.md).

@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 05 — all 12 MVP drafts authored; independent acceptance HOLD  
+**Milestone:** Phase 06 — optional diagnostics candidate; full context/routing deferred; acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -17,7 +17,9 @@
 - Phase 05 Batch A: initial f64f82189faa4fd7ac6c0863c9e8a59aa6d4444a CI 49509532031 FAIL due unquoted YAML description in secure-coding; corrected candidate 586a13423c0c248b430ea5ee64adaf5cc71ce9dd, CI 49509666435 completed SUCCESS on three platforms. Docs report and state follow as documentation checkpoint, no separate CI run claimed.
 - Phase 05 Batch B: initial 10bcc4510a39c128b239ceab556da761450db492; CI 49510711134 completed three-platform SUCCESS. Refined candidate 7425a04e2beca5334eb220a3ed6623a761a8f6fb; CI 49510844087 now completed three-platform SUCCESS (163 passes, 2 expected skips, zero failures). Handoff 6e67f7fb64e64c662631f3fe0a2dccfb64cc1d1e. Previously queued macOS job 152424876619 now PASS.
 - Phase 05 Batch C: candidate 7e1d8ae3c9c2974d1ab9ace52a252a481023351f, CI 49512081848; Linux 63 PASS, Windows 62 PASS + one skip, macOS canceled after Batch D push. Handoff f6452b4e4cf744a045bfa3e88f73842f07ff8134. Exact macOS result not passed.
-- Phase 05 Batch D: candidate aa12e14afc30362851412fc6bdf6a3c155db3325, CI 49513392752. Completed jobs: ubuntu-latest, windows-latest; 141 passes, 1 expected skips, zero failures (142 scheduled). Remaining jobs: macos-latest queued; full matrix not yet verified. Documentation checkpoint follows, no new CI claimed.
+- Phase 05 Batch D: candidate aa12e14afc30362851412fc6bdf6a3c155db3325, CI 49513392752 now completed three-platform SUCCESS: 211 passes, 2 expected skips, zero failures (213 scheduled). Exact macOS job 152433706270 PASS (70/71 with 1 expected skip). Handoff 687e194e0fba3ea6a83fdd5f4841d6aabee8368d.
+
+- Phase 06: initial 46c180967f9b42b88b48deba0de725221e2cdb81, run 49515167350 three-platform PASS (274 passes, 2 skips of 276 scheduled). Refined 6e89dcaed70cbe3c6d024428f266a1a3cb78ee96, run 49515265994: 185 passes, 1 expected skips, zero failures on 2 completed verified jobs; macos-latest queued; full exact-candidate matrix not yet verified. Documentation-only checkpoint follows.
 
 ## Skill status
 
@@ -70,9 +72,17 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | P12/P13/P14 MVP draft research and authoring | COMPLETE 12/12 |
 | Batch C exact macOS | CANCELED; no test pass |
 | Batch D catalog/registry/graph/remote tree | PASS structural |
-| Batch D macos-latest | QUEUED; no completed pass claimed |
+| Batch D macos-latest | PASS: 70 passed, 1 expected skip (71) |
 | Batch D ubuntu-latest | PASS: 71 passed, 0 skipped (71) |
 | Batch D windows-latest | PASS: 70 passed, 1 skipped (71) |
+| Phase 06 P15/P16 research and optional diagnostics | Implemented; full FR-018/019 deferred |
+| Phase 06 initial CI | PASS: 274 passes, 2 skips, zero failures |
+| Phase 06 refined windows-latest | PASS: 92 passed, 1 skipped (93) |
+| Phase 06 refined macos-latest | QUEUED; no pass claimed |
+| Phase 06 refined ubuntu-latest | PASS: 93 passed, 0 skipped (93) |
+| Explicit-ID plan fixtures | 12/12 exact on completed runs; TP=16 FP=0 FN=0; not native routing precision |
+| Native intent comparison, performance/context benchmark | NOT RUN |
+| G06 independent acceptance | HOLD; full context/routing deferred |
 | Validated dependency closure | HOLD |
 | Live behavioral evaluations | NOT RUN 0/170 |
 | Independent G03/G04/G05 audit | NOT RUN |
@@ -82,11 +92,13 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Dependency vulnerability/hash/license clearance | NOT RUN |
 | Release/deployment | NOT RUN |
 
-**G05 HOLD:** MVP authoring complete, not independently accepted or release-ready. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
+**G05/G06 HOLD:** MVP authoring complete and constrained diagnostics candidate implemented; neither independently accepted nor release-ready. Full FR-018/019 deferred. Phase 06 adds seven source records (151 total), two opt-in local tools, two output schemas, 12 explicit-ID fixtures and 22 test methods (93 total); all 12 packages, catalog and registry unchanged. See docs/phase06-verification.md. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
 
 ## Decisions and next smallest deliverable
 
-User authorized final two drafts without waiver. Selected version-aware documentary baselines, no mandatory framework/state package upgrades. Backend uses existing service architecture and modularity, security and transaction boundaries; Flutter preserves installed state system and actual platform capabilities. No paid service, runtime router or new dependency. No production/cloud/store action. Reconcile outstanding CI first. Then obtain independent G03/G04/G05 and qualified security specialist review, execute P20–P22 security and behavioral evaluations for all 170 labeled cases on authorized hosts with exact model/version/action evidence, resolve findings and verify dependencies before promotion. P15–P19 optional, require evidence of need and gate disposition; no speculative implementation. Continue remaining handbook phases only with proper acceptance criteria. P23/P24 release readiness and P25 launch remain unapproved until gates pass. No more MVP drafting necessary; other 62 candidates remain planned.
+P15/P16 handbook and source review establish no measured native skill-selection deficiency. ADR 0007 retains deferral of full FR-018/019; ADR 0009 adds bounded FR-017 contributor diagnostics only. Context marker probe reads no project file content and collects no versions/commands/Git state; explicit selection preflight does not interpret prompts, auto-activate or grant execution. No paid service, new dependency, host hook, automatic scanner or runtime. CI concurrency keyed by commit to preserve evidence. Refined candidate fixes malformed maturity handling. Native/manual fallback retained.
+
+Reconcile any outstanding refined CI. Obtain independent G03/G04/G05/G06 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection require measured gap and independent ADR review. Evaluate Phase 07 FR-020 only if orchestration gap demonstrated; no speculative workflow executor. Host compatibility and lifecycle P18/P19 require actual evidence and approval. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
 
 ## Continuity
 
