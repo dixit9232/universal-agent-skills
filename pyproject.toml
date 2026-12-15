@@ -1,0 +1,16 @@
+[project]
+name = "universal-agent-skills"
+version = "0.0.1.dev0"
+description = "Local-first skill library and validation tools"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "jsonschema==4.26.0",
+  "ruamel.yaml==0.18.17",
+  "referencing==0.37.0",
+  "rfc3986-validator==0.1.1",
+  "rfc3339-validator==0.1.4",
+]
+
+[tool.uas]
+schema-version = "0.1.0"
+canonical-root = "skills"
