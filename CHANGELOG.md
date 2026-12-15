@@ -16,3 +16,8 @@
 - Phase 05 Batch D: backend-engineering and flutter-engineering drafts, 40 new source records, 40 labeled unexecuted cases, eight structural methods. All 12 MVP drafts authored; exact graph preserved. Independent, security specialist and dependency acceptance HOLD; see Batch D report.
 
 - Phase 06: optional marker-only context probe and explicit-ID preflight, seven documentary sources, 12 plan fixtures and 22 test methods; full automatic context/routing deferred. Initial matrix PASS; refined evidence in report. Batch D matrix now PASS. Independent acceptance HOLD.
+
+- Phase 07: advisory workflow graph regression; engine deferred.
+- Phase 08: nine host documentary records, manual lifecycle guidance and isolated filesystem scenarios; no host certified.
+- Phase 09: evidence-integrity and source URL consistency hardening; dated public advisory checks, scoped wheel digest and license evidence on Linux/Windows/macOS; 129-method structural matrix PASS (385 passes, 2 expected skips). Actual behavior 0/170; 483 first-pass runs planned; independent and redistribution gates remain HOLD.
+- Phase 10 preparation: quickstart, troubleshooting, release checklist, release plan and NO-GO snapshot. No release candidate or publication; current version unchanged.
