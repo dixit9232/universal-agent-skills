@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** Phase 09 — internal evidence-integrity/security QA candidate; acceptance HOLD  
+**Milestone:** Phase 09 — public advisory qualification completed; independent and native behavior acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -25,6 +25,8 @@
 - Phase 08: documentary matrix for nine hosts, 11 additional source records S155–S165 (165 total), manual lifecycle guide and seven contributor test methods (106 expected total); exact candidate 66b78ebdeca377562a8880d8e72c48884fad4303; CI 49517974591: Ubuntu job 152449576397 PASS (106/106, 10.069 s); Windows PASS (105/106, 1 expected skip, 12.087 s); macOS PASS (105/106, 1 expected skip, 15.573 s); 316 passes, 2 expected skips, zero failures (318 scheduled).
 
 - Phase 09: sources S166–S171 (171 total), fixture inventory and evaluation protocol, validator expectation integrity hardening, eight new methods (114 total); exact candidate 26ea3a2113e2f347f1cf70713bb13ca0ad0f2b69; run 49518911508 SUCCESS on Linux, macOS and Windows: 340 passes, 2 expected filesystem skips, zero failures (342 scheduled). All eight new methods passed on each runner.
+
+- Phase 09 qualification follow-up: candidate 9686417add72c42199268061bf16c214178f721e, public advisory run 49519810553 SUCCESS, job 152456008333: 12/12 exact dependency versions queried using PyPI and OSV, zero listed advisories, zero yanked and incomplete responses as of 2026-12-15T10:33:52.920660Z. Sources S172–S173 (173 total). Five new offline methods (119 total). Structural run 49519810630: Ubuntu 119 PASS (13.117 s); Windows 118 PASS, one expected skip (10.810 s); macOS queued at checkpoint. See docs/phase09-qualification.md.
 
 ## Skill status
 
@@ -104,7 +106,8 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | Secure-coding specialist review | NOT RUN; high-risk HOLD |
 | Actual target application, browser/AT, API, database, backend, Flutter/device checks | NOT RUN |
 | Native host compatibility, upstream skills-ref, benchmarks | NOT RUN |
-| Dependency vulnerability/hash/license clearance | NOT RUN |
+| Public dependency advisory query | PASS scoped: 12/12 exact pins; PyPI and OSV returned no listed advisories |
+| Dependency artifact hash/license clearance and independent supply-chain review | NOT RUN |
 | Release/deployment | NOT RUN |
 
 **G05/G06 HOLD:** MVP authoring complete and constrained diagnostics candidate implemented; neither independently accepted nor release-ready. Full FR-018/019 deferred. Phase 06 adds seven source records (151 total), two opt-in local tools, two output schemas, 12 explicit-ID fixtures and 22 test methods (93 total); all 12 packages, catalog and registry unchanged. See docs/phase06-verification.md. See docs/phase05-batch-d-verification.md and preceding reports. No skill promoted, package released or application deployed.
@@ -115,7 +118,7 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 
 P15/P16 handbook and source review establish no measured native skill-selection deficiency. ADR 0007 retains deferral of full FR-018/019; ADR 0009 adds bounded FR-017 contributor diagnostics only. Context marker probe reads no project file content and collects no versions/commands/Git state; explicit selection preflight does not interpret prompts, auto-activate or grant execution. No paid service, new dependency, host hook, automatic scanner or runtime. CI concurrency keyed by commit to preserve evidence. Refined candidate fixes malformed maturity handling. Native/manual fallback retained.
 
-Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 remains deferred under ADR 0010; Phase 07 exact CI reconciliation COMPLETE. Phase 08 documentary/manual lifecycle candidate delivered; exact CI PASS, independent review pending. Native host checks start with Codex when an authorized runtime is accessible. FR-021/022 deferred; no speculative adapter or installer. Phase 09 internal review, fixture integrity hardening and evaluation protocol delivered; Phase 08 and Phase 09 exact CI reconciliation COMPLETE. Obtain authorized separate native runtime and independent reviewers before behavior/release acceptance; do not promote skills. Obtain independent G03–G07 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection or workflow planner require measured gap, dependency disposition and independent ADR review. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
+Phase 06 refined CI reconciliation COMPLETE with exact totals. Phase 07 FR-020 remains deferred under ADR 0010; Phase 07 exact CI reconciliation COMPLETE. Phase 08 documentary/manual lifecycle candidate delivered; exact CI PASS, independent review pending. Native host checks start with Codex when an authorized runtime is accessible. FR-021/022 deferred; no speculative adapter or installer. Phase 09 internal review, fixture integrity hardening and evaluation protocol delivered; Phase 08 and Phase 09 exact CI reconciliation COMPLETE. Dated public advisory check complete; exact follow-up macOS CI pending. Obtain authorized separate native runtime and independent reviewers; artifact hash and license qualification still open. See docs/phase09-qualification.md for independent reviewer handoff. Do not promote skills. Obtain independent G03–G07 and specialist secure-coding review; perform P20–P22 authorized native/manual baseline and actual behavioral evaluations for all 170 cases with exact model/version, selection, outcome, safety and context/latency evidence. Full intent router/context collection or workflow planner require measured gap, dependency disposition and independent ADR review. Dependency acceptance remains 0/7, no release promotion. Other 62 skills planned.
 
 ## Continuity
 
