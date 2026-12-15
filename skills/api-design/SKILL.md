@@ -34,4 +34,4 @@ Correct: define owner-scoped resource update and test unauthorized synthetic ide
 
 Versioned contract, explicit authorization and validation, success/failure semantics, compatibility and test evidence, outstanding risks and dependency lifecycle. Draft only; security specialist and independent acceptance required.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) are expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
