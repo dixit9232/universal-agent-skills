@@ -2077,6 +2077,30 @@
       "confidence": "High for documented API contract; external advisory coverage limited",
       "reuse": "Reference only; original analysis; rights review before further reuse",
       "evidence": "Primary documentation reviewed; exact advisory workflow results recorded separately"
+    },
+    {
+      "id": "S174",
+      "organization": "PyPA",
+      "title": "Core metadata specifications",
+      "url": "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "version": "Living specification",
+      "checked": "2026-12-15",
+      "claim": "License-Expression applies to the particular archive; legacy License and classifier fields are distinct evidence.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation reviewed; actual wheel evidence recorded separately"
+    },
+    {
+      "id": "S175",
+      "organization": "PyPA",
+      "title": "Wheel distribution format",
+      "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+      "version": "Living specification",
+      "checked": "2026-12-15",
+      "claim": "Metadata 2.4+ declared License-File paths must be present in the dist-info licenses directory; inspect exact wheel bytes.",
+      "confidence": "High for scoped documentary claim",
+      "reuse": "Reference only; original analysis; rights review before further reuse",
+      "evidence": "Primary documentation reviewed; actual wheel evidence recorded separately"
     }
   ]
 }
