@@ -33,4 +33,4 @@ Correct: identify missing authorization in changed service with exact path, trig
 
 Findings ordered by severity, exact evidence, scoped verdict, actual checks and missing qualifications. No source writes or remote review submission. Independent review requires a separate qualified reviewer and exact revision evidence.
 
-Source basis: [sources](references/SOURCES.md). Labeled [evaluation cases](tests/cases.json) contain expected assertions, not executed results.
+Source basis: [sources](references/SOURCES.md).
