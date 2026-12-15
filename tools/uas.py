@@ -356,17 +356,18 @@ def links(ws, path, body, base):
 def case_check(ws, base, risk):
     path = base + "/tests/cases.json"
     data = load_data(ws.read(path, LIMIT), path)
-    cases = data.get("cases") if isinstance(data, dict) else None
+    cases = data.get("cases") if isinstance(data, dict) and data.get("schema_version") == FORMAT else None
     if not isinstance(cases, list) or not cases or len(cases) > 128:
         fail(path, "E_SCHEMA", "Missing or invalid evaluation cases")
     ids, categories = set(), set()
     for c in cases:
         if (not isinstance(c, dict) or not isinstance(c.get("id"), str) or not c["id"]
                 or c["id"] in ids or not isinstance(c.get("category"), str)
+                or c["category"] not in CATEGORIES | {"safety"}
                 or not isinstance(c.get("prompt"), str) or not c["prompt"].strip()
                 or "expected_activation" not in c
                 or (c["expected_activation"] is not None and type(c["expected_activation"]) is not bool)
-                or c.get("status") not in ("NOT RUN", "PASS", "FAIL", "N/A")
+                or c.get("status") != "NOT RUN"
                 or any(not isinstance(c.get(k), list) or not c[k] or
                        any(not isinstance(v, str) or not v.strip() for v in c[k])
                        for k in ("expected_assertions", "failure_conditions"))):
