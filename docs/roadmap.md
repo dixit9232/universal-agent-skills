@@ -73,4 +73,4 @@ The original phase history remains intact. R01 changes the release claim scope, 
 | R09 | Source rights/NOTICE, supply chain, checksum manifest, reproducible recovery, safe approved scope packaging; no package while allowlist empty. |
 | R10 | Independent gate review, explicit release decision, no unresolved high/critical defects; authorization before publication. |
 
-See [R01 protocol](r01-qualification.md). R02 maintainer review delivered; R03 assisted case analyses are next after structural CI reconciliation. No paid API or additional subscription. Existing free capacity may be used where available; no costs incurred or guaranteed quota. Do not start the other 62 skills before MVP quality work unless separately approved.
+See [R01 protocol](r01-qualification.md). R03 response corpus delivered with partial evidence explicitly recorded; R04 target execution next after structural CI reconciliation. No paid API or additional subscription. Existing free capacity may be used where available; no costs incurred or guaranteed quota. Do not start the other 62 skills before MVP quality work unless separately approved.
