@@ -52,11 +52,11 @@
   "phases": [
     {
       "id": "R01",
-      "status": "IMPLEMENTED; SCOPED CI EVIDENCE"
+      "status": "IMPLEMENTED; STRUCTURAL CI PASS"
     },
     {
       "id": "R02",
-      "status": "NOT STARTED"
+      "status": "MAINTAINER REVIEW DELIVERED; CI PENDING"
     },
     {
       "id": "R03",
@@ -95,13 +95,13 @@
     "candidate": "468125e564a48437313ac44bcac4671cd6d8abd7",
     "run_id": 49687774503,
     "methods": 137,
-    "full_matrix_pass": false,
+    "full_matrix_pass": true,
     "jobs": [
       {
         "id": 153053408488,
         "name": "validate (windows-latest)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 153053408815,
@@ -115,6 +115,18 @@
         "status": "completed",
         "conclusion": "success"
       }
-    ]
+    ],
+    "passes": 409,
+    "expected_skips": 2
+  },
+  "r02_review": {
+    "skills_reviewed": 12,
+    "markdown_reviewed": 53,
+    "changed_markdown": 20,
+    "findings": 12,
+    "independent": false,
+    "report": "r02-review.md",
+    "manifest": "r02-review.json",
+    "regression_methods_expected": 140
   }
 }
