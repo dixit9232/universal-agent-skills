@@ -5,6 +5,7 @@ contents, package downloads, or install actions are sent to advisory services.
 """
 import datetime
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -60,6 +61,21 @@ def reject_constant(value):
     raise ValueError("non-JSON numeric constant")
 
 
+def check_json(value, depth=0):
+    # Decoder recursion behavior differs across interpreters. Enforce our own
+    # bounded shape after parsing the size-limited response.
+    if depth > 32:
+        raise ValueError("response nesting exceeds policy")
+    if isinstance(value, dict):
+        for item in value.values():
+            check_json(item, depth + 1)
+    elif isinstance(value, list):
+        for item in value:
+            check_json(item, depth + 1)
+    elif isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("non-finite response number")
+
+
 def fetch_json(url, payload=None):
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     request = Request(url, data=data, headers={
@@ -72,7 +88,9 @@ def fetch_json(url, payload=None):
     if len(raw) > MAX_BYTES:
         raise ValueError("response too large")
     try:
-        return json.loads(raw, object_pairs_hook=strict_object, parse_constant=reject_constant)
+        result = json.loads(raw, object_pairs_hook=strict_object, parse_constant=reject_constant)
+        check_json(result)
+        return result
     except RecursionError:
         raise ValueError("response nesting exceeds parser limit") from None
 
