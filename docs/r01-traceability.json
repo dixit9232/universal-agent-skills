@@ -119,8 +119,8 @@
       "target": "v0.1.0",
       "verification_id": "T-F012",
       "status": "HOLD",
-      "evidence": "r01-qualification.md",
-      "limitation": "170 assisted cases and actual applicable target checks pending; native runs optional.",
+      "evidence": "r03-verification.md",
+      "limitation": "170 reviewer-aware responses; 140 text matches, 30 partial, 35 assertions NOT RUN. Target execution and independent acceptance pending; no native claims.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -359,8 +359,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N014",
       "status": "HOLD",
-      "evidence": "r01-qualification.md",
-      "limitation": "Original fixtures remain NOT RUN; actual assisted evidence and independent acceptance pending.",
+      "evidence": "r03-verification.md",
+      "limitation": "170 reviewer-aware responses; 140 text matches, 30 partial, 35 assertions NOT RUN. Target execution and independent acceptance pending; no native claims.",
       "formal_acceptance": "HOLD"
     }
   ]
