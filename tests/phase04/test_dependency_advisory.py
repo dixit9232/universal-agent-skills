@@ -1,7 +1,11 @@
 """Offline contract checks for the explicit public advisory probe."""
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
+from urllib.error import HTTPError
+from urllib.request import ProxyHandler, build_opener
 from unittest.mock import patch
-from tools.dependency_advisory import read_pins, pypi_result, osv_results, advisory_ids
+from tools.dependency_advisory import read_pins, pypi_result, osv_results, advisory_ids, fetch_json
 
 
 class DependencyAdvisoryTests(unittest.TestCase):
@@ -37,6 +41,76 @@ class DependencyAdvisoryTests(unittest.TestCase):
         for rows in (None, [{}], [{"id": "bad\n::warning::"}]):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 advisory_ids(rows)
+
+    def test_actual_redirect_is_rejected_before_second_request(self):
+        hits = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                hits.append(self.path)
+                if self.path == "/start":
+                    self.send_response(302)
+                    self.send_header("Location", "/unexpected")
+                    self.end_headers()
+                else:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"{}")
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = f"http://127.0.0.1:{server.server_port}/start"
+            # Positive control: standard default redirect handling really follows.
+            with build_opener(ProxyHandler({})).open(url, timeout=3) as response:
+                self.assertNotEqual(response.geturl(), url)
+            self.assertEqual(hits, ["/start", "/unexpected"])
+            hits.clear()
+            # Disable proxies only for this disposable loopback test.
+            with patch("tools.dependency_advisory.build_opener",
+                       side_effect=lambda *h: build_opener(ProxyHandler({}), *h)):
+                with self.assertRaises(HTTPError) as caught:
+                    fetch_json(url)
+                self.assertEqual(caught.exception.code, 302)
+                caught.exception.close()
+            self.assertEqual(hits, ["/start"])
+            print("R05_SECURITY redirect: default=2 requests; hardened=1 request")
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+    def test_ambiguous_or_malformed_json_fails_closed(self):
+        class Response:
+            status = 200
+
+            def geturl(self):
+                return "https://example.invalid/fixture"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def read(self, limit):
+                return self.raw
+
+        response = Response()
+        with patch("tools.dependency_advisory.build_opener") as opener:
+            opener.return_value.open.return_value = response
+            for raw in (b'{"result":1,"result":2}', b'{"x":NaN}',
+                        b'{"x":Infinity}', b'{"x":', b'[' * 2000 + b']' * 2000):
+                response.raw = raw
+                with self.subTest(raw_size=len(raw)), self.assertRaises(ValueError):
+                    fetch_json(response.geturl())
+            response.raw = b'{"result":1}'
+            self.assertEqual(fetch_json(response.geturl()), {"result": 1})
+        print("R05_SECURITY strict JSON: five malformed responses rejected")
 
     @patch("tools.dependency_advisory.build_opener")
     def test_import_and_parsing_do_not_use_network(self, network):
