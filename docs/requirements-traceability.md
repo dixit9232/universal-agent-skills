@@ -52,3 +52,7 @@ Design baseline. All implementation tests are NOT RUN. Future MAY rows are defer
 ## Verification status convention
 
 PASS = executed and evidence meets criteria; FAIL = executed and evidence fails; NOT RUN = no execution; N/A = justified out of scope. DEFERRED indicates future requirement, not test pass. If independent reviewer unavailable, G03 formal review remains pending.
+
+## R01 scope overlay — 2026-12-16
+
+The table above is the original design baseline, not current run status. See [R01 qualification](r01-qualification.md), [current traceability overlay](r01-traceability.json) and [Phase 12 test ledger](phase12-test-ledger.md). All original requirement and verification IDs remain unchanged. Scoped evidence is not final PASS. FR-012 includes 170 assisted case analyses plus actual applicable target checks; FR-013 requires manual fallback and honest host records, with native execution required only for specific claims. FR-016 and NFR-014 retain independent review and actual evidence requirements. H01–H12 remain NOT RUN for unclaimed hosts, not reclassified as passes. No scope waiver for safety, rights, dependency closure or independent review.
