@@ -22,7 +22,7 @@ Inspect acceptance, known bug, interfaces, existing tests, runner/version, fixtu
 4. Arrange independent synthetic fixtures, explicit setup/cleanup and controlled clock/randomness/network when feasible. Never use real customer credentials, mutate production, or access external services without authorization. Keep secrets out of output.
 5. Assert observable behavior with precise oracle; do not overfit private implementation or mock the boundary under test. Parameterize similar inputs; use deterministic setup. For browser tests, use user-facing locators and condition-based assertions instead of arbitrary sleeps. See [test design guide](references/GUIDE.md).
 6. Reproduce defect before fix when possible, then run targeted test and appropriate regression suite. Record command, exact version/environment, revision, result and skip reason. A flaky failure is evidence; diagnose isolation, timing or ordering, do not blindly retry until green or weaken assertions.
-7. Report mapped coverage, pass/fail/skips, NOT RUN, known limitations and next check. Code coverage indicates exercised lines/branches, not correctness. See [verification](references/VERIFY.md).
+7. Report mapped coverage, pass/fail/skips, NOT RUN, known limitations and next check. Reject zero collected/executed tests as evidence of success; report skips and collection errors separately. Code coverage indicates exercised lines/branches, not correctness. See [verification](references/VERIFY.md).
 
 ## Recovery and examples
 
