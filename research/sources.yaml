@@ -2245,6 +2245,42 @@
       "confidence": "High for scoped primary documentation and observed qualification",
       "reuse": "Reference only; no external code redistributed",
       "evidence": "Official docs/source inspected; actual CI evidence separately recorded"
+    },
+    {
+      "id": "S188",
+      "organization": "IETF",
+      "title": "JWT Best Current Practices",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
+      "version": "RFC 8725, BCP 225, February 2020",
+      "checked": "2026-12-16",
+      "claim": "Pin permitted algorithms and trusted keys; validate issuer, audience and token type per profile.",
+      "confidence": "High for documented scoped claim; no target execution",
+      "reuse": "Reference only; verify rights before further reuse",
+      "evidence": "R02 maintainer-side primary-source review; additional reviewer evidence, not independent sign-off"
+    },
+    {
+      "id": "S189",
+      "organization": "Vercel",
+      "title": "Next.js data security",
+      "url": "https://nextjs.org/docs/app/guides/data-security",
+      "version": "Living guide, page dated 2026-02-27",
+      "checked": "2026-12-16",
+      "claim": "Return minimal authorized data; server/client boundary and serialization must not disclose sensitive fields.",
+      "confidence": "High for documented scoped claim; no target execution",
+      "reuse": "Reference only; verify rights before further reuse",
+      "evidence": "R02 maintainer-side primary-source review; additional reviewer evidence, not independent sign-off"
+    },
+    {
+      "id": "S190",
+      "organization": "Firebase",
+      "title": "Cloud Firestore security rules conditions",
+      "url": "https://firebase.google.com/docs/firestore/security/rules-conditions",
+      "version": "Living product documentation",
+      "checked": "2026-12-16",
+      "claim": "Server client libraries bypass Firestore rules; queries must satisfy rule constraints, not rely on post-query filtering.",
+      "confidence": "High for documented scoped claim; no target execution",
+      "reuse": "Reference only; verify rights before further reuse",
+      "evidence": "R02 maintainer-side primary-source review; additional reviewer evidence, not independent sign-off"
     }
   ]
 }
