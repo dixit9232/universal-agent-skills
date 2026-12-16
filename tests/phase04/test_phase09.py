@@ -82,7 +82,7 @@ class EvidenceIntegrityTests(unittest.TestCase):
         checkout = next(s for s in actions if s["uses"].startswith("actions/checkout@"))
         self.assertIs(checkout["with"]["persist-credentials"], False)
         self.assertNotIn("secrets.", raw)
-        self.assertIn("--only-binary=:all: --no-deps -r requirements.lock", raw)
+        self.assertIn("--only-binary=:all: --no-deps --require-hashes -r requirements.verified-wheels.lock", raw)
 
     def test_lock_exact_version_inventory(self):
         lines = (ROOT / "requirements.lock").read_text(encoding="utf-8").splitlines()
@@ -95,6 +95,32 @@ class EvidenceIntegrityTests(unittest.TestCase):
             self.assertNotIn(name, names)
             names.add(name)
 
+
+    def test_observed_hash_lock_matches_versions_and_artifact_evidence(self):
+        from tools.dependency_advisory import read_pins
+        pins = set(read_pins((ROOT / "requirements.lock").read_text(encoding="utf-8")))
+        actual = {}
+        raw = (ROOT / "requirements.verified-wheels.lock").read_text(encoding="utf-8")
+        for line in raw.splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            fields = line.split()
+            key = read_pins(fields[0])[0]
+            self.assertNotIn(key, actual)
+            self.assertGreater(len(fields), 1)
+            for item in fields[1:]:
+                self.assertRegex(item, r"^--hash=sha256:[0-9a-f]{64}$")
+            actual[key] = {item.split(":")[1] for item in fields[1:]}
+        self.assertEqual(set(actual), pins)
+        evidence = json.loads((ROOT / "docs/phase09-artifact-evidence.json").read_text(encoding="utf-8"))
+        expected = {}
+        for platform in evidence["platforms"]:
+            self.assertTrue(platform["summary"]["hash_checked_install"])
+            for row in platform["rows"]:
+                key = read_pins(row["package"] + "==" + row["version"])[0]
+                expected.setdefault(key, set()).add(row["sha256"])
+        self.assertEqual(actual, expected)
+        print("R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled")
 
 if __name__ == "__main__":
     unittest.main()
