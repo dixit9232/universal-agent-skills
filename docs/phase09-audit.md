@@ -37,3 +37,7 @@ Use a separate authorized reviewer who did not implement the library. Review the
 Execute behavioral qualification separately according to phase09-evaluation.md, first on authorized Codex, with separate clean sessions and restrictive permissions. No automatic promotion. Preserve raw evidence with exact model/version, actual selection, assertion results and side effects. Review 13 secure-coding cases and all 12 safety cases as priorities, then remaining cases, and validate all required relationships. Report missing exact handbook text. No model API, live native execution, external specialist sign-off, actual host certification or production deployment was performed here.
 
 G09 HOLD; independent reviews 0/12; actual native behavior 0/170; validated mandatory relationships 0/7. Next: corrective macOS CI reconciled; obtain separate reviewer and runtime. No Phase 10 release acceptance.
+
+## R05 follow-up (2026-12-16)
+
+QA-03 normal CI now enforces the previously observed wheel hashes, no version-only fallback; fresh 12-pin advisory check complete. See [R05 verification](r05-verification.md). Independent authenticity, release-specific platform scope and embedded notices remain open. This does not waive QA-02/04/05 or independent gates.
