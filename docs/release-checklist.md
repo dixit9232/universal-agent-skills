@@ -1,14 +1,15 @@
 # P23/P24 — Release checklist
 
-Decision: **NO-GO**. Current 0.0.1-dev; target v0.1.0. Phase 10 preparation may proceed without waiving Phase 09. No release candidate archive, tag, registry publication or deployment is authorized. The machine-readable [readiness snapshot](phase10-release-readiness.json) is a historical maintainer record, not independent certification or permission enforcement.
+Decision: **NO-GO**. Current 0.0.1-dev; target v0.1.0. Phase 10 preparation may proceed without waiving Phase 09. No release candidate archive, tag, registry publication or deployment is authorized. The [Phase 10 snapshot](phase10-release-readiness.json) is historical. The [R01 readiness](r01-release-readiness.json) is the current manual-first maintainer snapshot, not independent certification or permission enforcement. [ADR 0012](adr/0012-manual-first-qualification.md) changes claim scope, not review gates.
 
 | Gate | Requirement | State | Evidence |
 |---|---|---|---|
-| G03-G08 | Independent architecture, structural, skill and host review | HOLD | [Record](phase09-audit.md) |
+| G03-G08 | Independent architecture, structural, skill and manual lifecycle review; host review if claimed | HOLD | [Record](phase09-audit.md) |
 | G09 | Independent security and applicable specialist review | HOLD | [Record](phase09-qualification.md) |
-| FR-012 | Live behavioral evaluations (0/170; 0/483 proposed runs) | NOT RUN | [Record](phase09-behavior-readiness.md) |
+| FR-012 | Assisted manual scenario analyses (0/170) and actual applicable target tests | NOT RUN | [Record](r01-qualification.md) |
 | FR-004 | Mandatory dependency acceptance (0/7) | HOLD | [Record](project-state.md) |
-| FR-013 | Native host qualification (0 certified) | NOT RUN | [Record](phase08-compatibility.md) |
+| FR-013 | Manual fallback and compatibility records | HOLD | [Record](r01-qualification.md) |
+| Native optional | Native host qualification (0 certified; 0/483 sessions), only required for a claimed integration | NOT RUN | [Record](phase08-compatibility.md) |
 | FR-014 | Validated release skill scope (0/12) and reviewed source rights | HOLD | [Record](project-state.md) |
 | NFR-005-A | Public advisory queries and observed exact wheel digests | SCOPED PASS | [Record](phase09-qualification.md) |
 | NFR-005-B | Independent authenticity, native notices and redistribution clearance | HOLD | [Record](phase09-audit.md) |
