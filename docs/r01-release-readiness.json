@@ -73,7 +73,7 @@
     },
     {
       "id": "R04",
-      "status": "SCOPED TARGETS EXECUTED; CI PENDING; PLATFORM GAPS OPEN"
+      "status": "SCOPED TARGETS EXECUTED; FINAL CI PASS; PLATFORM GAPS OPEN"
     },
     {
       "id": "R05",
@@ -241,6 +241,48 @@
     "engine_run": 49694474874,
     "initial_ci": 49694205076,
     "additional_ci": 49694474941,
-    "regression_methods_expected": 154
+    "regression_methods": 154,
+    "final_ci": {
+      "candidate": "595327e6a61469765779c26809ddac0c2fdc00c0",
+      "run_id": 49695008681,
+      "full_matrix_pass": true,
+      "passes": 459,
+      "expected_skips": 3,
+      "jobs": [
+        {
+          "id": 153077944130,
+          "name": "validate (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout_verified": true,
+          "methods": 154,
+          "seconds": 16.242,
+          "skips": 0,
+          "passes": 154
+        },
+        {
+          "id": 153077944415,
+          "name": "validate (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout_verified": true,
+          "methods": 154,
+          "seconds": 16.26,
+          "skips": 2,
+          "passes": 152
+        },
+        {
+          "id": 153077944424,
+          "name": "validate (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout_verified": true,
+          "methods": 154,
+          "seconds": 50.803,
+          "skips": 1,
+          "passes": 153
+        }
+      ]
+    }
   }
 }
