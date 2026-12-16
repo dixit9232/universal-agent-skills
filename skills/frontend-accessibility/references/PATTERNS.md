@@ -29,7 +29,7 @@ Preserve a visible focus fallback for target browsers lacking focus-visible supp
 
 ## Modal decision
 
-Prefer native dialog with showModal when target support is confirmed (S29/S41) or existing tested accessible dialog primitive. Provide a visible heading/name and close button. Decide initial focus by content/task; Tab/Shift+Tab stay in modal; Escape closes where appropriate; background inert; restore focus to opener or logical surviving target. Never set aria-modal true unless behavior is modal; avoid aria-hidden on an ancestor containing focus. Verify scroll, nested dialogs and opener removal. Do not hand-roll a focus trap for a simple disclosure.
+Prefer native dialog with showModal when target support is confirmed (S29/S41) or existing tested accessible dialog primitive. Provide a visible heading/name and close button. Decide initial focus by content/task; Tab/Shift+Tab stay in modal; Escape closes an ordinary modal dialog (provide an explicit close/cancel path; document any justified exception rather than trap the user); background inert; restore focus to opener or logical surviving target. Never set aria-modal true unless behavior is modal; avoid aria-hidden on an ancestor containing focus. Verify scroll, nested dialogs and opener removal. Do not hand-roll a focus trap for a simple disclosure.
 
 ## React and TypeScript
 
