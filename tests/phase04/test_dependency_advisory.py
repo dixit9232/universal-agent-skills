@@ -104,13 +104,13 @@ class DependencyAdvisoryTests(unittest.TestCase):
         with patch("tools.dependency_advisory.build_opener") as opener:
             opener.return_value.open.return_value = response
             for raw in (b'{"result":1,"result":2}', b'{"x":NaN}',
-                        b'{"x":Infinity}', b'{"x":', b'[' * 2000 + b']' * 2000):
+                        b'{"x":Infinity}', b'{"x":1e9999}', b'{"x":', b'[' * 2000 + b']' * 2000):
                 response.raw = raw
-                with self.subTest(raw_size=len(raw)), self.assertRaises(ValueError):
+                with self.assertRaises(ValueError, msg=f"invalid response of {len(raw)} bytes accepted"):
                     fetch_json(response.geturl())
             response.raw = b'{"result":1}'
             self.assertEqual(fetch_json(response.geturl()), {"result": 1})
-        print("R05_SECURITY strict JSON: five malformed responses rejected")
+        print("R05_SECURITY strict JSON: six malformed responses rejected")
 
     @patch("tools.dependency_advisory.build_opener")
     def test_import_and_parsing_do_not_use_network(self, network):
