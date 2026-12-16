@@ -19,3 +19,7 @@ Review all 14 threats and 36 requirements against exact revision; classify obser
 ## Dependency clearance
 
 Use a separately verified audit tool such as pip-audit against the exact requirements.lock with no dependency resolution (all dependencies pinned); capture tool/version, advisory source/time, complete package set and raw sanitized result. An unavailable advisory service is NOT RUN. Inspect actual platform wheels and licenses/NOTICE, obtain trusted hashes, verify hash-locked installation and repeat CI before release. No automatic upgrades, ignores or dependency changes without review. Existing pip check verifies dependency consistency only. Keep normal local validation offline.
+
+## R01 scope update — 2026-12-16
+
+This document is the preserved native evaluation protocol. The 483 native runs remain planned and NOT RUN; they are not a prerequisite to the revised manual-only claim. Use [R01 manual-first protocol](r01-qualification.md) for maintainer-assisted analyses of all 170 cases, separately executed target tests and independent review. Do not overwrite expectations or reuse these results as native evidence. If a host integration is later claimed, this original protocol and applicable H01–H12 apply. No independent/security/rights/dependency gate waived.
