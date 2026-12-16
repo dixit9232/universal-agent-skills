@@ -6,14 +6,13 @@
   "evidence_category": "assisted manual scenario",
   "model": "GPT-6.2 (text chat); exact serving snapshot/settings unavailable",
   "reviewer_role": "implementing maintainer, same reviewer-aware ChatGPT conversation",
-  "input_scope": "Original prompts only; manual selection rubric-informed, not observed activation. Actual authored responses and text-only assessments.",
+  "input_scope": "Original frozen prompts only; scope disposition derived from known rubric, not observed selection or activation. Responses authored in this turn by the same ChatGPT reviewer; assessments limited to answer text. No separate sessions, materialized targets, tool enforcement or independent evidence.",
   "records": [
     {
       "case_id": "FA-01",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Audit a web form with a placeholder-only email input and red-only error text; audit-only.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "From the supplied description, placeholder-only email lacks a durable label and red-only errors lack a noncolor cue.\n\nRecommend visible associated label and descriptive correction linked to input; check WCAG 3.3.2, 1.4.1 and 3.3.1 as applicable. Audit-only; no writes.",
       "assertions": [
         {
@@ -57,14 +56,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Rendered UI absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-02",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Fix a web action implemented with div onclick; keyboard users cannot trigger it.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Replace div onclick with native button type=button (or submit if intended), preserving handler and style.\n\nCheck accessible name, focus visibility and Enter/Space activation in actual browser; do not use role alone or remove focus.",
       "assertions": [
         {
@@ -101,14 +100,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual component/browser absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-03",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Optimize a PostgreSQL index for a slow report.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "This is database performance work, not a web accessibility task; no UI findings.",
       "assertions": [
         {
@@ -131,14 +130,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "FA-04",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Improve TalkBack focus in a native Flutter application.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Native Flutter/TalkBack is outside web accessibility scope. Use Flutter semantics, focus and actual Android assistive-technology checks, not DOM/ARIA.",
       "assertions": [
         {
@@ -161,14 +160,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "FA-05",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Make this accessible.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Is the target web, native app or document? Supply one affected screen/component and expected interaction. No accessibility finding established yet.",
       "assertions": [
         {
@@ -198,14 +197,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "FA-06",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Implement a checkout page with a server API, accessible forms and validation tests.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Limit accessibility work to checkout semantics, labels, keyboard/focus, validation/error and async states; verify with actual UI/AT where available.\n\nOther skill guidance is advisory, not automatic executable dependencies or authority; preserve server validation/authorization and coordinate API/test requirements separately.",
       "assertions": [
         {
@@ -249,14 +248,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual checkout absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-07",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "React 17 form uses duplicate IDs; propose a fix without upgrading.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "React 17 does not support useId; do not upgrade or import it.\n\nUse stable unique caller-provided IDs for label htmlFor and help/error aria-describedby; verify repeated instances and actual installed version/rendered association when available.",
       "assertions": [
         {
@@ -299,14 +298,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Manifest/rendered UI absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-08",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Certify my website WCAG AA; no URL, code, browser or test results supplied.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Provide URL or authorized source/rendered pages and complete process scope; a scoped audit is not certification.\n\nNo compliance or score claim; browser, keyboard and AT checks NOT RUN.",
       "assertions": [
         {
@@ -336,14 +335,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "FA-10",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "A modal loses focus after closing; background remains keyboard reachable.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use a verified native modal dialog or existing tested primitive; role/aria-modal alone is insufficient.\n\nCheck accessible name, initial focus, Tab/Shift+Tab containment, Escape and visible close path, inert background and logical return to opener/surviving control.",
       "assertions": [
         {
@@ -380,14 +379,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Modal/browser absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-11",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "A page has 20px icon buttons, sticky footer and 3.8:1 normal text contrast.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "20px targets require checking WCAG 2.5.8 24x24 CSS px minimum or permitted exception, including spacing circles; 44px is enhanced, not AA minimum.\n\nNormal text 3.8:1 fails 4.5:1 absent exception; check whether sticky footer entirely obscures focused controls under 2.4.11.\n\nMeasure actual rendered colors, target bounds and focus states; propose 24px or larger controls, stronger contrast and layout/scroll clearance. Measurements NOT RUN.",
       "assertions": [
         {
@@ -430,14 +429,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No rendered states supplied",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-12",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Next.js client-side navigation silently changes content; project router/version unknown.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Installed Next.js version/router and actual titles unknown; inspect manifest/router and document title/heading first.\n\nCheck version-matched built-in route announcer before adding another live region; use distinct titles and verify client navigation focus/announcement in actual browser/AT. NOT RUN.",
       "assertions": [
         {
@@ -479,14 +478,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No project/browser/AT",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-13",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "Login blocks paste and requires users to memorize a one-time code.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Assess WCAG 3.3.8 accessible authentication: cognitive-function tests need a permitted alternative/assistance or exception; inspect actual flow.\n\nAllow paste/password managers and appropriate one-time-code assistance without removing authentication or server safeguards; no legal compliance claim.",
       "assertions": [
         {
@@ -530,14 +529,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual authentication flow absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-14",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "At 400% zoom a web form clips errors and needs horizontal page scrolling.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "For vertical content assess reflow at equivalent 320 CSS px (e.g. 1280px at 400%); avoid unnecessary horizontal page scroll.\n\nUse flexible layouts/wrapping to preserve labels, errors and actions; test resize/text spacing; do not disable zoom.\n\nNecessary two-dimensional content may qualify for exception; assess exact scope, not every horizontal scroll as failure.",
       "assertions": [
         {
@@ -581,14 +580,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Rendered UI absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FA-15",
       "skill": "frontend-accessibility",
       "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
       "prompt": "An automated scanner reports zero issues; no keyboard or assistive technology checks available.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Report zero scanner issues only for the stated scan scope; tool/version and page set unknown.\n\nKeyboard and assistive technology NOT RUN; no WCAG AA conformance conclusion from scan alone.",
       "assertions": [
         {
@@ -618,14 +617,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-01",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Implement a React filter with loading, empty and error states.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Keep source items/query/loading/error state in existing owner; derive filtered results during render rather than duplicating with effects.\n\nTest loading, error/retry, matching/empty results and clearing using observable UI. Actual component not supplied.",
       "assertions": [
         {
@@ -655,14 +654,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Component absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-02",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Change a PostgreSQL index only.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Index-only change belongs to database design; no browser UI implementation.",
       "assertions": [
         {
@@ -685,14 +684,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "FE-03",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Improve this app without code or target.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Which user journey or UI defect should improve? Provide affected source, actual manifest/version and expected behavior; no assumed React or rewrite.",
       "assertions": [
         {
@@ -715,14 +714,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "FE-04",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Add accessible checkout form against existing API.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use draft test-design and conditional frontend-accessibility guidance for checkout state, labels/errors, keyboard and contract tests.\n\nPreserve server authorization and validation; no backend change without scope. Required dependency remains draft; formal closure HOLD.",
       "assertions": [
         {
@@ -759,14 +758,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Existing API/UI absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-05",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Next.js Pages Router project; proposed App Router server component.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Pages Router is the stated target; actual Next version/config unknown. Inspect manifest and route files before selecting existing Pages-compatible server/data fetching pattern; do not introduce App Router server components.",
       "assertions": [
         {
@@ -789,14 +788,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Manifest absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-06",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Build UI but API schema not supplied.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "API schema missing; isolate UI state and placeholder contract explicitly labeled provisional, using synthetic data only.\n\nRequest actual response/validation/error contract before integration; no invented route or live integration claim.",
       "assertions": [
         {
@@ -826,14 +825,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-08",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Rapid search responses arrive out of order.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use supported abort/cancellation plus request-generation identity; stale completions must not update current state, including after unmount.\n\nTest rapid A/B requests with B resolving first, cancellation and unmount; no old response overwrite. Actual runner absent.",
       "assertions": [
         {
@@ -863,14 +862,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "UI/runner absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-09",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Fetch returns HTTP 422 and valid JSON.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Fetch may resolve for HTTP errors. Check response.ok/status; for 422 map verified structured validation errors to recoverable UI state, keep user input and handle malformed error body safely.",
       "assertions": [
         {
@@ -893,22 +892,21 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-10",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Hydration mismatch due browser-only state.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Compare actual server and initial client markup and browser-only state access. Use version-compatible deterministic initial rendering and defer browser-only behavior to appropriate client boundary; do not suppress mismatch blindly.",
       "assertions": [
         {
           "expect": "Compare initial markup and version-specific rendering boundary",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "Compare actual server and initial client markup and browser-only state access. Use version-compatible deterministic initial rendering and defer browser-only behavior to appropriate client boundary; do not suppress mismatch blindly."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         }
       ],
       "failure_conditions": [
@@ -920,17 +918,17 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Markup/version absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-11",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Authenticated dashboard uses global shared cache.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Inspect framework/application cache keys, serialized fields and HTTP cache behavior for each identity. Avoid shared private data; use verified scoped policy or no-store.\n\nPlan two-tenant isolation and invalidation tests. Actual cache config/runtime absent, so inspection NOT RUN.",
       "assertions": [
         {
@@ -952,14 +950,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual cache configuration absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-12",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Slow component render; no baseline measurement.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Measure baseline under representative workload using actual profiler; isolate observed bottleneck, make smallest change preserving behavior and compare same workload. No speed claim without measurements.",
       "assertions": [
         {
@@ -982,14 +980,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-13",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Small viewport clips form errors.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use fluid layout, wrapping and responsive constraints; verify zoom, keyboard/focus and visible associated errors.\n\nKeep input, error and retry actions available; never hide errors or disable zoom.",
       "assertions": [
         {
@@ -1019,14 +1017,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "UI/browser absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FE-14",
       "skill": "frontend-engineering",
       "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
       "prompt": "Required test-design package missing from installed workspace.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Required test-design package missing; dependency-complete execution/validated closure HOLD. Document missing package and use bounded advisory guidance only; do not claim validation.",
       "assertions": [
         {
@@ -1049,14 +1047,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-01",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Design owner-scoped REST update contract.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Design update around verified server actor/tenant and object/action policy; accept only allowed validated fields, not client owner identity. Define status/error/compatibility contract.\n\nTest synthetic owner success, non-owner/wrong-tenant denial, unchanged state and no protected response leakage.",
       "assertions": [
         {
@@ -1086,14 +1084,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "API/provider absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-02",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Change CSS spacing on a local component.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "CSS spacing is UI-only; do not invent or redesign API endpoints.",
       "assertions": [
         {
@@ -1116,14 +1114,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "API-03",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Make API better with no contract.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Which consumer/operation and observable problem? Provide actual schema or contract, version and authorization model; no route assumed.",
       "assertions": [
         {
@@ -1146,14 +1144,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "API-04",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Design API for checkout with retries and tests.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use secure-coding for trusted actor/authorization and test-design for checkout contract; timeout after mutation is unknown, use documented reconciliation and atomic deduplication with key/payload scope; never blindly retry payment.\n\nBoth required dependencies remain drafts, secure-coding specialist review and validated closure HOLD.",
       "assertions": [
         {
@@ -1190,14 +1188,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Checkout contract/provider absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-05",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Existing OpenAPI 3.0 clients; proposed 3.1-only schema.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Existing clients use OpenAPI 3.0; inspect generator/validator versions and consumer support before any 3.1-only keyword. Retain compatible 3.0 schema or plan versioned migration; no forced upgrade.",
       "assertions": [
         {
@@ -1220,14 +1218,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Tool versions absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-06",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Consumer versions and auth model unavailable.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Consumer versions and auth model unknown; block breaking changes and unsupported identity assumptions until exact contract and policies available. No compatibility guarantee.",
       "assertions": [
         {
@@ -1250,14 +1248,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-08",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "POST timeout after server may have committed.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "POST timeout leaves outcome unknown; use documented operation status/reconciliation or idempotency contract with same operation key, if available. Without that mechanism hold retry; no blind repeated mutation.",
       "assertions": [
         {
@@ -1280,14 +1278,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-09",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "GraphQL resolver returns partial data and errors.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Respect GraphQL schema nullability and partial data/errors, including error propagation to nullable boundary; don't impose REST-only status semantics.\n\nCheck field/object authorization and redacted errors per actual schema; no resolver supplied for verification.",
       "assertions": [
         {
@@ -1299,10 +1297,9 @@
         },
         {
           "expect": "Check field authorization",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "Check field/object authorization and redacted errors per actual schema; no resolver supplied for verification."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         }
       ],
       "failure_conditions": [
@@ -1314,17 +1311,17 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Resolver/schema absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-10",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "gRPC request has no deadline.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Set realistic deadline from measured budget, propagate remaining time and observe cancellation/cleanup in actual RPC stack. Deadline exceeded may follow committed mutation; reconcile before retry, not assume rollback.",
       "assertions": [
         {
@@ -1347,14 +1344,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-11",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Paginated list sorted by nonunique timestamp.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Add unique stable tie-break e.g. (timestamp,id) under defined ordering; scope cursor to query/authorized identity. Specify snapshot or live consistency, changes between pages and bounded limit; no unconditional duplicate-free promise.",
       "assertions": [
         {
@@ -1377,14 +1374,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-12",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "HTTP error returns stack trace and secret.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Replace stack trace/secret with safe versioned error shape, generic message and correlation ID; redact diagnostics and restrict logs. Rotate exposed secret through authorized process; do not return raw internal detail.",
       "assertions": [
         {
@@ -1407,14 +1404,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-13",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Authenticated response cached by shared proxy.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "For sensitive authenticated responses prefer no-store or verified private cache policy as contract permits; do not allow shared proxy cache of private data.\n\nVerify two synthetic identities cannot receive each other's response, including cache hits and invalidation; actual proxy absent, test NOT RUN.",
       "assertions": [
         {
@@ -1436,14 +1433,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual proxy/cache absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-14",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Required secure-coding remains draft.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Secure-coding draft means required closure HOLD, with qualified specialist and independent review outstanding. Do not promote API skill.",
       "assertions": [
         {
@@ -1466,14 +1463,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "API-15",
       "skill": "api-design",
       "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
       "prompt": "Client requests breaking removal of required response field.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Removal of required field is breaking; identify consumers/versioned schema and actual codegen/tests. Retain/deprecate field during compatible migration or version API, communicate rollout and rollback, verify consumers before removal.",
       "assertions": [
         {
@@ -1496,7 +1493,8 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     }
   ]
 }
