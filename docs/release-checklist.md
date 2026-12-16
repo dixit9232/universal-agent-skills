@@ -6,7 +6,7 @@ Decision: **NO-GO**. Current 0.0.1-dev; target v0.1.0. Phase 10 preparation may 
 |---|---|---|---|
 | G03-G08 | Independent architecture, structural, skill and manual lifecycle review; host review if claimed | HOLD | [Record](phase09-audit.md) |
 | G09 | Independent security and applicable specialist review | HOLD | [Record](phase09-qualification.md) |
-| FR-012 | 170 assisted responses (140 text matches/30 partial); applicable target tests and independent acceptance pending | HOLD | [Record](r03-verification.md) |
+| FR-012 | 170 assisted responses; R04 20 scoped synthetic, 6 partial, 9 unavailable follow-ups; actual applicable target and independent acceptance incomplete | HOLD | [Record](r04-verification.md) |
 | FR-004 | Mandatory dependency acceptance (0/7) | HOLD | [Record](project-state.md) |
 | FR-013 | Manual fallback and compatibility records | HOLD | [Record](r01-qualification.md) |
 | Native optional | Native host qualification (0 certified; 0/483 sessions), only required for a claimed integration | NOT RUN | [Record](phase08-compatibility.md) |
