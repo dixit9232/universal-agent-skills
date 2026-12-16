@@ -77,7 +77,7 @@
     },
     {
       "id": "R05",
-      "status": "NOT STARTED"
+      "status": "SCOPED SECURITY WORK DELIVERED; CORRECTED CI PARTIAL; SPECIALIST HOLD"
     },
     {
       "id": "R06",
@@ -283,6 +283,39 @@
           "passes": 153
         }
       ]
+    },
+    "additional_ci_reconciled": {
+      "run_id": 49694474941,
+      "passes": 453,
+      "expected_skips": 3,
+      "full_matrix_pass": true
+    }
+  },
+  "r05": {
+    "report": "r05-verification.md",
+    "evidence": "r05-security-evidence.json",
+    "regression_methods": 164,
+    "new_methods": 10,
+    "findings": 4,
+    "threats_mapped": 14,
+    "independent_specialist_review": "NOT RUN",
+    "original_application_acceptances": 0,
+    "advisory": {
+      "run_id": 49775624370,
+      "job_id": 153345369125,
+      "checked_at": "2026-12-16T10:30:50.211037+00:00",
+      "pins": 12,
+      "flagged": 0,
+      "incomplete": 0,
+      "tests_passed": 7
+    },
+    "corrected_ci": {
+      "candidate": "bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab",
+      "run_id": 49775624493,
+      "full_matrix_pass": false,
+      "passes": 326,
+      "expected_skips": 2,
+      "macos": "queued"
     }
   }
 }
