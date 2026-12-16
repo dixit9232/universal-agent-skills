@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.error import URLError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = re.compile(r"([A-Za-z0-9][A-Za-z0-9_.-]{0,127})==([0-9]+(?:\.[0-9]+){1,5})")
@@ -41,18 +41,40 @@ def read_pins(text):
     return pins
 
 
+class NoRedirect(HTTPRedirectHandler):
+    """Reject redirects before contacting a different destination."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def strict_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate response key")
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError("non-JSON numeric constant")
+
+
 def fetch_json(url, payload=None):
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     request = Request(url, data=data, headers={
         "Accept": "application/json", "Content-Type": "application/json",
         "User-Agent": "uas-dependency-qualification/0.1"})
-    with urlopen(request, timeout=12) as response:
+    with build_opener(NoRedirect()).open(request, timeout=12) as response:
         if response.geturl() != url or response.status != 200:
             raise ValueError("unexpected response")
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("response too large")
-    return json.loads(raw)
+    try:
+        return json.loads(raw, object_pairs_hook=strict_object, parse_constant=reject_constant)
+    except RecursionError:
+        raise ValueError("response nesting exceeds parser limit") from None
 
 
 def advisory_ids(rows):
