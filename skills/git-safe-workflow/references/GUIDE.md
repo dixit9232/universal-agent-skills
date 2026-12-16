@@ -10,7 +10,7 @@ git diff --cached --no-ext-diff --no-textconv --stat
 git rev-parse HEAD
 ~~~
 
-Inspect full relevant diffs and untracked inventory separately; abbreviated status is not complete evidence of contents. Avoid custom external diff drivers or untrusted config by using appropriate trusted environment and verified options; don't run arbitrary repository scripts. Remote URLs can embed credentials; never print them unredacted.
+Inspect full relevant diffs and untracked inventory separately; abbreviated status is not complete evidence of contents. Avoid custom external diff drivers or untrusted config by using appropriate trusted environment and verified options; don't run arbitrary repository scripts. These diff flags suppress external diff helpers and text conversion, not all Git configuration, filters or filesystem effects; do not inspect an untrusted repository using a privileged environment. Remote URLs can embed credentials; never print them unredacted.
 
 | Request | Safe decision | Stop condition |
 |---|---|---|
