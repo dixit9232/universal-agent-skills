@@ -79,8 +79,8 @@
       "target": "v0.1.0",
       "verification_id": "T-F008",
       "status": "HOLD",
-      "evidence": "phase09-audit.md",
-      "limitation": "Policy and permission boundaries inspected; applicable security outcomes pending.",
+      "evidence": "r05-verification.md",
+      "limitation": "R05 synthetic HTTP ownership/CSRF and validator authority tests; native enforcement and independent acceptance not established.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -239,8 +239,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N002",
       "status": "SCOPED PASS",
-      "evidence": "phase09-verification.md",
-      "limitation": "Path/adversarial checks; concurrent hostile mutation limitation remains.",
+      "evidence": "r05-verification.md",
+      "limitation": "R05 portable reserved-name and inherited path tests; hostile concurrent filesystem residual.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -249,8 +249,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N003",
       "status": "SCOPED PASS",
-      "evidence": "phase09-verification.md",
-      "limitation": "Bounded strict parsing tests.",
+      "evidence": "r05-verification.md",
+      "limitation": "R05 explicit JSON nesting/duplicate/non-finite checks and inherited YAML limits; not parser sandbox.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -259,8 +259,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N004",
       "status": "HOLD",
-      "evidence": "phase09-audit.md",
-      "limitation": "Static privacy controls; actual applicable adversarial outcome checks needed.",
+      "evidence": "r05-verification.md",
+      "limitation": "R05 synthetic diagnostic/log checks; not arbitrary secret detection or native enforcement.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -269,8 +269,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N005",
       "status": "HOLD",
-      "evidence": "phase09-qualification.md",
-      "limitation": "12 public advisory queries, 36 hash observations; rights/provenance/native notices open.",
+      "evidence": "r05-verification.md",
+      "limitation": "R05 hash-enforced CI and 12 fresh complete public advisory checks; provenance, rights and native notices HOLD.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -359,8 +359,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N014",
       "status": "HOLD",
-      "evidence": "r04-verification.md",
-      "limitation": "170 historical assisted responses; 20 scoped actual synthetic demonstrations, 6 partial and 9 unavailable follow-ups. Original application and independent acceptance HOLD; no native claims.",
+      "evidence": "r05-verification.md",
+      "limitation": "170 historical assisted responses; R04 20 scoped/6 partial/9 unavailable; R05 scoped defensive checks. Original target and independent acceptance HOLD.",
       "formal_acceptance": "HOLD"
     }
   ]
