@@ -41,3 +41,7 @@ R01 exact candidate 468125e, run 49687774503: 409 passes, two expected filesyste
 ## R03 assisted qualification (2026-12-16)
 
 [Response evidence](r03-verification.md): 170/170 responses, 140 text matches/30 partial, 232/267 assertions text-supported, 35 NOT RUN; 189 failure conditions assessed in text only. Zero actual target/native/independent runs. Historical R01/R02 counts above remain scoped to those milestones. Exact candidate a0d0729d585ee7a6646d54bc462134a38eabd819, CI 49693248844: Ubuntu job 153072054038 143 PASS (20.644s); Windows job 153072054532 141 PASS/2 expected skips (24.579s); macOS job 153072054610 142 PASS/1 expected skip (16.364s). All three SUCCESS: 426 passing executions, 3 expected skips, zero failures of 429 scheduled; checkout SHA and all three new evidence methods verified in original logs on every runner. Windows POSIX helper and Windows/macOS case-collision skips expected.
+
+## R04 target qualification (2026-12-16)
+
+[Actual evidence](r04-verification.md): local JWT, browser and Node PASS; installed PostgreSQL/MySQL both PASS run 49694474874. Nine new executable standard-library methods PASS on Ubuntu and Windows at 7d4a907; macOS pending, initial CI 49694205076. All 35 missing R03 assertions mapped; 20 scoped, 6 partial, 9 NOT RUN. No original application or independent acceptance. Final CI pending.
