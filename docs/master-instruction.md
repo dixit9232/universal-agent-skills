@@ -27,3 +27,7 @@ Content-first portable Markdown; JSON/YAML metadata and JSON Schema where justif
 ## Immediate task
 
 Complete Phase 01 by establishing the charter, roadmap, decision log and project-state ledger. Once the Phase 01 gate is met, perform Phase 02 standards and ecosystem research (P03), followed by taxonomy (P04) and catalog prioritization (P05). Do not scaffold implementation before required research and architecture gates pass.
+
+## Current qualification instruction (R01, 2026-12-16)
+
+Use [ADR 0012](adr/0012-manual-first-qualification.md), [R01 protocol](r01-qualification.md) and current project state instead of assuming native agents or the historical TypeScript proposal are required. Python local tooling remains ADR 0008. Manual selection/portable guidance is the v0.1.0 baseline. Use ChatGPT-assisted scenario analysis, existing GitHub Actions and synthetic executable tests with no mandatory spending. Native behavior and independent review must never be inferred from this work. Do not promote skills or publish without applicable independent review, rights, actual checks and release authorization. Continue R02 in bounded batches; preserve historical evidence and original fixtures.
