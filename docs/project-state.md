@@ -1,7 +1,7 @@
 # Universal Agent Skills — Project state
 
 **As-of:** 15 December 2026  
-**Milestone:** R03 — assisted response corpus complete; structural CI PASS; target and independent acceptance HOLD; R04 next  
+**Milestone:** R04 — scoped executable targets delivered; cross-platform reconciliation pending; target and independent acceptance HOLD  
 **Version:** 0.0.1-dev  
 **First release target:** v0.1.0  
 **Repository:** https://github.com/dixit9232/universal-agent-skills  
@@ -47,6 +47,8 @@
 - R02 (2026-12-16): four bounded batches (3 skills each), 12/12 maintainer-side technical reviews, 53 Markdown files reviewed and 20 modified; 12 finding records (confirmed wording/inspection risks and preventive hardening), S188–S190 supplemental primary references (190 total), 170 original case blobs, all 12 draft metadata/registry and 7 mandatory edges unchanged. Controlled local Git 2.47.3 sentinel test PASS (protected diff flags suppress text conversion; unprotected positive control invoked helper). Three new regression methods, 140 total. Exact R02 candidate 8d4d5e23673f737ae813758f40a937fbbe5a473c, CI 49688960428: Ubuntu job 153057436440 140 PASS (20.580s); Windows job 153057435528 138 PASS/2 expected skips (19.624s); macOS job 153057436175 139 PASS/1 expected skip (18.893s). All three SUCCESS; 417 passes, three expected skips, zero failures out of 420 scheduled executions. Original checkout SHA and logs verified on all three runners. Both new inventory/findings methods passed everywhere; POSIX Git helper regression passed on Ubuntu and macOS and was intentionally skipped on Windows. Case-sensitive collision check skipped on case-insensitive Windows/macOS filesystems. No independent or target behavior/native evidence inferred; no promotion. See docs/r02-review.md and docs/r02-review.json.
 
 - R03 (2026-12-16): exact skill revision 262d5691dc69f974bfdaf9181357a992dcfc85e8; 170/170 original prompts answered in same reviewer-aware ChatGPT conversation in five batches, 140 text matches/30 partial responses; 232/267 assertions text-supported, 35 NOT RUN; 189 failure conditions assessed as not observed in response text only. Priority 24/24 answered (23 matches/1 partial). No target execution or independent/native review; no maturity/fixture changes. Readback verified all original prompts/assertion/failure mappings and fixture blobs; nine overly broad assessments corrected to NOT RUN. Fixed stale zero-assist readiness regression and added three integrity methods (143 total). See docs/r03-verification.md and docs/r03-results.json. Exact candidate a0d0729d585ee7a6646d54bc462134a38eabd819, CI 49693248844: Ubuntu job 153072054038 143 PASS (20.644s); Windows job 153072054532 141 PASS/2 expected skips (24.579s); macOS job 153072054610 142 PASS/1 expected skip (16.364s). All three SUCCESS: 426 passing executions, 3 expected skips, zero failures of 429 scheduled; checkout SHA and all three new evidence methods verified in original logs on every runner. Windows POSIX helper and Windows/macOS case-collision skips expected.
+
+- R04 (2026-12-16): nine standard-library executable target methods, actual local PyJWT/Chromium/Node checks, and optional PostgreSQL 18.7/MySQL 8.4.13 installed-engine workflow PASS (49694474874). Initial structural candidate 7d4a9072be043bd1f06738b342633e488a57cc0a, run 49694205076 Ubuntu 152 PASS, Windows 150 PASS/2 skips; macOS queued. All nine target methods passed on both completed runners. 35 R03 missing assertions mapped: 20 scoped synthetic demonstrations, six partial, nine NOT RUN. Original R03 corpus and fixture status unchanged, original application and independent acceptance NOT RUN. Added evidence integrity checks; final CI pending. See docs/r04-verification.md, docs/r04-assertion-followup.json and docs/r04-ci-evidence.json. No additional mandatory spend, no promotion.
 
 ## Skill status
 
@@ -122,7 +124,7 @@ All 12 v0.1.0 canonical MVP drafts authored. Batch D adds 15 package files, two 
 | G09 independent acceptance | HOLD; security specialist and release evidence missing |
 | Validated dependency closure | HOLD |
 | Assisted scenario responses | 170/170 recorded; 140 text matches/30 partial; 35 assertions NOT RUN |
-| Actual applicable target executions | NOT RUN |
+| Actual applicable target executions | HOLD; R04 scoped actual evidence, 6 partial and 9 unavailable assertions; no original application acceptance |
 | Native behavioral evaluations (optional integration) | NOT RUN 0/170; 0/483 sessions |
 | Independent G03/G04/G05 audit | NOT RUN |
 | Secure-coding specialist review | NOT RUN; high-risk HOLD |
@@ -164,4 +166,4 @@ Phase 11 preparation may proceed internally. Launch claims must be rechecked aga
 
 Phase 12 recovery performed on a disposable Linux checkout. No permanent offsite backup or release archive created. Continue from the exact verified commit under ADR 0012. R02 review and R03 response corpus delivered; actual applicable target tests, independent reviewer, rights and dependency closure still pending. Native integration only when claimed. No paid service or publication.
 
-Current scope authority: docs/adr/0012-manual-first-qualification.md, docs/r01-qualification.md, docs/r01-traceability.json and docs/r01-release-readiness.json. Historical native protocols and Phase 10 snapshot are not current manual-scope acceptance criteria. Stable release remains NO-GO. R03 response corpus delivered; R04 executable target projects next; exact R03 CI reconciled. Thirty partial cases and actual target/independent evidence remain open; no skill promotion.
+Current scope authority: docs/adr/0012-manual-first-qualification.md, docs/r01-qualification.md, docs/r01-traceability.json and docs/r01-release-readiness.json. Historical native protocols and Phase 10 snapshot are not current manual-scope acceptance criteria. Stable release remains NO-GO. R04 executable targets delivered; scoped follow-up 20/35, partial 6/35, unavailable 9/35; original application/independent evidence remains open. R05 next after structural reconciliation; no skill promotion.
