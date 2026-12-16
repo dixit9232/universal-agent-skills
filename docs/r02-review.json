@@ -428,7 +428,7 @@
         "S61",
         "S188"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F02",
@@ -445,7 +445,7 @@
         "S43",
         "S44"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F03",
@@ -462,7 +462,7 @@
         "S49",
         "S88"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F04",
@@ -480,7 +480,7 @@
         "S69",
         "S70"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F05",
@@ -496,7 +496,7 @@
         "S65",
         "S67"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F06",
@@ -514,7 +514,7 @@
         "S74",
         "S75"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F07",
@@ -531,7 +531,7 @@
         "S27",
         "S29"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F08",
@@ -548,7 +548,7 @@
         "S85",
         "S189"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F09",
@@ -568,7 +568,7 @@
         "S93",
         "S94"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F10",
@@ -589,7 +589,7 @@
         "S100",
         "S103"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F11",
@@ -608,7 +608,7 @@
         "S115",
         "S116"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     },
     {
       "id": "R02-F12",
@@ -629,7 +629,7 @@
         "S140",
         "S190"
       ],
-      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+      "status": "CORRECTED IN DRAFT; STRUCTURAL SUITE PASS; APPLICABLE TARGET/INDEPENDENT VERIFICATION NOT RUN"
     }
   ],
   "summary": {
@@ -641,5 +641,46 @@
     "independent_reviews": 0,
     "native_sessions_executed": 0,
     "release": "NO-GO"
+  },
+  "regression_ci": {
+    "candidate": "8d4d5e23673f737ae813758f40a937fbbe5a473c",
+    "run_id": 49688960428,
+    "full_matrix_pass": true,
+    "passes": 417,
+    "expected_skips": 3,
+    "failures": 0,
+    "scheduled": 420,
+    "jobs": [
+      {
+        "id": 153057435528,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "methods": 140,
+        "seconds": 19.624,
+        "skips": 2,
+        "passes": 138
+      },
+      {
+        "id": 153057436175,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "methods": 140,
+        "seconds": 18.893,
+        "skips": 1,
+        "passes": 139
+      },
+      {
+        "id": 153057436440,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "methods": 140,
+        "seconds": 20.58,
+        "skips": 0,
+        "passes": 140
+      }
+    ]
   }
 }
