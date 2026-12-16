@@ -57,3 +57,5 @@ See [recovery and handoff](docs/phase12-continuity.md) and [test ledger](docs/ph
 [R03 assisted scenario evidence](docs/r03-verification.md) records all 170 original prompts with actual maintainer-authored responses and missing-evidence dispositions. This is not independent or executed target qualification. Stable release remains NO-GO.
 
 [R04 executable synthetic engineering evidence](docs/r04-verification.md) records real database, HTTP, browser, Node, JWT, debugging and Git checks. Original application and independent qualification remain open; no native compatibility claim.
+
+[R05 defensive security qualification](docs/r05-verification.md) records scoped runtime checks, corrected validator/advisory defects and hash-enforced CI. Independent specialist review remains required.
