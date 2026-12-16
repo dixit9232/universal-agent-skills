@@ -47,3 +47,7 @@ Evaluation labels independently reviewed, fixed dataset revision, stratified pos
 ## Release acceptance
 
 G03 design: traceability, architecture, threat model, schema, template and fixtures internally consistent; open execution/review risks explicitly tracked. G04: local validator/registry and required adversarial checks. G05: per-skill source and independent review plus actual applicable validation. G08/G09: only claimed host capabilities evidenced; security and outcome evidence, no high/critical defects. G10: reproducible release candidate and accurate docs, rights/notice verified. Independent review required for formal acceptance; absence is not a pass. See [SRS](srs.md) and [traceability](requirements-traceability.md).
+
+## R01 — Revised acceptance scope (2026-12-16)
+
+Manual selection and explicit composition are the baseline for v0.1.0. Apply all 170 original scenarios through recorded maintainer-assisted analysis and actual applicable synthetic target checks; native baseline/implicit/explicit experiments are optional until a host claim is proposed. Activation precision/recall and model latency/context metrics are unmeasured unless genuinely observed; do not report a reviewer-aware analysis as blind evaluation. Preserve independent review, specialist review, dependency closure, source rights and stable release gates. See [ADR 0012](adr/0012-manual-first-qualification.md) and [R01 protocol](r01-qualification.md).
