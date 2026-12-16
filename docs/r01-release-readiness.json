@@ -52,7 +52,7 @@
   },
   "gates": {
     "source_rights": "HOLD",
-    "actual_applicable_target_tests": "NOT RUN",
+    "actual_applicable_target_tests": "HOLD",
     "high_critical_findings_resolution": "HOLD",
     "manual_lifecycle": "HOLD",
     "stable_release": "HOLD",
@@ -73,7 +73,7 @@
     },
     {
       "id": "R04",
-      "status": "NOT STARTED"
+      "status": "SCOPED TARGETS EXECUTED; CI PENDING; PLATFORM GAPS OPEN"
     },
     {
       "id": "R05",
@@ -227,5 +227,20 @@
       ]
     },
     "structural_methods": 143
+  },
+  "r04": {
+    "report": "r04-verification.md",
+    "followup": "r04-assertion-followup.json",
+    "local_evidence": "r04-local-evidence.json",
+    "ci_evidence": "r04-ci-evidence.json",
+    "scoped_assertions": 20,
+    "partial_assertions": 6,
+    "unavailable_assertions": 9,
+    "original_application_acceptances": 0,
+    "independent_reviews": 0,
+    "engine_run": 49694474874,
+    "initial_ci": 49694205076,
+    "additional_ci": 49694474941,
+    "regression_methods_expected": 154
   }
 }
