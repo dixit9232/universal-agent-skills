@@ -52,7 +52,7 @@
   "phases": [
     {
       "id": "R01",
-      "status": "IMPLEMENTED; CI PENDING"
+      "status": "IMPLEMENTED; SCOPED CI EVIDENCE"
     },
     {
       "id": "R02",
@@ -90,5 +90,31 @@
       "id": "R10",
       "status": "NOT STARTED"
     }
-  ]
+  ],
+  "r01_ci": {
+    "candidate": "468125e564a48437313ac44bcac4671cd6d8abd7",
+    "run_id": 49687774503,
+    "methods": 137,
+    "full_matrix_pass": false,
+    "jobs": [
+      {
+        "id": 153053408488,
+        "name": "validate (windows-latest)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 153053408815,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 153053408862,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
 }
