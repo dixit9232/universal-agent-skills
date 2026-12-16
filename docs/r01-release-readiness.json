@@ -56,7 +56,7 @@
     },
     {
       "id": "R02",
-      "status": "MAINTAINER REVIEW DELIVERED; SCOPED CI EVIDENCE"
+      "status": "MAINTAINER REVIEW COMPLETE; STRUCTURAL CI PASS"
     },
     {
       "id": "R03",
@@ -131,9 +131,11 @@
     "ci": {
       "candidate": "8d4d5e23673f737ae813758f40a937fbbe5a473c",
       "run_id": 49688960428,
-      "full_matrix_pass": false,
-      "passes": 278,
-      "expected_skips": 2,
+      "full_matrix_pass": true,
+      "passes": 417,
+      "expected_skips": 3,
+      "failures": 0,
+      "scheduled": 420,
       "jobs": [
         {
           "id": 153057435528,
@@ -148,8 +150,12 @@
         {
           "id": 153057436175,
           "name": "validate (macos-latest)",
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 140,
+          "seconds": 18.893,
+          "skips": 1,
+          "passes": 139
         },
         {
           "id": 153057436440,
