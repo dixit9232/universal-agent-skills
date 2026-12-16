@@ -119,8 +119,8 @@
       "target": "v0.1.0",
       "verification_id": "T-F012",
       "status": "HOLD",
-      "evidence": "r03-verification.md",
-      "limitation": "170 reviewer-aware responses; 140 text matches, 30 partial, 35 assertions NOT RUN. Target execution and independent acceptance pending; no native claims.",
+      "evidence": "r04-verification.md",
+      "limitation": "170 historical assisted responses; 20 scoped actual synthetic demonstrations, 6 partial and 9 unavailable follow-ups. Original application and independent acceptance HOLD; no native claims.",
       "formal_acceptance": "HOLD"
     },
     {
@@ -359,8 +359,8 @@
       "target": "v0.1.0",
       "verification_id": "T-N014",
       "status": "HOLD",
-      "evidence": "r03-verification.md",
-      "limitation": "170 reviewer-aware responses; 140 text matches, 30 partial, 35 assertions NOT RUN. Target execution and independent acceptance pending; no native claims.",
+      "evidence": "r04-verification.md",
+      "limitation": "170 historical assisted responses; 20 scoped actual synthetic demonstrations, 6 partial and 9 unavailable follow-ups. Original application and independent acceptance HOLD; no native claims.",
       "formal_acceptance": "HOLD"
     }
   ]
