@@ -11,7 +11,7 @@ Python 3.13, Git and an isolated environment. From a trusted checkout:
 ```sh
 python -m venv .venv
 # Activate using the shell-appropriate command, then:
-python -m pip install --only-binary=:all: --no-deps -r requirements.lock
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.verified-wheels.lock
 python -m pip check
 python -m tools.check_style
 python -m tools.uas validate
@@ -20,7 +20,7 @@ python -m tools.uas generate-registry
 python -m tools.uas check-registry
 ```
 
-macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided. Observed wheel hashes and hash-enforced offline installation passed for the recorded Linux x86_64, Windows AMD64 and macOS ARM64 selections; see the [qualification report](docs/phase09-qualification.md). Independent provenance, licensing and other platform selections remain unqualified. See [developer checks](docs/developer-checks.md).
+macOS/Linux activation: `source .venv/bin/activate`. Windows PowerShell: `.\.venv\Scripts\Activate.ps1` or use the environment interpreter directly without activation. Offline dependency installation needs a previously verified wheelhouse (`--no-index --find-links /path/to/wheels`); no network during validation. Exact version pins are provided in requirements.lock. The hash-enforced installation above supports the observed wheel variants only; other variants require separate qualification and must not silently fall back. Observed wheel hashes and hash-enforced offline installation passed for the recorded Linux x86_64, Windows AMD64 and macOS ARM64 selections; see the [qualification report](docs/phase09-qualification.md). Independent provenance, licensing and other platform selections remain unqualified. See [developer checks](docs/developer-checks.md).
 
 The checked-in registry contains all twelve MVP draft canonical skills: [api-design](skills/api-design/SKILL.md), [backend-engineering](skills/backend-engineering/SKILL.md), [code-review](skills/code-review/SKILL.md), [database-design](skills/database-design/SKILL.md), [debugging](skills/debugging/SKILL.md), [flutter-engineering](skills/flutter-engineering/SKILL.md), [frontend-accessibility](skills/frontend-accessibility/SKILL.md), [frontend-engineering](skills/frontend-engineering/SKILL.md), [git-safe-workflow](skills/git-safe-workflow/SKILL.md), [secure-coding](skills/secure-coding/SKILL.md), [task-planning](skills/task-planning/SKILL.md), [test-design](skills/test-design/SKILL.md). None is release-accepted; required dependencies remain unvalidated. To see an isolated example, read [fixture-review](tests/fixtures/skills/valid/fixture-review/SKILL.md); it is not a released skill. Use [shared policies](core/policies/README.md) and [workflows](workflows/README.md) proportionately. See [security](SECURITY.md) and [contributing](CONTRIBUTING.md). Intended license Apache-2.0 for original project material; third-party rights and dependency clearance remain subject to review.
 
