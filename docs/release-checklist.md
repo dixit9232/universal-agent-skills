@@ -5,13 +5,13 @@ Decision: **NO-GO**. Current 0.0.1-dev; target v0.1.0. Phase 10 preparation may 
 | Gate | Requirement | State | Evidence |
 |---|---|---|---|
 | G03-G08 | Independent architecture, structural, skill and manual lifecycle review; host review if claimed | HOLD | [Record](phase09-audit.md) |
-| G09 | Independent security and applicable specialist review | HOLD | [Record](phase09-qualification.md) |
+| G09 | Independent security and applicable specialist review; R05 scoped tests only | HOLD | [Record](r05-verification.md) |
 | FR-012 | 170 assisted responses; R04 20 scoped synthetic, 6 partial, 9 unavailable follow-ups; actual applicable target and independent acceptance incomplete | HOLD | [Record](r04-verification.md) |
 | FR-004 | Mandatory dependency acceptance (0/7) | HOLD | [Record](project-state.md) |
 | FR-013 | Manual fallback and compatibility records | HOLD | [Record](r01-qualification.md) |
 | Native optional | Native host qualification (0 certified; 0/483 sessions), only required for a claimed integration | NOT RUN | [Record](phase08-compatibility.md) |
 | FR-014 | Validated release skill scope (0/12) and reviewed source rights | HOLD | [Record](project-state.md) |
-| NFR-005-A | Public advisory queries and observed exact wheel digests | SCOPED PASS | [Record](phase09-qualification.md) |
+| NFR-005-A | Fresh public advisory queries and hash-enforced observed wheel inventory | SCOPED PASS | [Record](r05-verification.md) |
 | NFR-005-B | Independent authenticity, native notices and redistribution clearance | HOLD | [Record](phase09-audit.md) |
 | FR-015 | Documentation and clean checkout verification | PENDING | [Record](phase10-verification.md) |
 | FR-016 | Mandatory requirement traceability and final independent release decision | HOLD | [Record](phase09-audit.md) |
