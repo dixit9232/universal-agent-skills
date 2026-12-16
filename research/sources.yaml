@@ -2281,6 +2281,30 @@
       "confidence": "High for documented scoped claim; no target execution",
       "reuse": "Reference only; verify rights before further reuse",
       "evidence": "R02 maintainer-side primary-source review; additional reviewer evidence, not independent sign-off"
+    },
+    {
+      "id": "S191",
+      "organization": "Python Software Foundation",
+      "title": "urllib.request redirect handling",
+      "url": "https://docs.python.org/3.13/library/urllib.request.html",
+      "version": "Python 3.13",
+      "checked": "2026-12-16",
+      "claim": "Default redirect handling may contact a redirected destination before a post-response URL check; reject at redirect_request.",
+      "confidence": "High for scoped documented behavior; actual regression evidence separately recorded",
+      "reuse": "Reference only; no external code copied",
+      "evidence": "R05 maintainer-side primary-source review, not independent sign-off"
+    },
+    {
+      "id": "S192",
+      "organization": "Microsoft",
+      "title": "Naming Files, Paths, and Namespaces",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+      "version": "Win32 living documentation",
+      "checked": "2026-12-16",
+      "claim": "COM/LPT reserved device names also include superscript digits 1, 2 and 3; reject portable path components before I/O.",
+      "confidence": "High for scoped documented behavior; actual regression evidence separately recorded",
+      "reuse": "Reference only; no external code copied",
+      "evidence": "R05 maintainer-side primary-source review, not independent sign-off"
     }
   ]
 }
