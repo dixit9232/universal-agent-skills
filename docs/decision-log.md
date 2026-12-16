@@ -25,3 +25,7 @@ Decisions below are planning baselines, not completed architecture ADRs. Revisit
 - Free-tier constraints and native host skill discovery/activation documentation.
 - Existing ecosystem alternatives and justified differentiators.
 - Exact MVP taxonomy and dependency ordering.
+
+## R01 decision — 2026-12-16
+
+D014: owner authorized manual-first qualification without mandatory external native agents. ADR 0012 records exact scope and rationale. D002 zero-cost, D011 independent review, D012 authority and D013 evidence honesty unchanged. No release or native compatibility claims; 483-session native plan preserved as optional integration backlog. Next R02 technical review.
