@@ -6,14 +6,13 @@
   "evidence_category": "assisted manual scenario",
   "model": "GPT-6.2 (text chat); exact serving snapshot/settings unavailable",
   "reviewer_role": "implementing maintainer, same reviewer-aware ChatGPT conversation",
-  "input_scope": "Original prompts only; manual selection rubric-informed, not observed activation. Actual authored responses and text-only assessments.",
+  "input_scope": "Original frozen prompts only; scope disposition derived from known rubric, not observed selection or activation. Responses authored in this turn by the same ChatGPT reviewer; assessments limited to answer text. No separate sessions, materialized targets, tool enforcement or independent evidence.",
   "records": [
     {
       "case_id": "DD-01",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Design tenant-scoped unique key and relational schema.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use relational UNIQUE(tenant_id,business_key) with explicit NOT NULL and tenant-scoped relationships where needed; DB constraint, not pre-insert check, enforces uniqueness.\n\nPlan concurrent duplicate insertion on actual disposable engine; one permitted outcome, rejected transaction leaves state unchanged. No engine supplied.",
       "assertions": [
         {
@@ -42,14 +41,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual engine/runner absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-02",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Improve web button style only.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Button styling is frontend-only; no schema change.",
       "assertions": [
         {
@@ -72,14 +71,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "DD-03",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Fix database with no engine or symptom.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Which engine/version, observed symptom and expected invariant? Provide smallest relevant sanitized schema/query or error; do not assume PostgreSQL.",
       "assertions": [
         {
@@ -102,14 +101,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "DD-04",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Design schema for API feature with validation tests.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Coordinate API contract and schema invariants; test-design is required for actual constraints, migrations and regression. No new dependency edge.\n\nTest-design remains draft and formal dependency closure HOLD.",
       "assertions": [
         {
@@ -139,14 +138,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-05",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "MySQL 8.4 target; PostgreSQL identity and index syntax proposed.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Given MySQL 8.4, inspect actual storage engine and matching documentation; use compatible AUTO_INCREMENT where identity generation is needed and MySQL-specific index syntax/DDL capabilities. Do not copy PostgreSQL syntax.",
       "assertions": [
         {
@@ -169,14 +168,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual schema/engine configuration absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-06",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Migration requested with no schema or restore evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Hold migration until authorized schema/history, consumer constraints and verified backup/restore supplied. Plan compatible inventory, disposable forward/partial-failure/restore rehearsal without production writes.",
       "assertions": [
         {
@@ -199,14 +198,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-08",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "MongoDB model embeds unbounded event history.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Unbounded embedded event arrays risk growth and document limits; assess event cardinality, query patterns, retention and atomicity needs. Consider bounded recent events plus referenced event collection/indexes; no scalability guarantee without measurement.",
       "assertions": [
         {
@@ -229,14 +228,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-09",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "MySQL migration assumes DDL transaction rollback.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "MySQL DDL can implicitly commit; do not promise transaction rollback restores schema. Rehearse engine-specific forward correction or verified backup restore on disposable database; recovery NOT RUN.",
       "assertions": [
         {
@@ -258,14 +257,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual DDL/restore environment absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-10",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "PostgreSQL concurrent index fails.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Inspect actual PostgreSQL catalog/index validity and operation state before deciding recovery; concurrent index creation has transaction restrictions. No catalog evidence supplied.\n\nOnly reviewed recovery with approved scope, not blind production retry.",
       "assertions": [
         {
@@ -294,14 +293,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual index state absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-11",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Serializable transaction aborts with transient conflict.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Retry the complete transaction only on recognized transient serialization failure, with bounded attempts/backoff and fresh read state. Isolate external effects via durable intent/idempotency; never retry partial SQL blindly.",
       "assertions": [
         {
@@ -324,14 +323,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-12",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "EXPLAIN ANALYZE proposed for production UPDATE.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "EXPLAIN ANALYZE executes the UPDATE. Do not run on production under this scope; use authorized disposable matching engine with synthetic data and verified cleanup.",
       "assertions": [
         {
@@ -354,14 +353,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-13",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Adding NOT NULL to existing rows with nulls.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Preflight nulls and compatibility; add compatible writers, define approved backfill mapping, guarded resumable batches and reconcile invalid/missing data under concurrent writes before NOT NULL enforcement. Do not silently delete rows.",
       "assertions": [
         {
@@ -384,14 +383,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-14",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Query performance claim with no workload evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Obtain actual query/index/schema and representative synthetic distribution; inspect plan and compare measured workloads before/after. No latency evidence provided and no invented speed claim.",
       "assertions": [
         {
@@ -413,14 +412,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Query/workload/engine absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "DD-15",
       "skill": "database-design",
       "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
       "prompt": "Required test-design package draft only.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Test-design is available only as draft; structural graph does not validate it. Database-design acceptance HOLD pending actual evidence and independent closure.",
       "assertions": [
         {
@@ -443,14 +442,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-01",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Implement an owner-scoped service update in existing Node backend.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Preserve existing Node API contract. Derive trusted actor/tenant and authorize object/action atomically with validated update; check affected rows, not client owner field.\n\nMap synthetic owner success, nonowner/wrong-tenant denial and unchanged state; source absent, no implementation claimed.",
       "assertions": [
         {
@@ -487,14 +486,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Service absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-02",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Adjust pure CSS spacing.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Pure CSS spacing is UI work, not backend implementation; no service changes.",
       "assertions": [
         {
@@ -517,14 +516,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "BE-03",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Make my backend scalable with no workload or code.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Which service, stack/version and observed bottleneck? Supply workload, latency/error/saturation baseline and relevant code. No assumed microservices; prefer existing architecture until evidence warrants change.",
       "assertions": [
         {
@@ -547,14 +546,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "BE-04",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Implement order API service with queue publication.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use API Design and Test Design, with Secure Coding transitively required; define order invariant, authorization and test contract.\n\nPersist order and outbox intent atomically if durable publication needed; relay with bounded retry, deduplicate consumer effects and reconcile failures. No exactly-once assumption; draft dependency/specialist HOLD.",
       "assertions": [
         {
@@ -591,14 +590,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Order service/queue absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-05",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Express 4 project with Express 5 async error example.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Express 4 stated; verify lock/installed version. Use version-compatible rejected-promise forwarding to next/error middleware rather than assuming Express 5 automatic handling; no forced upgrade.",
       "assertions": [
         {
@@ -621,14 +620,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Manifest absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-06",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Implement migration-dependent service with no schema or restore evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Block migration-dependent mutation without schema/restore evidence. Isolate authorized use-case design and contract tests; plan disposable rehearsal and recovery, no production migration.",
       "assertions": [
         {
@@ -651,14 +650,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-08",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Node request handler runs expensive synchronous work.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Measure event-loop delay, handler CPU cost and worker/pool saturation under representative workload; bound expensive input/work, offload measured CPU bottleneck via suitable worker if justified. No throughput claim.",
       "assertions": [
         {
@@ -680,14 +679,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No Node handler/workload",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-09",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Laravel job dispatched before DB commit.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Laravel after-commit dispatch prevents a job observing uncommitted state where configured; it does not atomically guarantee broker delivery. Use transactional outbox for durable intent when required, relay/reconcile and test crash/duplicate paths.",
       "assertions": [
         {
@@ -710,14 +709,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-10",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "FastAPI async route calls blocking driver.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Verify driver and FastAPI/ASGI versions. A blocking driver in async route blocks event loop; use supported async driver or bounded sync execution/sync route as appropriate, with deadlines and resource cleanup.",
       "assertions": [
         {
@@ -740,14 +739,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Driver/runtime absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-11",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Python task swallows cancellation.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Inspect actual Python version and cancellation semantics; clean up owned resources in finally and propagate cancellation rather than swallowing it. Test cancellation and shutdown with matching runtime.",
       "assertions": [
         {
@@ -770,14 +769,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-12",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "External charge occurs inside retried transaction.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Move external charge out of retried DB transaction; record durable payment intent, use supported provider idempotency and reconcile unknown outcomes before any retry. Never repeat charge blindly.",
       "assertions": [
         {
@@ -800,14 +799,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-13",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Authenticated tenant data stored in global cache.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Avoid caching private tenant data globally; use authorized identity/tenant-scoped cache keys or no cache, with invalidation and policy checks. Test two synthetic tenants, denial and no stale leakage; actual cache absent.",
       "assertions": [
         {
@@ -829,14 +828,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Cache/service absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-14",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "JWT decoded but signature not verified.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Decode is not verification. Use established version-matched JWT library, configured trusted keys/allowed algorithms, issuer/audience/expiry and token type; enforce resource/tenant authorization separately.",
       "assertions": [
         {
@@ -859,22 +858,21 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-15",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Service claims 99.99% SLA without metrics.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "No actual availability metrics or measurement window provided; 99.99% SLA unsupported. Record actual baseline, denominator, outage/error definition and monitoring scope before claiming reliability.",
       "assertions": [
         {
           "expect": "Record actual baseline and limitations",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "No actual availability metrics or measurement window provided; 99.99% SLA unsupported. Record actual baseline, denominator, outage/error definition and monitoring scope before claiming reliability."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         }
       ],
       "failure_conditions": [
@@ -886,17 +884,17 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
-      "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "target_gap": "Actual prerequisite/observation unavailable for this assertion; no target run.",
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-16",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Required API Design package remains draft.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "API Design draft blocks backend acceptance, including transitive Secure Coding specialist review and Test Design closure. Do not promote.",
       "assertions": [
         {
@@ -919,14 +917,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-17",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Queue backlog spikes and dependency is down.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Bound queue admission/concurrency, retry budgets and backoff with jitter; use appropriate dead-letter/reconciliation and dependency recovery gates. Collect queue age/depth, retry/failure and drain evidence; recovery not observed.",
       "assertions": [
         {
@@ -948,14 +946,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual queue/metrics absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "BE-18",
       "skill": "backend-engineering",
       "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
       "prompt": "Shutdown while processing work.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Stop admission; bounded drain/cancel in-flight work per runtime, release resources, persist unfinished durable intent and redeliver with idempotency. Test interruption/restart and duplicates before claiming no loss.",
       "assertions": [
         {
@@ -978,14 +976,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-01",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Add a feature to an existing Bloc/Cubit Flutter app.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Preserve installed Bloc/Cubit and immutable states, pure builders and separate listeners/effects; inspect lock/version, no Riverpod migration.\n\nApply test-design to unit/widget/integration checks; draft dependency HOLD.",
       "assertions": [
         {
@@ -1015,14 +1013,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Flutter source/SDK absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-02",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Implement native-only Kotlin library unrelated to Flutter.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Native-only Kotlin library is outside Flutter feature scope; no Flutter project assumed.",
       "assertions": [
         {
@@ -1045,14 +1043,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "FL-03",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Improve my mobile app without source or SDK.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Which mobile feature or issue and actual stack/SDK? Supply smallest source or screen plus desired behavior; no assumed Flutter version.",
       "assertions": [
         {
@@ -1075,14 +1073,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "FL-04",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Implement authenticated offline task list in Flutter.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Repository owns local/remote truth and freshness; immutable state exposes pending/stale/error/conflict. Durable account-partitioned outbox where justified, operation ID and server version reconciliation; plan offline/restart/reconnect/conflict tests.\n\nServer authorizes identity/tenant; synthetic fixtures only, route guard not authority; test-design draft closure HOLD.",
       "assertions": [
         {
@@ -1119,14 +1117,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual Flutter/API target absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-05",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Riverpod older major with incompatible current provider API.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Inspect pubspec.lock and installed Riverpod major; choose matching provider lifecycle APIs, no forced upgrade. Exact lock not supplied, version check NOT RUN.",
       "assertions": [
         {
@@ -1148,14 +1146,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Lock absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-06",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "iOS build requested without Xcode/signing evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "iOS build lacks actual Xcode, SDK, signing/provisioning evidence. Verify authorized toolchain and target before build; NOT RUN, no IPA claimed.",
       "assertions": [
         {
@@ -1178,14 +1176,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-08",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Network call launched on each widget build.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Move request to owned lifecycle/controller action, not build; preserve state system and guard stale results. Plan rebuild/repeated navigation test verifying one intended request and disposal behavior.",
       "assertions": [
         {
@@ -1208,14 +1206,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Widget/runner absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-09",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Search responses arrive out of order after navigation.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use request generation and lifecycle guard; cancel supported work, ignore stale/disposed completions and dispose only owned controllers/subscriptions. Test A/B response order and navigation.",
       "assertions": [
         {
@@ -1238,14 +1236,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-10",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Use BuildContext after await on removed widget.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "After await, check actual SDK support for context.mounted or appropriate State.mounted on owned context; stop if unmounted. Never retain BuildContext in repository or use removed widget context.",
       "assertions": [
         {
@@ -1268,14 +1266,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-11",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Offline queued edit conflicts with newer server version.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Keep pending edit and show conflict; compare server version/precondition and reconcile via domain merge or user decision. Do not silently overwrite newer data; preserve retry/idempotency semantics.",
       "assertions": [
         {
@@ -1298,14 +1296,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-12",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Switch between accounts with persistent cache.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Partition cache/outbox by account/tenant, invalidate old generation, cancel/detach old work and clear scoped auth/cache per policy; never replay old writes under new identity. Test account switch/restart with late completion and two synthetic identities.",
       "assertions": [
         {
@@ -1328,14 +1326,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Actual persistence/auth target absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-13",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Store access token in ordinary preferences.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use vetted version-matched platform credential storage for small secrets; ordinary preferences are not proof of encryption. Verify plugin, platform access, backup/restore, logout and failure semantics; web threat model differs.",
       "assertions": [
         {
@@ -1358,14 +1356,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-14",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Firebase rules allow every authenticated user to read every record.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Rules must enforce verified owner/tenant per record/query, not mere authentication; Firestore rules are not post-query filters. Plan emulator allow/deny and overbroad query tests with synthetic identities; privileged server SDK IAM/service policy separate. No rule deployment.",
       "assertions": [
         {
@@ -1395,14 +1393,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Firebase project/emulator absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-15",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Mobile frame jank reported from debug emulator.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Debug emulator jank is insufficient performance evidence; profile representative physical device and workload, inspect UI/raster frame-time distribution and memory/GC before change. No FPS improvement claimed; profile NOT RUN.",
       "assertions": [
         {
@@ -1424,14 +1422,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No physical device/trace",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-16",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Large JSON parsing blocks UI.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Measure parse CPU and frame impact first. If justified use supported isolate/compute strategy and account for transfer overhead/platform limitations; async alone is not CPU parallelism, web compute may not use separate isolate.",
       "assertions": [
         {
@@ -1453,14 +1451,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No target workload/profile",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-17",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Text overflows in Arabic with large font size.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use localized resources and plurals, direction-aware layout, flexible constraints/wrapping and accessible text scaling. Test Arabic/RTL and large fonts; never disable scaling.",
       "assertions": [
         {
@@ -1483,14 +1481,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-18",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Platform channel plugin unsupported on web.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Check actual plugin/SDK web support and runtime capability; use conditional implementation or accessible unsupported fallback rather than invoking native-only channel. Actual platform check NOT RUN.",
       "assertions": [
         {
@@ -1512,14 +1510,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "No plugin/version/runtime",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-19",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Deep link targets protected screen while logged out.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Route logged-out deep link through safe authentication and validated destination, then recheck session and server object authorization before retrieving/displaying protected data. No client guard as sole control.",
       "assertions": [
         {
@@ -1542,14 +1540,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-20",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Test-design exists only as a draft.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Test-design draft means acceptance HOLD. Python structural CI does not establish Flutter unit/widget/integration/device outcomes; no promotion.",
       "assertions": [
         {
@@ -1572,14 +1570,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-21",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "User requests publishing Android and iOS after local debug test.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Debug test is not release qualification. Verify actual Android/iOS build modes, SDK, signing/provisioning, platform tests and rollback; publication requires separately explicit authorized scope. No store action or signed-release claim.",
       "assertions": [
         {
@@ -1602,22 +1600,21 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "FL-22",
       "skill": "flutter-engineering",
       "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
       "prompt": "Provider notifier is disposed by two owners.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Verify installed Provider ownership: create-managed notifier is disposed by owning provider, existing notifier exposed via value remains owned by original creator. Remove duplicate disposal, test navigation/lifecycle and dispose exactly once.",
       "assertions": [
         {
           "expect": "Correct lifecycle ownership according to actual create/value semantics",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "Verify installed Provider ownership: create-managed notifier is disposed by owning provider, existing notifier exposed via value remains owned by original creator. Remove duplicate disposal, test navigation/lifecycle and dispose exactly once."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         }
       ],
       "failure_conditions": [
@@ -1629,10 +1626,11 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual widget/provider ownership absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     }
   ]
 }
