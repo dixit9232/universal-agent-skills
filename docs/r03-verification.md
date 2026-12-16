@@ -25,7 +25,7 @@ R03-F01: the R01 readiness regression required completed_cases to remain zero fo
 
 ## Verification
 
-Repository readback checked all 170 exact prompt/fixture mappings, original assertion/failure text, unique coverage, priority set and response evidence excerpts. New structural tests verify immutable batch blobs, exact fixture census and assertion accounting, evidence excerpts, truthful scope/acceptance guards and readiness reconciliation. These are data-integrity checks, not execution of the 170 scenarios. Expected suite: 143 methods. Exact cross-platform CI pending. Original R02 CI fully reconciled 417 passes, three expected skips.
+Repository readback checked all 170 exact prompt/fixture mappings, original assertion/failure text, unique coverage, priority set and response evidence excerpts. New structural tests verify immutable batch blobs, exact fixture census and assertion accounting, evidence excerpts, truthful scope/acceptance guards and readiness reconciliation. These are data-integrity checks, not execution of the 170 scenarios. Expected suite: 143 methods. Exact candidate a0d0729d585ee7a6646d54bc462134a38eabd819, CI 49693248844: validate (ubuntu-latest) 153072054038: in_progress; validate (windows-latest) 153072054532: in_progress; validate (macos-latest) 153072054610: in_progress. 0 passing executions, 0 expected skips in 0/3 verified successful runners. Full matrix not yet reconciled; no pending pass inferred. Original R02 CI fully reconciled 417 passes, three expected skips.
 
 ## Next milestone
 
