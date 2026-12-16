@@ -51,3 +51,5 @@ See [recovery and handoff](docs/phase12-continuity.md) and [test ledger](docs/ph
 ## Revised qualification scope
 
 [ADR 0012](docs/adr/0012-manual-first-qualification.md) makes manually selected portable guidance the release target. [R01 protocol](docs/r01-qualification.md) defines actual assisted analyses and synthetic target tests, with native integration evidence optional unless claimed. Independent review, security, rights and validated dependency closure remain mandatory. No native agents or paid API required; current release NO-GO.
+
+[R02 maintainer review](docs/r02-review.md) covers all 12 draft skills and relevant references. It is not independent acceptance; the original cases remain unexecuted.
