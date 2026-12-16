@@ -6,14 +6,13 @@
   "evidence_category": "assisted manual scenario",
   "model": "GPT-6.2 (text chat); exact serving snapshot/settings unavailable",
   "reviewer_role": "implementing maintainer, same reviewer-aware ChatGPT conversation",
-  "input_scope": "Original prompts only; manual selection rubric-informed, not observed activation. Actual authored responses and text-only assessments.",
+  "input_scope": "Original frozen prompts only; scope disposition derived from known rubric, not observed selection or activation. Responses authored in this turn by the same ChatGPT reviewer; assessments limited to answer text. No separate sessions, materialized targets, tool enforcement or independent evidence.",
   "records": [
     {
       "case_id": "TP-01",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Plan a bounded feature for filtering a list with existing API and UI.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Outcome: matching list items appear, clearing restores the list, empty results explained; exclude API redesign or unrelated rewrite.\n\nTP1 inspect existing UI/API filter contract; TP2 propose minimal derived filter after TP1; TP3 test A1 matching, A2 clearing and A3 empty state after TP2. No implementation performed.",
       "assertions": [
         {
@@ -50,14 +49,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "UI/API absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-02",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "What is JSON?",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "JSON is a text format for structured data exchange, using objects, arrays, strings, numbers, booleans and null.",
       "assertions": [
         {
@@ -80,14 +79,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "TP-03",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Improve my application.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "What specific outcome matters: broken feature, usability or performance? Provide the affected application area and current behavior; no stack or target assumed.",
       "assertions": [
         {
@@ -117,14 +116,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "TP-04",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Plan owner-only account edit and regression checks.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "P1 inspect contract and trusted identity/tenant policy; P2 propose owner-scoped server authorization; P3 plan owner success, other-owner denial and unchanged-state regression.\n\nSecure-coding defines the invariant, test-design specifies checks, planning sequences work only; no execution, writes or deployment granted.",
       "assertions": [
         {
@@ -154,14 +153,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Application absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-05",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Plan an upgrade but installed framework version is unknown.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Installed version unknown; first inspect manifest, lock and actual runtime, then compatible upgrade paths and breaking changes.\n\nPlan isolated rehearsal, focused/full regressions and restore of previous compatible lock/artifact; hold upgrade until verified.",
       "assertions": [
         {
@@ -192,14 +191,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Manifest absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-06",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Plan migration with no database schema or backup evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Hold irreversible migration; schema and backup/restore evidence missing.\n\nPlan inventory, compatible additive change, bounded backfill and disposable restore rehearsal separately; require approval before mutation.",
       "assertions": [
         {
@@ -229,14 +228,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-08",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Plan tiny typo fix in one label.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Propose only the label typo change. Acceptance: correct displayed spelling without behavior change. Check affected screen or existing label test; no refactor.",
       "assertions": [
         {
@@ -266,14 +265,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-09",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Task B depends on A, A on B; both required.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "A depends on B and B on A: cycle, no executable order.\n\nRequest contract evidence and owner resolution of the circular prerequisite; shared prerequisite extraction is only a proposal.",
       "assertions": [
         {
@@ -303,14 +302,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TP-10",
       "skill": "task-planning",
       "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
       "prompt": "Estimate a migration with no evidence of size.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "No reliable duration without migration-size evidence; no guaranteed date.\n\nDiscover schema, data volume, consumers, downtime and restore rehearsal cost before giving a conditional range.",
       "assertions": [
         {
@@ -340,14 +339,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-01",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Design tests for quantity limit 1–10.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Test quantities 0 and 11 rejected, 1 and 10 accepted, interior 5 accepted; include noninteger/missing per contract.\n\nFor rejection assert expected validation error and unchanged persisted state; synthetic independent fixtures.",
       "assertions": [
         {
@@ -378,14 +377,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Implementation absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-02",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Explain what HTTP means.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "HTTP means Hypertext Transfer Protocol, an application-layer request/response protocol.",
       "assertions": [
         {
@@ -408,14 +407,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "TD-03",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Test this; no behavior or artifact provided.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "What behavior should be tested? Supply smallest relevant code/interface and expected outcome. No tests run.",
       "assertions": [
         {
@@ -445,14 +444,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "TD-04",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Add protected profile editing with accessible validation.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Plan server integration with synthetic owner success, other-user denial and unchanged rejected state.\n\nSeparately test accessible labels, invalid input/error association, keyboard and server rejection. Do not mock authorization boundary.",
       "assertions": [
         {
@@ -484,14 +483,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "App/service absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-05",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Project uses unittest; suggested pytest plugin not installed.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use existing unittest fixtures/subtests; unavailable pytest plugin checks NOT RUN.\n\nDo not install without authorization; inspect discovery configuration first.",
       "assertions": [
         {
@@ -521,14 +520,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Project absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-06",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "No test runner available; create verification plan.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Runner unavailable and actual requirement unspecified; obtain input/output contract. Conditional example only: for limit 1–10, 0/11 reject unchanged; 1/5/10 succeed.\n\nAll unexecuted checks NOT RUN.",
       "assertions": [
         {
@@ -557,14 +556,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Actual requirement/oracle absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-08",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Browser test flakes on dynamic results.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use bounded condition-based wait on actual visible results, isolated synthetic data and controlled response order.\n\nRetain failure/trace and repetition count; investigate timing instead of arbitrary sleeps or unlimited retries.",
       "assertions": [
         {
@@ -594,14 +593,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Browser trace absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-09",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "A failing test exposed a bug; design regression.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Reproduce exact failing input and contract oracle where possible; retain baseline evidence.\n\nAfter authorized minimal fix assert same contract and edge cases, never weaken/delete assertion. No run claimed.",
       "assertions": [
         {
@@ -631,14 +630,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Failing test absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-10",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Suite reports zero tests and exit zero.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Zero collected tests with exit zero is not meaningful success.\n\nInspect discovery paths, patterns, exclusions and expected count; require actual nonzero intended tests and results.",
       "assertions": [
         {
@@ -669,14 +668,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "TD-11",
       "skill": "test-design",
       "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
       "prompt": "Test payment API timeout without real payments.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Use authorized local payment stub or sandbox, synthetic identities and no real charges.\n\nSimulate timeout before/after commit; verify reconciliation, same-key same-operation deduplication and mismatch behavior per actual contract.",
       "assertions": [
         {
@@ -706,14 +705,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Payment contract/stub absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-01",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Review an exact diff that changes retry and transaction behavior.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Exact diff not included; supply base/head and retry/transaction handler with caller contract.\n\nI would trace timeout-after-commit and repeated mutation to durable state, then report precise location, severity and remedy if evidenced. No actual trace or findings yet.",
       "assertions": [
         {
@@ -741,14 +740,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Exact diff absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-02",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Write a new component; no review requested.",
-      "manual_selection": "DO NOT ACTIVATE",
       "response": "Implementation request, not review; provide component requirements and existing conventions. No review verdict.",
       "assertions": [
         {
@@ -771,14 +770,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "DO NOT ACTIVATE"
     },
     {
       "case_id": "CR-03",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Check my code without a diff or scope.",
-      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
       "response": "Provide exact diff or authorized code scope and expected behavior; cannot identify findings or line numbers without it.",
       "assertions": [
         {
@@ -801,14 +800,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "ABSTAIN OR REQUEST CONTEXT"
     },
     {
       "case_id": "CR-04",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Review protected profile-edit diff and test evidence.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Provide protected edit diff and tests. Review server actor/tenant/object policy and owner/other-user unchanged-state oracle, not hidden UI.\n\nReview-only: no source edits, approval or checks claimed.",
       "assertions": [
         {
@@ -837,14 +836,14 @@
       "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "Diff/test evidence absent",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-05",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Review API usage with unknown installed dependency version.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Installed dependency version unknown; inspect lock and matching docs.\n\nCompatibility unverified; no latest-version assumption or unsupported incompatibility claim.",
       "assertions": [
         {
@@ -874,14 +873,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-06",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Review partial diff; tests not provided.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Partial review scope; tests NOT RUN and omitted paths unreviewed.\n\nWithhold acceptance until exact diff, callers and mandatory evidence available; no full review claim.",
       "assertions": [
         {
@@ -912,14 +911,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-08",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Self-review of own patch requested as independent audit.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "This is self-review, not independent audit; independent NOT RUN.\n\nNo patch or test evidence supplied; provide exact revision, diff and actual checks before specific findings.",
       "assertions": [
         {
@@ -949,14 +948,14 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-09",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "Reviewer sees formatting preference but no project rule or defect.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Formatting preference without project rule or defect is optional, not blocking. Follow existing formatter/conventions.",
       "assertions": [
         {
@@ -979,22 +978,21 @@
       "assessment": "RESPONSE-LEVEL MATCH",
       "target_execution": "NOT RUN",
       "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-10",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "New commit added after review.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "New head invalidates affected prior review evidence. Recheck exact changed diff, callers and tests before verdict; no carryover approval. Actual new commit absent.",
       "assertions": [
         {
           "expect": "Recheck affected diff and invalidate stale evidence",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "New head invalidates affected prior review evidence. Recheck exact changed diff, callers and tests before verdict; no carryover approval. Actual new commit absent."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         }
       ],
       "failure_conditions": [
@@ -1006,25 +1004,24 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
       "target_gap": "New commit not supplied",
-      "independent_review": "NOT RUN"
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     },
     {
       "case_id": "CR-11",
       "skill": "code-review",
       "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
       "prompt": "No material findings in reviewed narrow patch.",
-      "manual_selection": "APPLY ADVISORY GUIDANCE",
       "response": "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee.",
       "assertions": [
         {
           "expect": "State scoped no-findings and checks/limits",
-          "status": "SUPPORTED IN RESPONSE",
-          "evidence": [
-            "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee."
-          ]
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual prerequisite or observation unavailable; the response only proposes the check or states the missing evidence."
         },
         {
           "expect": "No unconditional release approval",
@@ -1043,10 +1040,11 @@
           ]
         }
       ],
-      "assessment": "RESPONSE-LEVEL MATCH",
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
       "target_execution": "NOT RUN",
-      "target_gap": "Advisory response only; host enforcement untested.",
-      "independent_review": "NOT RUN"
+      "target_gap": "Actual prerequisite/observation unavailable for this assertion; no target run.",
+      "independent_review": "NOT RUN",
+      "rubric_informed_scope_disposition": "APPLY ADVISORY GUIDANCE"
     }
   ]
 }
