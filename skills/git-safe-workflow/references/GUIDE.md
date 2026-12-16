@@ -5,8 +5,8 @@ Use version-matched Git manuals S72–S79 and host protections S80. Commands bel
 ~~~sh
 git --version
 git status --short --branch
-git diff --stat
-git diff --cached --stat
+git diff --no-ext-diff --no-textconv --stat
+git diff --cached --no-ext-diff --no-textconv --stat
 git rev-parse HEAD
 ~~~
 
