@@ -25,7 +25,7 @@ DATA_LIMIT = 16 * 1024 * 1024
 MAX_ENTRIES = 100_000
 CATEGORIES = {"positive", "negative", "ambiguous", "multi-skill",
               "version-mismatch", "missing-context"}
-RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)", re.I)
+RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)", re.I)
 FORMAT = "0.1.0"
 
 
