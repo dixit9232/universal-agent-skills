@@ -115,7 +115,8 @@ class R03EvidenceTests(unittest.TestCase):
         self.assertEqual(assisted["assertions_not_run"], s["assertions_not_run"])
         self.assertEqual(assisted["failure_conditions_assessed_in_response"],
                          s["failure_conditions_assessed_in_response"])
-        self.assertEqual(ready["gates"]["actual_applicable_target_tests"], "NOT RUN")
+        # R03 is historical; later scoped target evidence must not imply acceptance.
+        self.assertIn(ready["gates"]["actual_applicable_target_tests"], ("NOT RUN", "HOLD"))
         self.assertEqual(ready["independent"]["skill_reviews_completed"], 0)
         self.assertEqual(ready["native"]["executed_sessions"], 0)
         self.assertEqual(ready["dependencies"]["validated_edges"], 0)
