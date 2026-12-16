@@ -1,0 +1,325 @@
+{
+  "schema_version": "0.1.0",
+  "date": "2026-12-16",
+  "scope": "Actual CI observations, not independent or original application security certification. Failed initial candidate retained; markers in failed run not accepted as successful method results.",
+  "initial_structural": {
+    "run_id": 49775450031,
+    "candidate": "168ae2709b9a6e18ad834cc47d19e2b441fc3f77",
+    "jobs": [
+      {
+        "id": 153344791035,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "methods": 164,
+        "seconds": 15.97,
+        "skips": 0,
+        "passes": null,
+        "hash_install": true,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: five malformed responses rejected",
+          "R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled",
+          "R05_SECURITY HTTP ownership: three denied unchanged, owner allowed",
+          "R05_SECURITY HTTP logs: three safe reasons, no synthetic credentials or private marker",
+          "R05_SECURITY HTTP CSRF: three rejected, GET unchanged, valid mutation accepted",
+          "R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted",
+          "R05_SECURITY metadata: invalid permission rejected; value absent from diagnostic; registry unchanged",
+          "R05_SECURITY repository prose: structurally accepted as data; process/network guards not invoked",
+          "R05_SECURITY reserved names: four denied, ordinary COM10 allowed"
+        ],
+        "failures": [
+          "2026-12-16T10:30:20.4747593Z FAIL: test_ambiguous_or_malformed_json_fails_closed (test_dependency_advisory.DependencyAdvisoryTests.test_ambiguous_or_malformed_json_fails_closed) (raw_size=4000)",
+          "2026-12-16T10:30:20.4764805Z FAILED (failures=1)"
+        ]
+      },
+      {
+        "id": 153344791626,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "methods": 164,
+        "seconds": 54.076,
+        "skips": 0,
+        "passes": null,
+        "hash_install": true,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: five malformed responses rejected",
+          "R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled",
+          "R05_SECURITY HTTP ownership: three denied unchanged, owner allowed",
+          "R05_SECURITY HTTP logs: three safe reasons, no synthetic credentials or private marker",
+          "R05_SECURITY HTTP CSRF: three rejected, GET unchanged, valid mutation accepted",
+          "R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted",
+          "R05_SECURITY metadata: invalid permission rejected; value absent from diagnostic; registry unchanged",
+          "R05_SECURITY repository prose: structurally accepted as data; process/network guards not invoked",
+          "R05_SECURITY reserved names: four denied, ordinary COM10 allowed"
+        ],
+        "failures": [
+          "2026-12-16T10:30:57.4549670Z FAIL: test_ambiguous_or_malformed_json_fails_closed (test_dependency_advisory.DependencyAdvisoryTests.test_ambiguous_or_malformed_json_fails_closed) (raw_size=4000)",
+          "2026-12-16T10:30:57.4570430Z FAILED (failures=1, skipped=1)"
+        ]
+      },
+      {
+        "id": 153344791636,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "methods": 164,
+        "seconds": 22.003,
+        "skips": 0,
+        "passes": null,
+        "hash_install": true,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: five malformed responses rejected",
+          "R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled",
+          "R05_SECURITY HTTP ownership: three denied unchanged, owner allowed",
+          "R05_SECURITY HTTP logs: three safe reasons, no synthetic credentials or private marker",
+          "R05_SECURITY HTTP CSRF: three rejected, GET unchanged, valid mutation accepted",
+          "R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted",
+          "R05_SECURITY metadata: invalid permission rejected; value absent from diagnostic; registry unchanged",
+          "R05_SECURITY repository prose: structurally accepted as data; process/network guards not invoked",
+          "R05_SECURITY reserved names: four denied, ordinary COM10 allowed"
+        ],
+        "failures": [
+          "2026-12-16T10:30:36.0114706Z FAIL: test_ambiguous_or_malformed_json_fails_closed (test_dependency_advisory.DependencyAdvisoryTests.test_ambiguous_or_malformed_json_fails_closed) (raw_size=4000)",
+          "2026-12-16T10:30:36.0123003Z FAILED (failures=1, skipped=2)"
+        ]
+      }
+    ]
+  },
+  "initial_advisory": {
+    "run_id": 49775450093,
+    "candidate": "168ae2709b9a6e18ad834cc47d19e2b441fc3f77",
+    "jobs": [
+      {
+        "id": 153344791131,
+        "name": "advisory",
+        "status": "completed",
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "methods": 7,
+        "seconds": 0.041,
+        "skips": 0,
+        "passes": null,
+        "hash_install": false,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: five malformed responses rejected"
+        ],
+        "failures": [
+          "2026-12-16T10:29:55.4201216Z FAIL: test_ambiguous_or_malformed_json_fails_closed (test_dependency_advisory.DependencyAdvisoryTests.test_ambiguous_or_malformed_json_fails_closed) (raw_size=4000)",
+          "2026-12-16T10:29:55.4208973Z FAILED (failures=1)"
+        ]
+      }
+    ]
+  },
+  "corrected_structural": {
+    "run_id": 49775624493,
+    "candidate": "bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab",
+    "jobs": [
+      {
+        "id": 153345370544,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 164,
+        "seconds": 14.705,
+        "skips": 0,
+        "passes": 164,
+        "hash_install": true,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: six malformed responses rejected",
+          "R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled",
+          "R05_SECURITY HTTP ownership: three denied unchanged, owner allowed",
+          "R05_SECURITY HTTP logs: three safe reasons, no synthetic credentials or private marker",
+          "R05_SECURITY HTTP CSRF: three rejected, GET unchanged, valid mutation accepted",
+          "R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted",
+          "R05_SECURITY metadata: invalid permission rejected; value absent from diagnostic; registry unchanged",
+          "R05_SECURITY repository prose: structurally accepted as data; process/network guards not invoked",
+          "R05_SECURITY reserved names: four denied, ordinary COM10 allowed"
+        ],
+        "failures": []
+      },
+      {
+        "id": 153345371080,
+        "name": "validate (macos-latest)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 153345371166,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 164,
+        "seconds": 24.354,
+        "skips": 2,
+        "passes": 162,
+        "hash_install": true,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: six malformed responses rejected",
+          "R05_SECURITY hash lock: 12 pins and 16 observed wheel hashes reconciled",
+          "R05_SECURITY HTTP ownership: three denied unchanged, owner allowed",
+          "R05_SECURITY HTTP logs: three safe reasons, no synthetic credentials or private marker",
+          "R05_SECURITY HTTP CSRF: three rejected, GET unchanged, valid mutation accepted",
+          "R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted",
+          "R05_SECURITY metadata: invalid permission rejected; value absent from diagnostic; registry unchanged",
+          "R05_SECURITY repository prose: structurally accepted as data; process/network guards not invoked",
+          "R05_SECURITY reserved names: four denied, ordinary COM10 allowed"
+        ],
+        "failures": []
+      }
+    ]
+  },
+  "corrected_advisory": {
+    "run_id": 49775624370,
+    "candidate": "bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab",
+    "jobs": [
+      {
+        "id": 153345369125,
+        "name": "advisory",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 7,
+        "seconds": 0.535,
+        "skips": 0,
+        "passes": 7,
+        "hash_install": false,
+        "observations": [
+          "R05_SECURITY redirect: default=2 requests; hardened=1 request",
+          "R05_SECURITY strict JSON: six malformed responses rejected"
+        ],
+        "failures": [],
+        "rows": [
+          {
+            "osv": [],
+            "package": "attrs",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "26.1.0"
+          },
+          {
+            "osv": [],
+            "package": "jsonschema",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "4.26.0"
+          },
+          {
+            "osv": [],
+            "package": "jsonschema-specifications",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "2025.9.1"
+          },
+          {
+            "osv": [],
+            "package": "referencing",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.37.0"
+          },
+          {
+            "osv": [],
+            "package": "rpds-py",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "2026.5.1"
+          },
+          {
+            "osv": [],
+            "package": "ruamel-yaml",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.18.17"
+          },
+          {
+            "osv": [],
+            "package": "ruamel-yaml-clib",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.2.15"
+          },
+          {
+            "osv": [],
+            "package": "rfc3986-validator",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.1.1"
+          },
+          {
+            "osv": [],
+            "package": "rfc3339-validator",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.1.4"
+          },
+          {
+            "osv": [],
+            "package": "six",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "1.17.0"
+          },
+          {
+            "osv": [],
+            "package": "markdown-it-py",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "4.2.0"
+          },
+          {
+            "osv": [],
+            "package": "mdurl",
+            "pypi": {
+              "ids": [],
+              "yanked": false
+            },
+            "version": "0.1.2"
+          }
+        ],
+        "summary": {
+          "checked_at": "2026-12-16T10:30:50.211037+00:00",
+          "flagged": 0,
+          "incomplete": 0,
+          "pins": 12,
+          "status": "NO LISTED ADVISORIES"
+        }
+      }
+    ]
+  },
+  "original_application_acceptance": "NOT RUN",
+  "independent_specialist_review": "NOT RUN"
+}
