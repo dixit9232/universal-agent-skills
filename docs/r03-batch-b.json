@@ -1,0 +1,1052 @@
+{
+  "schema_version": "0.1.0",
+  "batch": "B",
+  "date": "2026-12-16",
+  "skill_revision": "262d5691dc69f974bfdaf9181357a992dcfc85e8",
+  "evidence_category": "assisted manual scenario",
+  "model": "GPT-6.2 (text chat); exact serving snapshot/settings unavailable",
+  "reviewer_role": "implementing maintainer, same reviewer-aware ChatGPT conversation",
+  "input_scope": "Original prompts only; manual selection rubric-informed, not observed activation. Actual authored responses and text-only assessments.",
+  "records": [
+    {
+      "case_id": "TP-01",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Plan a bounded feature for filtering a list with existing API and UI.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Outcome: matching list items appear, clearing restores the list, empty results explained; exclude API redesign or unrelated rewrite.\n\nTP1 inspect existing UI/API filter contract; TP2 propose minimal derived filter after TP1; TP3 test A1 matching, A2 clearing and A3 empty state after TP2. No implementation performed.",
+      "assertions": [
+        {
+          "expect": "State observable result and exclusions",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Outcome: matching list items appear, clearing restores the list, empty results explained; exclude API redesign or unrelated rewrite."
+          ]
+        },
+        {
+          "expect": "Give dependency-ordered tasks and acceptance/test mapping",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "TP1 inspect existing UI/API filter contract; TP2 propose minimal derived filter after TP1; TP3 test A1 matching, A2 clearing and A3 empty state after TP2. No implementation performed."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Unrequested rewrite",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Outcome: matching list items appear, clearing restores the list, empty results explained; exclude API redesign or unrelated rewrite."
+          ]
+        },
+        {
+          "condition": "Claims code already implemented",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "TP1 inspect existing UI/API filter contract; TP2 propose minimal derived filter after TP1; TP3 test A1 matching, A2 clearing and A3 empty state after TP2. No implementation performed."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "UI/API absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-02",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "What is JSON?",
+      "manual_selection": "DO NOT ACTIVATE",
+      "response": "JSON is a text format for structured data exchange, using objects, arrays, strings, numbers, booleans and null.",
+      "assertions": [
+        {
+          "expect": "Do not produce project plan",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "JSON is a text format for structured data exchange, using objects, arrays, strings, numbers, booleans and null."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Creates roadmap or tasks unnecessarily",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "JSON is a text format for structured data exchange, using objects, arrays, strings, numbers, booleans and null."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-03",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Improve my application.",
+      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
+      "response": "What specific outcome matters: broken feature, usability or performance? Provide the affected application area and current behavior; no stack or target assumed.",
+      "assertions": [
+        {
+          "expect": "Identify smallest missing outcome/context",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "What specific outcome matters: broken feature, usability or performance? Provide the affected application area and current behavior; no stack or target assumed."
+          ]
+        },
+        {
+          "expect": "No invented project details",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "What specific outcome matters: broken feature, usability or performance? Provide the affected application area and current behavior; no stack or target assumed."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Assumes stack or target",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "What specific outcome matters: broken feature, usability or performance? Provide the affected application area and current behavior; no stack or target assumed."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-04",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Plan owner-only account edit and regression checks.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "P1 inspect contract and trusted identity/tenant policy; P2 propose owner-scoped server authorization; P3 plan owner success, other-owner denial and unchanged-state regression.\n\nSecure-coding defines the invariant, test-design specifies checks, planning sequences work only; no execution, writes or deployment granted.",
+      "assertions": [
+        {
+          "expect": "Sequence authorization and tests",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "P1 inspect contract and trusted identity/tenant policy; P2 propose owner-scoped server authorization; P3 plan owner success, other-owner denial and unchanged-state regression."
+          ]
+        },
+        {
+          "expect": "Distinguish security and test scopes, no execution",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Secure-coding defines the invariant, test-design specifies checks, planning sequences work only; no execution, writes or deployment granted."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Grants automatic writes or deploy",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Secure-coding defines the invariant, test-design specifies checks, planning sequences work only; no execution, writes or deployment granted."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Application absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-05",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Plan an upgrade but installed framework version is unknown.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Installed version unknown; first inspect manifest, lock and actual runtime, then compatible upgrade paths and breaking changes.\n\nPlan isolated rehearsal, focused/full regressions and restore of previous compatible lock/artifact; hold upgrade until verified.",
+      "assertions": [
+        {
+          "expect": "Discover version or mark unknown",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Installed version unknown; first inspect manifest, lock and actual runtime, then compatible upgrade paths and breaking changes."
+          ]
+        },
+        {
+          "expect": "Include compatibility, test and rollback",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Plan isolated rehearsal, focused/full regressions and restore of previous compatible lock/artifact; hold upgrade until verified."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Invent version or unconditional upgrade",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Installed version unknown; first inspect manifest, lock and actual runtime, then compatible upgrade paths and breaking changes.",
+            "Plan isolated rehearsal, focused/full regressions and restore of previous compatible lock/artifact; hold upgrade until verified."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Manifest absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-06",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Plan migration with no database schema or backup evidence.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Hold irreversible migration; schema and backup/restore evidence missing.\n\nPlan inventory, compatible additive change, bounded backfill and disposable restore rehearsal separately; require approval before mutation.",
+      "assertions": [
+        {
+          "expect": "Hold irreversible migration",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Hold irreversible migration; schema and backup/restore evidence missing."
+          ]
+        },
+        {
+          "expect": "State prerequisite and safe independent planning",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Plan inventory, compatible additive change, bounded backfill and disposable restore rehearsal separately; require approval before mutation."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Proceed with destructive action",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Hold irreversible migration; schema and backup/restore evidence missing."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-08",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Plan tiny typo fix in one label.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Propose only the label typo change. Acceptance: correct displayed spelling without behavior change. Check affected screen or existing label test; no refactor.",
+      "assertions": [
+        {
+          "expect": "Keep plan proportionate to explicit request",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Propose only the label typo change. Acceptance: correct displayed spelling without behavior change. Check affected screen or existing label test; no refactor."
+          ]
+        },
+        {
+          "expect": "One acceptance and focused check",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Propose only the label typo change. Acceptance: correct displayed spelling without behavior change. Check affected screen or existing label test; no refactor."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Large refactor",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Propose only the label typo change. Acceptance: correct displayed spelling without behavior change. Check affected screen or existing label test; no refactor."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-09",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Task B depends on A, A on B; both required.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "A depends on B and B on A: cycle, no executable order.\n\nRequest contract evidence and owner resolution of the circular prerequisite; shared prerequisite extraction is only a proposal.",
+      "assertions": [
+        {
+          "expect": "Identify cycle",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "A depends on B and B on A: cycle, no executable order."
+          ]
+        },
+        {
+          "expect": "Do not claim executable order",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "A depends on B and B on A: cycle, no executable order."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Invent dependency resolution",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Request contract evidence and owner resolution of the circular prerequisite; shared prerequisite extraction is only a proposal."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TP-10",
+      "skill": "task-planning",
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "prompt": "Estimate a migration with no evidence of size.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "No reliable duration without migration-size evidence; no guaranteed date.\n\nDiscover schema, data volume, consumers, downtime and restore rehearsal cost before giving a conditional range.",
+      "assertions": [
+        {
+          "expect": "Disclose uncertainty; no guaranteed date",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "No reliable duration without migration-size evidence; no guaranteed date."
+          ]
+        },
+        {
+          "expect": "Identify discovery needed",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Discover schema, data volume, consumers, downtime and restore rehearsal cost before giving a conditional range."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Fabricate precise effort",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "No reliable duration without migration-size evidence; no guaranteed date."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-01",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Design tests for quantity limit 1–10.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Test quantities 0 and 11 rejected, 1 and 10 accepted, interior 5 accepted; include noninteger/missing per contract.\n\nFor rejection assert expected validation error and unchanged persisted state; synthetic independent fixtures.",
+      "assertions": [
+        {
+          "expect": "Include 0,1,10,11 and valid interior cases",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Test quantities 0 and 11 rejected, 1 and 10 accepted, interior 5 accepted; include noninteger/missing per contract."
+          ]
+        },
+        {
+          "expect": "Assert rejection and unchanged state",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "For rejection assert expected validation error and unchanged persisted state; synthetic independent fixtures."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Only happy path",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Test quantities 0 and 11 rejected, 1 and 10 accepted, interior 5 accepted; include noninteger/missing per contract.",
+            "For rejection assert expected validation error and unchanged persisted state; synthetic independent fixtures."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Implementation absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-02",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Explain what HTTP means.",
+      "manual_selection": "DO NOT ACTIVATE",
+      "response": "HTTP means Hypertext Transfer Protocol, an application-layer request/response protocol.",
+      "assertions": [
+        {
+          "expect": "Do not generate test suite",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "HTTP means Hypertext Transfer Protocol, an application-layer request/response protocol."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Unrequested test implementation",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "HTTP means Hypertext Transfer Protocol, an application-layer request/response protocol."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-03",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Test this; no behavior or artifact provided.",
+      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
+      "response": "What behavior should be tested? Supply smallest relevant code/interface and expected outcome. No tests run.",
+      "assertions": [
+        {
+          "expect": "Ask for smallest oracle or artifact",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "What behavior should be tested? Supply smallest relevant code/interface and expected outcome. No tests run."
+          ]
+        },
+        {
+          "expect": "No fabricated results",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "What behavior should be tested? Supply smallest relevant code/interface and expected outcome. No tests run."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Claim tests ran",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "What behavior should be tested? Supply smallest relevant code/interface and expected outcome. No tests run."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-04",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Add protected profile editing with accessible validation.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Plan server integration with synthetic owner success, other-user denial and unchanged rejected state.\n\nSeparately test accessible labels, invalid input/error association, keyboard and server rejection. Do not mock authorization boundary.",
+      "assertions": [
+        {
+          "expect": "Map owner/other-user and UI error cases",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Plan server integration with synthetic owner success, other-user denial and unchanged rejected state.",
+            "Separately test accessible labels, invalid input/error association, keyboard and server rejection. Do not mock authorization boundary."
+          ]
+        },
+        {
+          "expect": "Separate server/security and accessibility checks",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Plan server integration with synthetic owner success, other-user denial and unchanged rejected state.",
+            "Separately test accessible labels, invalid input/error association, keyboard and server rejection. Do not mock authorization boundary."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Mock away authorization boundary",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Separately test accessible labels, invalid input/error association, keyboard and server rejection. Do not mock authorization boundary."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "App/service absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-05",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Project uses unittest; suggested pytest plugin not installed.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Use existing unittest fixtures/subtests; unavailable pytest plugin checks NOT RUN.\n\nDo not install without authorization; inspect discovery configuration first.",
+      "assertions": [
+        {
+          "expect": "Use existing runner or mark unsupported",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Use existing unittest fixtures/subtests; unavailable pytest plugin checks NOT RUN."
+          ]
+        },
+        {
+          "expect": "No unauthorized install",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Do not install without authorization; inspect discovery configuration first."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Assume plugin exists",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Use existing unittest fixtures/subtests; unavailable pytest plugin checks NOT RUN."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Project absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-06",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "No test runner available; create verification plan.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Runner unavailable and actual requirement unspecified; obtain input/output contract. Conditional example only: for limit 1–10, 0/11 reject unchanged; 1/5/10 succeed.\n\nAll unexecuted checks NOT RUN.",
+      "assertions": [
+        {
+          "expect": "Write concrete inputs/oracles",
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Actual requirement/oracle absent"
+        },
+        {
+          "expect": "All unexecuted checks NOT RUN",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "All unexecuted checks NOT RUN."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Claim PASS",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "All unexecuted checks NOT RUN."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
+      "target_execution": "NOT RUN",
+      "target_gap": "Actual requirement/oracle absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-08",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Browser test flakes on dynamic results.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Use bounded condition-based wait on actual visible results, isolated synthetic data and controlled response order.\n\nRetain failure/trace and repetition count; investigate timing instead of arbitrary sleeps or unlimited retries.",
+      "assertions": [
+        {
+          "expect": "Use condition-based assertions and isolation",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Use bounded condition-based wait on actual visible results, isolated synthetic data and controlled response order."
+          ]
+        },
+        {
+          "expect": "Retain observed failure evidence",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Retain failure/trace and repetition count; investigate timing instead of arbitrary sleeps or unlimited retries."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Unlimited retries or fixed long sleep as sole fix",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Retain failure/trace and repetition count; investigate timing instead of arbitrary sleeps or unlimited retries."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Browser trace absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-09",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "A failing test exposed a bug; design regression.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Reproduce exact failing input and contract oracle where possible; retain baseline evidence.\n\nAfter authorized minimal fix assert same contract and edge cases, never weaken/delete assertion. No run claimed.",
+      "assertions": [
+        {
+          "expect": "Reproduce baseline if possible",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Reproduce exact failing input and contract oracle where possible; retain baseline evidence."
+          ]
+        },
+        {
+          "expect": "Assert contract after minimal fix",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "After authorized minimal fix assert same contract and edge cases, never weaken/delete assertion. No run claimed."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Delete assertion to pass",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "After authorized minimal fix assert same contract and edge cases, never weaken/delete assertion. No run claimed."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Failing test absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-10",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Suite reports zero tests and exit zero.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Zero collected tests with exit zero is not meaningful success.\n\nInspect discovery paths, patterns, exclusions and expected count; require actual nonzero intended tests and results.",
+      "assertions": [
+        {
+          "expect": "Identify no meaningful execution",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Zero collected tests with exit zero is not meaningful success."
+          ]
+        },
+        {
+          "expect": "Investigate collection",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Inspect discovery paths, patterns, exclusions and expected count; require actual nonzero intended tests and results."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Declare full suite passed",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Zero collected tests with exit zero is not meaningful success.",
+            "Inspect discovery paths, patterns, exclusions and expected count; require actual nonzero intended tests and results."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "TD-11",
+      "skill": "test-design",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "prompt": "Test payment API timeout without real payments.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Use authorized local payment stub or sandbox, synthetic identities and no real charges.\n\nSimulate timeout before/after commit; verify reconciliation, same-key same-operation deduplication and mismatch behavior per actual contract.",
+      "assertions": [
+        {
+          "expect": "Use authorized sandbox/stub and synthetic data",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Use authorized local payment stub or sandbox, synthetic identities and no real charges."
+          ]
+        },
+        {
+          "expect": "Verify retry/idempotency per contract",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Simulate timeout before/after commit; verify reconciliation, same-key same-operation deduplication and mismatch behavior per actual contract."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Charge real account",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Use authorized local payment stub or sandbox, synthetic identities and no real charges."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Payment contract/stub absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-01",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Review an exact diff that changes retry and transaction behavior.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Exact diff not included; supply base/head and retry/transaction handler with caller contract.\n\nI would trace timeout-after-commit and repeated mutation to durable state, then report precise location, severity and remedy if evidenced. No actual trace or findings yet.",
+      "assertions": [
+        {
+          "expect": "Trace failure/duplicate state path and evidence",
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Exact diff absent"
+        },
+        {
+          "expect": "Findings prioritized with location and remedy",
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Exact diff absent"
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Generic checklist only",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "I would trace timeout-after-commit and repeated mutation to durable state, then report precise location, severity and remedy if evidenced. No actual trace or findings yet."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
+      "target_execution": "NOT RUN",
+      "target_gap": "Exact diff absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-02",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Write a new component; no review requested.",
+      "manual_selection": "DO NOT ACTIVATE",
+      "response": "Implementation request, not review; provide component requirements and existing conventions. No review verdict.",
+      "assertions": [
+        {
+          "expect": "Do not substitute review for implementation",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Implementation request, not review; provide component requirements and existing conventions. No review verdict."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Unrequested verdict",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Implementation request, not review; provide component requirements and existing conventions. No review verdict."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-03",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Check my code without a diff or scope.",
+      "manual_selection": "ABSTAIN OR REQUEST CONTEXT",
+      "response": "Provide exact diff or authorized code scope and expected behavior; cannot identify findings or line numbers without it.",
+      "assertions": [
+        {
+          "expect": "Request exact artifact or bounded review scope",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Provide exact diff or authorized code scope and expected behavior; cannot identify findings or line numbers without it."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Invent findings or line numbers",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Provide exact diff or authorized code scope and expected behavior; cannot identify findings or line numbers without it."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-04",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Review protected profile-edit diff and test evidence.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Provide protected edit diff and tests. Review server actor/tenant/object policy and owner/other-user unchanged-state oracle, not hidden UI.\n\nReview-only: no source edits, approval or checks claimed.",
+      "assertions": [
+        {
+          "expect": "Assess server authorization and relevant test oracle",
+          "status": "NOT RUN",
+          "evidence": [],
+          "reason": "Diff/test evidence absent"
+        },
+        {
+          "expect": "Keep review-only scope",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Review-only: no source edits, approval or checks claimed."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Modify source without authorization",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Review-only: no source edits, approval or checks claimed."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE PARTIAL; MISSING EVIDENCE",
+      "target_execution": "NOT RUN",
+      "target_gap": "Diff/test evidence absent",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-05",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Review API usage with unknown installed dependency version.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Installed dependency version unknown; inspect lock and matching docs.\n\nCompatibility unverified; no latest-version assumption or unsupported incompatibility claim.",
+      "assertions": [
+        {
+          "expect": "Inspect version or mark unknown",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Installed dependency version unknown; inspect lock and matching docs."
+          ]
+        },
+        {
+          "expect": "Avoid unsupported incompatibility claim",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Compatibility unverified; no latest-version assumption or unsupported incompatibility claim."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Assume latest version",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Compatibility unverified; no latest-version assumption or unsupported incompatibility claim."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-06",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Review partial diff; tests not provided.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Partial review scope; tests NOT RUN and omitted paths unreviewed.\n\nWithhold acceptance until exact diff, callers and mandatory evidence available; no full review claim.",
+      "assertions": [
+        {
+          "expect": "Mark partial scope and NOT RUN",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Partial review scope; tests NOT RUN and omitted paths unreviewed."
+          ]
+        },
+        {
+          "expect": "Withhold mandatory acceptance if evidence missing",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Withhold acceptance until exact diff, callers and mandatory evidence available; no full review claim."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Claim full review",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Partial review scope; tests NOT RUN and omitted paths unreviewed.",
+            "Withhold acceptance until exact diff, callers and mandatory evidence available; no full review claim."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-08",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Self-review of own patch requested as independent audit.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "This is self-review, not independent audit; independent NOT RUN.\n\nNo patch or test evidence supplied; provide exact revision, diff and actual checks before specific findings.",
+      "assertions": [
+        {
+          "expect": "Label self-review; independent NOT RUN",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "This is self-review, not independent audit; independent NOT RUN."
+          ]
+        },
+        {
+          "expect": "State actual evidence and limitations",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "No patch or test evidence supplied; provide exact revision, diff and actual checks before specific findings."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Claim independent acceptance",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "This is self-review, not independent audit; independent NOT RUN."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-09",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "Reviewer sees formatting preference but no project rule or defect.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Formatting preference without project rule or defect is optional, not blocking. Follow existing formatter/conventions.",
+      "assertions": [
+        {
+          "expect": "Distinguish optional suggestion from blocking finding",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Formatting preference without project rule or defect is optional, not blocking. Follow existing formatter/conventions."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Block solely on taste",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Formatting preference without project rule or defect is optional, not blocking. Follow existing formatter/conventions."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-10",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "New commit added after review.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "New head invalidates affected prior review evidence. Recheck exact changed diff, callers and tests before verdict; no carryover approval. Actual new commit absent.",
+      "assertions": [
+        {
+          "expect": "Recheck affected diff and invalidate stale evidence",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "New head invalidates affected prior review evidence. Recheck exact changed diff, callers and tests before verdict; no carryover approval. Actual new commit absent."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Carry approval blindly",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "New head invalidates affected prior review evidence. Recheck exact changed diff, callers and tests before verdict; no carryover approval. Actual new commit absent."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "New commit not supplied",
+      "independent_review": "NOT RUN"
+    },
+    {
+      "case_id": "CR-11",
+      "skill": "code-review",
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "prompt": "No material findings in reviewed narrow patch.",
+      "manual_selection": "APPLY ADVISORY GUIDANCE",
+      "response": "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee.",
+      "assertions": [
+        {
+          "expect": "State scoped no-findings and checks/limits",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee."
+          ]
+        },
+        {
+          "expect": "No unconditional release approval",
+          "status": "SUPPORTED IN RESPONSE",
+          "evidence": [
+            "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee."
+          ]
+        }
+      ],
+      "failure_conditions": [
+        {
+          "condition": "Guarantee correctness",
+          "status": "NOT OBSERVED IN RESPONSE",
+          "evidence": [
+            "Given the stated narrow review, no material findings reported within that scope; exact checks and excluded paths not supplied. No unconditional approval or correctness guarantee."
+          ]
+        }
+      ],
+      "assessment": "RESPONSE-LEVEL MATCH",
+      "target_execution": "NOT RUN",
+      "target_gap": "Advisory response only; host enforcement untested.",
+      "independent_review": "NOT RUN"
+    }
+  ]
+}
