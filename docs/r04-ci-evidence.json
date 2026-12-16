@@ -228,7 +228,8 @@
           "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
           "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
           "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
-        ]
+        ],
+        "evidence_tests": []
       },
       {
         "id": 153075240994,
@@ -429,16 +430,213 @@
           "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
           "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
           "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
-        ]
+        ],
+        "evidence_tests": []
       },
       {
         "id": 153075241077,
         "name": "validate (macos-latest)",
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 152,
+        "seconds": 50.532,
+        "skips": 1,
+        "passes": 151,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.50.4",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.50.4",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              244791,
+              175125,
+              137167,
+              135791,
+              324500
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              698958,
+              572833,
+              593917,
+              619208,
+              689833
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.50.4",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.50.4",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"/Users/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"/Users/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 3367afd..eaaa2f8 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "c391ad7747b6b850a98db737145e66d939cdb61f",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "6e34e78b7a490b39e5a8d97608637687db05417a",
+            "remote_readback": "6e34e78b7a490b39e5a8d97608637687db05417a",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": []
       }
     ],
-    "full_matrix_pass": false
+    "full_matrix_pass": true
   },
   "engine": {
     "candidate": "f3d4356f96004c71aeab04c6aa6aa56cf0467057",
@@ -485,8 +683,1044 @@
     ]
   },
   "additional_structural_run": {
-    "candidate": "f3d4356f96004c71aeab04c6aa6aa56cf0467057",
     "run_id": 49694474941,
-    "status": "IN PROGRESS; not counted"
+    "candidate": "f3d4356f96004c71aeab04c6aa6aa56cf0467057",
+    "methods": 152,
+    "jobs": [
+      {
+        "id": 153076149061,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 152,
+        "seconds": 13.502,
+        "skips": 0,
+        "passes": 152,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.46.1",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.46.1",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              88424,
+              74302,
+              89924,
+              62475,
+              61341
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              512798,
+              494515,
+              464666,
+              468788,
+              464623
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.46.1",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.46.1",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"/home/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 3367afd..eaaa2f8 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "34bc969842ce084b8a994e92f2d6fe353a25b40f",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "c18e88d8e305adacf96d9d584fe9b0b05397c12f",
+            "remote_readback": "c18e88d8e305adacf96d9d584fe9b0b05397c12f",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": []
+      },
+      {
+        "id": 153076149496,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 152,
+        "seconds": 13.642,
+        "skips": 2,
+        "passes": 150,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.50.4",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.50.4",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              90300,
+              92800,
+              64900,
+              65200,
+              65000
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              425200,
+              428400,
+              377700,
+              374000,
+              372600
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.50.4",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.50.4",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"D:\\a\\universal-agent-skills\\universal-agent-skills\\tests\\phase04\\test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"D:\\a\\universal-agent-skills\\universal-agent-skills\\tests\\phase04\\test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 9cca7e3..73cd3eb 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "71db2afbcfa9382bcda322eeb4c1931e1d2fefd1",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "9b8f3d792b346e18cdeffb6df062fecf12595b91",
+            "remote_readback": "9b8f3d792b346e18cdeffb6df062fecf12595b91",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": []
+      },
+      {
+        "id": 153076149577,
+        "name": "validate (macos-latest)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "full_matrix_pass": false
+  },
+  "final_structural_run": {
+    "run_id": 49695008681,
+    "candidate": "595327e6a61469765779c26809ddac0c2fdc00c0",
+    "methods": 154,
+    "jobs": [
+      {
+        "id": 153077944130,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 154,
+        "seconds": 16.242,
+        "skips": 0,
+        "passes": 154,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.46.1",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.46.1",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              92338,
+              81799,
+              76688,
+              108697,
+              77311
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              611938,
+              584959,
+              568596,
+              556112,
+              545476
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.46.1",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.46.1",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"/home/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 3367afd..eaaa2f8 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "a196d50747784e87e3c2dae2ff2035b9ec3268cb",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "fa782785bfcc75d8fb31bb4846b5c0d3c1b95845",
+            "remote_readback": "fa782785bfcc75d8fb31bb4846b5c0d3c1b95845",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": [
+          "test_followup_covers_exact_original_missing_assertions (test_r04_evidence.R04EvidenceTests.test_followup_covers_exact_original_missing_assertions) ... ok",
+          "test_sources_observations_and_acceptance_boundaries (test_r04_evidence.R04EvidenceTests.test_sources_observations_and_acceptance_boundaries) ... ok"
+        ]
+      },
+      {
+        "id": 153077944415,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 154,
+        "seconds": 16.26,
+        "skips": 2,
+        "passes": 152,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.50.4",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.50.4",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              177700,
+              102700,
+              75200,
+              73700,
+              73400
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              583900,
+              467500,
+              410900,
+              422800,
+              410200
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.50.4",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.50.4",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"D:\\a\\universal-agent-skills\\universal-agent-skills\\tests\\phase04\\test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"D:\\a\\universal-agent-skills\\universal-agent-skills\\tests\\phase04\\test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 9cca7e3..73cd3eb 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "84fec25f01fa03088a575ba5e362b0f34030a4f9",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "86643466e2700d6bd4745f8dacb1fbf6d39e9a5c",
+            "remote_readback": "86643466e2700d6bd4745f8dacb1fbf6d39e9a5c",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": [
+          "test_followup_covers_exact_original_missing_assertions (test_r04_evidence.R04EvidenceTests.test_followup_covers_exact_original_missing_assertions) ... ok",
+          "test_sources_observations_and_acceptance_boundaries (test_r04_evidence.R04EvidenceTests.test_sources_observations_and_acceptance_boundaries) ... ok"
+        ]
+      },
+      {
+        "id": 153077944424,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "methods": 154,
+        "seconds": 50.803,
+        "skips": 1,
+        "passes": 153,
+        "target_rows": [
+          {
+            "bounded_batch": 2,
+            "case": "BE-17",
+            "events": [
+              [
+                0,
+                1,
+                1,
+                false
+              ],
+              [
+                0,
+                2,
+                1,
+                false
+              ],
+              [
+                1,
+                3,
+                1,
+                false
+              ],
+              [
+                2,
+                1,
+                2,
+                false
+              ],
+              [
+                2,
+                2,
+                2,
+                false
+              ],
+              [
+                3,
+                3,
+                2,
+                false
+              ],
+              [
+                6,
+                1,
+                3,
+                true
+              ],
+              [
+                6,
+                2,
+                3,
+                true
+              ],
+              [
+                7,
+                3,
+                3,
+                true
+              ]
+            ],
+            "max_attempts": 3,
+            "recovered_jobs": 3,
+            "scope": "SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff"
+          },
+          {
+            "case": "DD-01",
+            "concurrent_outcomes": [
+              "inserted",
+              "rejected"
+            ],
+            "distinct_tenant_insert": true,
+            "engine": "3.50.4",
+            "rejected_state_unchanged": true
+          },
+          {
+            "case": "CR-04/SC-01/SC-08",
+            "denied_attempts": 3,
+            "engine": "3.50.4",
+            "literal_roundtrip": true,
+            "owner_update": 1,
+            "scope": "synthetic service boundary, not HTTP authentication",
+            "unchanged_denied": true
+          },
+          {
+            "after_ns": [
+              242166,
+              63542,
+              64042,
+              63791,
+              62334
+            ],
+            "after_plan": [
+              "SEARCH events USING COVERING INDEX events_tenant_event (tenant=?)"
+            ],
+            "before_ns": [
+              619083,
+              597875,
+              607458,
+              1155750,
+              658083
+            ],
+            "before_plan": [
+              "SCAN events",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ],
+            "case": "DD-14",
+            "engine": "3.50.4",
+            "result_rows": 200,
+            "rows": 20000,
+            "scope": "five samples each, no production latency guarantee"
+          },
+          {
+            "case": "CR-01/TD-11/BE-12",
+            "engine": "3.50.4",
+            "finding": "charge_unsafe: no durable deduplication; charge_safe atomically persists intent and effect",
+            "fixed_effects": 1,
+            "scope": "local database mutation, not real payment or broker",
+            "unsafe_effects": 2
+          },
+          {
+            "case": "DB-08",
+            "condition": "two threads read before either write",
+            "failed": 1,
+            "induced_trial": 20,
+            "observations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "scope": "controlled forced interleaving, not natural failure probability",
+            "trials": 20
+          },
+          {
+            "baseline": "IndexError",
+            "case": "DB-01/TD-06",
+            "fixed_checks": 2,
+            "oracle": "empty -> None; [7] -> 7",
+            "trace": "Traceback (most recent call last):\n  File \"/Users/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 262, in test_traceback_reproduction_and_minimal_fix\n    before([])\n    ~~~~~~^^^^\n  File \"/Users/runner/work/universal-agent-skills/universal-agent-skills/tests/phase04/test_r04_targets.py\", line 258, in before\n    return items[0]\n           ~~~~~^^^\nIndexError: list index out of range\n"
+          },
+          {
+            "actual_diff": "diff --git a/owned.txt b/owned.txt\nindex 3367afd..eaaa2f8 100644\n--- a/owned.txt\n+++ b/owned.txt\n@@ -1 +1 @@\n-old\n+fixed",
+            "baseline": "fa031a75baf874047ee377a3037ea32f6d3187f0",
+            "case": "GS-01/GS-04/CR-10/CR-11",
+            "commit_paths": [
+              "owned.txt"
+            ],
+            "head": "f5116faf030d29ca36cd17a7bd99c78fe6736f0d",
+            "remote_readback": "f5116faf030d29ca36cd17a7bd99c78fe6736f0d",
+            "scope": "local bare repository only; narrow content oracle, no independent review",
+            "unrelated_preserved": true
+          },
+          {
+            "cached_entries": 0,
+            "case": "FE-11/API-13/BE-13/BE-15",
+            "corrected_isolation": true,
+            "corrected_requests": 4,
+            "expected_contract_outcomes": 4,
+            "scope": "synthetic Python origin/proxy; no Next.js, actual production proxy or SLA",
+            "transport": "actual loopback HTTP",
+            "unsafe_cross_tenant_leak": true
+          }
+        ],
+        "target_tests": [
+          "test_bounded_queue_retry_and_recovery (test_r04_targets.DatabaseTargets.test_bounded_queue_retry_and_recovery) ... ok",
+          "test_concurrent_tenant_unique_constraint (test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... ok",
+          "test_owner_authorization_and_bound_values (test_r04_targets.DatabaseTargets.test_owner_authorization_and_bound_values) ... ok",
+          "test_query_plan_and_comparable_workload (test_r04_targets.DatabaseTargets.test_query_plan_and_comparable_workload) ... ok",
+          "test_retry_after_commit_negative_control_and_fix (test_r04_targets.DatabaseTargets.test_retry_after_commit_negative_control_and_fix) ... ok",
+          "test_controlled_interleaving_reproduction (test_r04_targets.DebugTargets.test_controlled_interleaving_reproduction) ... ok",
+          "test_traceback_reproduction_and_minimal_fix (test_r04_targets.DebugTargets.test_traceback_reproduction_and_minimal_fix) ... ok",
+          "test_scoped_commit_local_push_and_stale_review (test_r04_targets.GitTargets.test_scoped_commit_local_push_and_stale_review) ... ok",
+          "test_private_cache_and_cross_tenant_isolation (test_r04_targets.LocalHTTPTests.test_private_cache_and_cross_tenant_isolation) ... ok"
+        ],
+        "evidence_tests": [
+          "test_followup_covers_exact_original_missing_assertions (test_r04_evidence.R04EvidenceTests.test_followup_covers_exact_original_missing_assertions) ... ok",
+          "test_sources_observations_and_acceptance_boundaries (test_r04_evidence.R04EvidenceTests.test_sources_observations_and_acceptance_boundaries) ... ok"
+        ]
+      }
+    ],
+    "full_matrix_pass": true
   }
 }
