@@ -17,3 +17,5 @@ Decisions selected for Phase 03 design only. No dependencies installed and no pu
 - [0010-phase07-defer-workflow-engine](0010-phase07-defer-workflow-engine.md) — advisory graph regression checks; FR-020 remains deferred.
 
 - [0011-phase08-native-manual-lifecycle](0011-phase08-native-manual-lifecycle.md) — compatibility evidence and reversible manual lifecycle; FR-021/022 deferred.
+
+- [0012-manual-first-qualification](0012-manual-first-qualification.md) — manual-content release scope; optional native certification; independent acceptance preserved.
