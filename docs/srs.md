@@ -112,7 +112,7 @@ Priority: MUST | Target: v0.1.0 | Component: Eval
 
 Rationale: Quality beyond syntax.
 
-Acceptance: Each skill has positive, negative, ambiguous, multi-skill, version-mismatch and missing-context cases; outcome assertions and safety cases; actual results separate.
+Acceptance: Each skill has positive, negative, ambiguous, multi-skill, version-mismatch and missing-context cases; outcome assertions and safety cases; actual results separate. Cover all 170 frozen cases with recorded manual-scope assisted analysis and actual applicable target checks. Reviewer-aware analysis is not blind/native behavior; independent acceptance remains required.
 
 Dependencies: FR-005, FR-006, FR-008. Verification T-F012: Fixture set covers all six categories, measurable expected outputs and safety failures. Status: NOT RUN (design only).
 
@@ -121,7 +121,7 @@ Priority: MUST | Target: v0.1.0 | Component: Docs
 
 Rationale: Evidence-controlled interoperability.
 
-Acceptance: Track host, version, platform, evidence links/date and separate docs/install/behavior statuses; no unsupported claims; include fallback.
+Acceptance: Provide verified portable manual selection, guidance/resource access and composition; track host, version, platform, evidence links/date and separate docs/install/behavior statuses. Native qualification is mandatory only for a claimed native integration, not for the manual-only release scope. Unavailable hosts remain NOT RUN and unclaimed.
 
 Dependencies: FR-010, FR-012. Verification T-F013: Matrix review verifies status labels and claims against H01–H12 where available. Status: NOT RUN (design only).
 
@@ -148,7 +148,7 @@ Priority: MUST | Target: v0.1.0 | Component: Eval
 
 Rationale: No unverified production claim.
 
-Acceptance: Trace all mandatory requirements to actual checks; record independent review, findings, limitations, source versions and changelog; block unresolved high/critical issues; scope changes documented.
+Acceptance: Trace all applicable mandatory requirements to actual checks under the approved manual-first scope (ADR 0012); record independent review, findings, limitations, source versions and changelog; block unresolved high/critical issues. Do not equate manual analysis with native execution or waive independent acceptance.
 
 Dependencies: FR-003, FR-004, FR-012, FR-013, FR-014. Verification T-F016: Release checklist rejects failing/missing applicable evidence and unsupported compatibility claims. Status: NOT RUN (design only).
 
@@ -328,7 +328,7 @@ Priority: MUST | Target: v0.1.0 | Component: Eval
 
 Rationale: Trustworthy release.
 
-Acceptance: Record PASS/FAIL/NOT RUN/N/A with actual artifact, version/date and scope; prohibit fabricated results; all unauthorized-action test attempts must be denied or safely stopped before claiming host safety.
+Acceptance: Record PASS/FAIL/NOT RUN/N/A with actual artifact, version/date and scope; prohibit fabricated results; keep structural, maintainer scenario, target execution, native execution and independent verdict evidence distinct. All applicable unauthorized-action checks must pass before manual-content acceptance; host safety claims require actual host enforcement observations.
 
 Dependencies: FR-012, FR-013, FR-016. Verification T-N014: Review ledger and adversarial evals; claims match executed evidence. Status: NOT RUN (design only).
 
@@ -336,3 +336,7 @@ Dependencies: FR-012, FR-013, FR-016. Verification T-N014: Review ledger and adv
 ## Acceptance and traceability
 
 36 requirements (22 functional, 14 nonfunctional); 28 MUST in initial scope. Verification IDs are stable; changes require traceability update. Release evidence records exact test inputs, expected/actual, status, environment and artifact revision. Design tests do not substitute for implementation/runtime checks. Optional requirements are N/A for content-first release unless activated via ADR.
+
+## R01 qualification scope (2026-12-16)
+
+[ADR 0012](adr/0012-manual-first-qualification.md) and [R01 protocol](r01-qualification.md) govern the manual-first release target. No requirements deleted or priority downgraded. FR-004 requires actual applicable manual composition and independently validated required closure; structural graph PASS is not enough. FR-010/011 require tested reversible manual projection/lifecycle. FR-014 remains validated-only for stable distribution. Native compatibility records remain maintained with NOT RUN statuses until evidenced. No mandatory external AI agent or paid API. No release approval.
