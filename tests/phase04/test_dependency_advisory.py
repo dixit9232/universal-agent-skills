@@ -38,7 +38,7 @@ class DependencyAdvisoryTests(unittest.TestCase):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 advisory_ids(rows)
 
-    @patch("tools.dependency_advisory.urlopen")
+    @patch("tools.dependency_advisory.build_opener")
     def test_import_and_parsing_do_not_use_network(self, network):
         read_pins("x==1.2")
         osv_results({"results": [{}]}, 1)
