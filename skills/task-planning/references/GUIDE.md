@@ -4,7 +4,7 @@ Use an outcome-first plan rather than a technology-first checklist. S43 supports
 
 | Decision | Minimum evidence | Action |
 |---|---|---|
-| Small isolated change | Existing behavior and one acceptance criterion | One reversible patch and focused check, no heavyweight plan |
+| Small isolated change | Existing behavior and one acceptance criterion | Propose one reversible patch and focused check; do not execute under planning-only authority |
 | Multi-layer feature | Interface/data contract, UX and failure paths | Slice a usable outcome across necessary layers; identify dependency order |
 | Unknown project | No verified manifests/revision | Inspect authorized context or produce bounded assumptions; no fictitious paths |
 | Migration | State/compatibility, owner and restore mechanism | Separate rehearsal, approval, backup, change, verification and rollback |
