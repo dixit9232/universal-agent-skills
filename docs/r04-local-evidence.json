@@ -1,0 +1,93 @@
+{
+  "schema_version": "0.1.0",
+  "date": "2026-12-16",
+  "environment": {
+    "python": "3.13.5",
+    "node": "v22.16.0",
+    "chromium": "144.0.7559.96",
+    "playwright": "1.57.0",
+    "pyjwt": "2.13.0",
+    "scope": "Disposable Linux container; preinstalled libraries; no new installs, no production data or external requests. Browser offline context, synthetic HTML."
+  },
+  "runs": [
+    {
+      "command": "python tests/r04/optional_targets.py",
+      "blob": "c0247c2f4ebdfc1981e47cf9d7584d0d3855dcfd",
+      "sha256": "f93ec216881884f5f62e364d20d4600858a486041937b31665470c20347ac822",
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "SC-05",
+          "library": "PyJWT",
+          "version": "2.13.0",
+          "valid_accepted": 1,
+          "invalid_rejected": 6,
+          "scope": "installed library, synthetic keys only; no original auth project"
+        },
+        {
+          "case": "FA-11/FA-09/SC-09",
+          "chromium": "144.0.7559.96",
+          "playwright": "1.57.0",
+          "viewport": [
+            320,
+            480
+          ],
+          "before": {
+            "width": 20,
+            "height": 20,
+            "contrast": 3.5448862152994005,
+            "focused": true,
+            "center_visible": false
+          },
+          "after": {
+            "width": 24,
+            "height": 24,
+            "contrast": 7.455177810447525,
+            "focused": true,
+            "center_visible": true
+          },
+          "label_association": true,
+          "literal_markup_rendered": true,
+          "scope": "actual synthetic DOM/CSS only; no React, Next.js, screen reader or full WCAG claim"
+        }
+      ]
+    },
+    {
+      "command": "node tests/r04/node_target.cjs",
+      "blob": "570c66b1ebe96b1be78eb1d8c17f73769e4124f2",
+      "exit_code": 0,
+      "observations": [
+        {
+          "case": "BE-08",
+          "node": "v22.16.0",
+          "work_ms": 100,
+          "actual_http": true,
+          "samples": {
+            "blocking": {
+              "max_timer_gap_ms": 111.92523299999999,
+              "samples": 9
+            },
+            "worker": {
+              "max_timer_gap_ms": 46.31885399999999,
+              "samples": 46
+            }
+          },
+          "scope": "single bounded synthetic request per mode, timer-gap observations only; no throughput claim"
+        }
+      ]
+    }
+  ],
+  "initial_harness_findings": [
+    {
+      "issue": "Initial SHA384 negative control emitted short-key warning.",
+      "fix": "Use random 64-byte synthetic verification key; rerun valid and six invalid token checks.",
+      "status": "CORRECTED; FINAL RUN EXIT 0"
+    },
+    {
+      "issue": "Initial browser file navigation blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR).",
+      "fix": "Use page.set_content for synthetic HTML in offline context; no browser policy changes.",
+      "status": "CORRECTED; FINAL RUN EXIT 0"
+    }
+  ],
+  "limitations": "Commands executed on byte-identical local copies; Git blob readback matched both committed source files. No original application, actual host execution, independent review, full accessibility, or production performance result."
+}
