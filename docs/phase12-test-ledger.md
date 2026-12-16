@@ -10,19 +10,27 @@ Date: 2026-12-15. Historical results below attach to exact commits, never cumula
 | Phase 10 | 8428fe4 | 49523849964 | 394 passed, 2 expected skips |
 | Phase 11 | 9099f0d | 49525294968 | 394 passed, 2 expected skips |
 | Recovery and reference | 40d764b | 49557754883 | Recovery PASS 227 files, restored 132 tests; upstream PASS 12/12 |
-| Phase 04 exact macOS retry | 8c70e91 | 49507442702 | Retry requested; exact macOS pending at checkpoint |
-| Final stabilization | pending | pending | 134 structural methods expected; projection, recovery and benchmark repeat pending |
+| Phase 04 exact macOS retry | 8c70e91 | 49507442702 | 124 passes, 2 expected skips, zero failures |
+| Corrected recovery candidate structural | 40d764b | 49557754909 | 394 passes, 2 expected skips, zero failures |
+| Final stabilization structural | 2ebcc29 | 49558744785 | 400 passes, 2 expected skips, zero failures; both isolation regressions passed on all runners |
+| Final stabilization extended | 2ebcc29 | 49558744850 | 232 files restored, 134 tests passed; upstream 12/12; benchmark recorded below |
 
 [Recovery manifest](phase12-recovery-manifest.json) is the original actual drill result. See [project state](project-state.md) for additional historical milestones and [Phase 09 qualification](phase09-qualification.md) for dated dependency evidence (12/12 public advisory queries; 36 exact wheel observations and 16 hashes).
 
 | Mandatory remaining gate | State |
 |---|---|
 | Independent G03–G09 and specialist secure-coding reviews | NOT RUN/HOLD |
-| Actual native behavioral evidence | 0/170 cases; 0/483 sessions |
+| Manual assisted scenario evidence | 0/170 cases; actual applicable target checks NOT RUN |
+| Actual native behavioral evidence (optional integration) | 0/170 cases; 0/483 sessions; no host claims |
 | Mandatory dependency closure | 0/7 validated |
-| Native host compatibility, target application/browser/AT/API/DB/backend/Flutter | NOT RUN |
+| Applicable target application/browser/AT/API/DB/backend/Flutter | NOT RUN |
+| Native host compatibility (only for claimed integration) | NOT RUN |
 | Native compiled notices, source rights and independent authenticity | HOLD |
 | Context efficiency and native performance | NOT RUN |
 | Approved release scope, archive, final G10 and publication | NO-GO |
 
 No model credentials or host runtime available in this chat environment; no actual agent runs, review sign-off, release or deployment. No gate waiver. See [continuity](phase12-continuity.md) and [release checklist](release-checklist.md).
+
+## Reconciled on 2026-12-16 (exact logs)
+
+Final candidate 2ebcc29e98a0478afcc53b3e331a45e54b8ef100, run 49558744785: Ubuntu job 152592311838 134 PASS/17.389s; Windows 152592312255 133 PASS/1 expected skip/20.801s; macOS 152592312489 133 PASS/1 expected skip/8.832s. Extended run 49558744850: reference job 152592312570 12/12 PASS against pinned upstream; recovery job 152592312608 restored 232 files/1,478,709 bytes, 134 PASS/11.733s; see [final recovery manifest](phase12-final-recovery-manifest.json). Benchmark job 152592311953 Linux x86_64, Python 3.13.18, four logical CPUs. Actual 12 skills samples seconds [1.924392,1.861443,1.861334,1.859128,1.864399], median 1.861443, nearest-rank p95 1.924392. Synthetic 100 samples [2.863231,2.874815,2.87716,2.885503,2.853043], median 2.874815, p95 2.885503 (target <=5 met). Synthetic 1000 samples [28.013413,28.22817,27.959387], median 28.013413, p95 28.22817. Limited in-process calibration, not peak RSS, cold/warm characterization, agent latency or context benchmark. Native plan preserved under [R01 scope](r01-qualification.md).
