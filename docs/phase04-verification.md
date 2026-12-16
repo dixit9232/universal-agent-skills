@@ -61,3 +61,7 @@ Report and project-state are documentation-only checkpoint changes; CI evidence 
 ## Follow-up during Phase 05 (2026-12-15)
 
 Exact Phase 04 macOS job 152413148325 was canceled when the Phase 05 candidate was pushed. Do not mark that job passed. New candidate 8d8e84c64fc1cf7147bb2c405b90f15fa51431bf uses unchanged foundation code/tests and passed macOS 41/42 with one expected skip, plus actual draft validation; see [Phase 05 report](phase05-verification.md). G04 formal independent acceptance remains HOLD.
+
+## Historical exact retry reconciliation (2026-12-16)
+
+Run 49507442702 against 8c70e9157c8ca7f0684f55df29c51273cb0371ca: macOS job 152587949022 41 PASS/1 expected skip (6.280s), Windows 152587951891 41 PASS/1 expected skip (5.807s), Ubuntu 152588033289 42 PASS (3.965s). All three SUCCESS; 124 passes, two expected skips, zero failures out of 126 scheduled. Exact historical structural gap closed; G04 independent acceptance still HOLD.
