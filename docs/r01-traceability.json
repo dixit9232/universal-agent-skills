@@ -1,0 +1,367 @@
+{
+  "schema_version": "0.1.0",
+  "as_of": "2026-12-16",
+  "scope": "Manual-first maintainer evidence overlay; original design matrix retained; no formal acceptance.",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F001",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Format and identity; validated release scope still empty.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-002",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F002",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Deterministic registry and duplicates; independent review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-003",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F003",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Strict structural/adversarial validator suite.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-004",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F004",
+      "status": "HOLD",
+      "evidence": "project-state.md",
+      "limitation": "Seven edges present; 0/7 independently validated; manual composition tests needed.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-005",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F005",
+      "status": "HOLD",
+      "evidence": "phase09-behavior-readiness.md",
+      "limitation": "Activation/exclusions drafted; actual assisted case analyses pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-006",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F006",
+      "status": "HOLD",
+      "evidence": "phase09-behavior-readiness.md",
+      "limitation": "Prerequisites drafted; missing-context/version cases pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-007",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F007",
+      "status": "HOLD",
+      "evidence": "phase06-verification.md",
+      "limitation": "Explicit-ID diagnostics tested; manual composition outcomes pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-008",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F008",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md",
+      "limitation": "Policy and permission boundaries inspected; applicable security outcomes pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-009",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F009",
+      "status": "HOLD",
+      "evidence": "phase07-verification.md",
+      "limitation": "Advisory graph checked; manual workflow walkthroughs pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-010",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F010",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-continuity.md",
+      "limitation": "Projection links and isolation verified; actual manual use/lifecycle scope pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-011",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F011",
+      "status": "SCOPED PASS",
+      "evidence": "phase08-lifecycle.md",
+      "limitation": "Simulated lifecycle tests; independent review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-012",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F012",
+      "status": "HOLD",
+      "evidence": "r01-qualification.md",
+      "limitation": "170 assisted cases and actual applicable target checks pending; native runs optional.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-013",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F013",
+      "status": "HOLD",
+      "evidence": "phase08-compatibility.md",
+      "limitation": "Nine documentary records; manual fallback qualification pending; native claims none.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-014",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F014",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md",
+      "limitation": "Provenance consistency checked; rights and independent lifecycle evidence pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-015",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F015",
+      "status": "SCOPED PASS",
+      "evidence": "phase10-verification.md",
+      "limitation": "Documentation/clean checkout structural checks; full scope review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-016",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-F016",
+      "status": "HOLD",
+      "evidence": "release-checklist.md",
+      "limitation": "No independent GO, no eligible scope.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-017",
+      "priority": "SHOULD",
+      "target": "v0.1.0",
+      "verification_id": "T-F017",
+      "status": "SCOPED PASS",
+      "evidence": "phase04-verification.md",
+      "limitation": "Local CLI validation/generation checks.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "FR-018",
+      "priority": "MAY",
+      "target": "future",
+      "verification_id": "T-F018",
+      "status": "DEFERRED",
+      "evidence": "roadmap.md",
+      "limitation": "Future optional scope; not a passed test.",
+      "formal_acceptance": "DEFERRED"
+    },
+    {
+      "id": "FR-019",
+      "priority": "MAY",
+      "target": "future",
+      "verification_id": "T-F019",
+      "status": "DEFERRED",
+      "evidence": "roadmap.md",
+      "limitation": "Future optional scope; not a passed test.",
+      "formal_acceptance": "DEFERRED"
+    },
+    {
+      "id": "FR-020",
+      "priority": "MAY",
+      "target": "future",
+      "verification_id": "T-F020",
+      "status": "DEFERRED",
+      "evidence": "roadmap.md",
+      "limitation": "Future optional scope; not a passed test.",
+      "formal_acceptance": "DEFERRED"
+    },
+    {
+      "id": "FR-021",
+      "priority": "MAY",
+      "target": "future",
+      "verification_id": "T-F021",
+      "status": "DEFERRED",
+      "evidence": "roadmap.md",
+      "limitation": "Future optional scope; not a passed test.",
+      "formal_acceptance": "DEFERRED"
+    },
+    {
+      "id": "FR-022",
+      "priority": "MAY",
+      "target": "future",
+      "verification_id": "T-F022",
+      "status": "DEFERRED",
+      "evidence": "roadmap.md",
+      "limitation": "Future optional scope; not a passed test.",
+      "formal_acceptance": "DEFERRED"
+    },
+    {
+      "id": "NFR-001",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N001",
+      "status": "SCOPED PASS",
+      "evidence": "architecture.md",
+      "limitation": "No mandatory paid service; normal validation local; strict network-denial proof not established.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-002",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N002",
+      "status": "SCOPED PASS",
+      "evidence": "phase09-verification.md",
+      "limitation": "Path/adversarial checks; concurrent hostile mutation limitation remains.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-003",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N003",
+      "status": "SCOPED PASS",
+      "evidence": "phase09-verification.md",
+      "limitation": "Bounded strict parsing tests.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-004",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N004",
+      "status": "HOLD",
+      "evidence": "phase09-audit.md",
+      "limitation": "Static privacy controls; actual applicable adversarial outcome checks needed.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-005",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N005",
+      "status": "HOLD",
+      "evidence": "phase09-qualification.md",
+      "limitation": "12 public advisory queries, 36 hash observations; rights/provenance/native notices open.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-006",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N006",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Deterministic registry tests across platforms.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-007",
+      "priority": "SHOULD",
+      "target": "v0.1.0",
+      "verification_id": "T-N007",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Limited-sample p95 calibration; no peak RSS/cold-vs-warm evidence.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-008",
+      "priority": "SHOULD",
+      "target": "v0.1.0",
+      "verification_id": "T-N008",
+      "status": "HOLD",
+      "evidence": "r01-qualification.md",
+      "limitation": "Measure actual lines/bytes and tokens where tokenizer verified.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-009",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N009",
+      "status": "HOLD",
+      "evidence": "r01-qualification.md",
+      "limitation": "Review rendered/raw docs accessibility; link checks only.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-010",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N010",
+      "status": "SCOPED PASS",
+      "evidence": "phase04-verification.md",
+      "limitation": "Schema/lifecycle structural checks; migration review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-011",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N011",
+      "status": "SCOPED PASS",
+      "evidence": "phase04-verification.md",
+      "limitation": "Diagnostic/exit/unchanged-output tests.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-012",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N012",
+      "status": "SCOPED PASS",
+      "evidence": "architecture.md",
+      "limitation": "Maintainer architecture review; independent review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-013",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N013",
+      "status": "SCOPED PASS",
+      "evidence": "phase12-test-ledger.md",
+      "limitation": "Three-platform structural tests; manual outcome review pending.",
+      "formal_acceptance": "HOLD"
+    },
+    {
+      "id": "NFR-014",
+      "priority": "MUST",
+      "target": "v0.1.0",
+      "verification_id": "T-N014",
+      "status": "HOLD",
+      "evidence": "r01-qualification.md",
+      "limitation": "Original fixtures remain NOT RUN; actual assisted evidence and independent acceptance pending.",
+      "formal_acceptance": "HOLD"
+    }
+  ]
+}
