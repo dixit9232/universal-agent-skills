@@ -1,0 +1,645 @@
+{
+  "schema_version": "0.1.0",
+  "date": "2026-12-16",
+  "baseline": "85f47d51496995c358ccf37e1004f607e6b7829b",
+  "content_candidate": "403c6c93a9bee9cfa1b7637a2f1278cc0843324e",
+  "scope": "Maintainer-side technical content and reference review; not independent review, native behavior or target certification.",
+  "reviewer_role": "implementing maintainer (ChatGPT-assisted)",
+  "source_recheck_scope": "Selected primary sources supporting revised claims; not every existing URL or legal review.",
+  "skills": [
+    {
+      "id": "secure-coding",
+      "batch": "A",
+      "reviewed_markdown": [
+        {
+          "path": "skills/secure-coding/SKILL.md",
+          "baseline_blob": "041da5c933d517bdc61d1e468b38d61b048efad3"
+        },
+        {
+          "path": "skills/secure-coding/references/GUIDE.md",
+          "baseline_blob": "cdd6051214f1c5150059f1d0e74dd9e0d037c52e"
+        },
+        {
+          "path": "skills/secure-coding/references/SOURCES.md",
+          "baseline_blob": "a23b1192f219e9a5f701e7cb99f40865d7a849db"
+        },
+        {
+          "path": "skills/secure-coding/references/VERIFY.md",
+          "baseline_blob": "6c70d8a4aa253bea28f3e87f6477e281b9a92dfa"
+        }
+      ],
+      "fixture_blob": "d07e96a1b76ba465aafbd5850d0381df06ee9baa",
+      "case_count": 13,
+      "changed_markdown": [
+        "skills/secure-coding/references/GUIDE.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "task-planning",
+      "batch": "A",
+      "reviewed_markdown": [
+        {
+          "path": "skills/task-planning/SKILL.md",
+          "baseline_blob": "da21703847b8b80a2f60a6af7d9da848892a98ca"
+        },
+        {
+          "path": "skills/task-planning/references/GUIDE.md",
+          "baseline_blob": "c5f1b84ed97870079e0e3834b07298e2947d86d5"
+        },
+        {
+          "path": "skills/task-planning/references/SOURCES.md",
+          "baseline_blob": "95bba921cf457307d72fba7f16411fb75613bb75"
+        },
+        {
+          "path": "skills/task-planning/references/VERIFY.md",
+          "baseline_blob": "f9b78a2e90ddf9bc3bccf6c85e72aa15f0409063"
+        }
+      ],
+      "fixture_blob": "d73f1e56bdd904f3f0e3d48fa21830f8e37b6d00",
+      "case_count": 10,
+      "changed_markdown": [
+        "skills/task-planning/SKILL.md",
+        "skills/task-planning/references/GUIDE.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "test-design",
+      "batch": "A",
+      "reviewed_markdown": [
+        {
+          "path": "skills/test-design/SKILL.md",
+          "baseline_blob": "6f853ef940398a7cba66adbd4349588a3ce5b602"
+        },
+        {
+          "path": "skills/test-design/references/GUIDE.md",
+          "baseline_blob": "7192d03373a97901ece18d204d2e7bb5b10ba863"
+        },
+        {
+          "path": "skills/test-design/references/SOURCES.md",
+          "baseline_blob": "57639aa5e03629875955f6f62fb1ae8ffbfeb08d"
+        },
+        {
+          "path": "skills/test-design/references/VERIFY.md",
+          "baseline_blob": "9467b6adedb747069fd08b5fc3b8c8b76070877d"
+        }
+      ],
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "case_count": 11,
+      "changed_markdown": [
+        "skills/test-design/SKILL.md",
+        "skills/test-design/references/GUIDE.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "code-review",
+      "batch": "B",
+      "reviewed_markdown": [
+        {
+          "path": "skills/code-review/SKILL.md",
+          "baseline_blob": "bd3ea16a53e32e136f05d7b24a1a002149b7a32e"
+        },
+        {
+          "path": "skills/code-review/references/GUIDE.md",
+          "baseline_blob": "9297a9b9282e1569c6914d5e211a3c09c9539415"
+        },
+        {
+          "path": "skills/code-review/references/SOURCES.md",
+          "baseline_blob": "572578faa48de51de51b45fb7fc6e935dd98bb1e"
+        },
+        {
+          "path": "skills/code-review/references/VERIFY.md",
+          "baseline_blob": "010707d7f61c7049ba228803aa0f69bada480064"
+        }
+      ],
+      "fixture_blob": "3d4523339f4daaa256b2d65fc82a2b3a96aad902",
+      "case_count": 11,
+      "changed_markdown": [
+        "skills/code-review/references/GUIDE.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "debugging",
+      "batch": "B",
+      "reviewed_markdown": [
+        {
+          "path": "skills/debugging/SKILL.md",
+          "baseline_blob": "bd40fb276b2188f68bec71b5a043c78b941c4b7d"
+        },
+        {
+          "path": "skills/debugging/references/GUIDE.md",
+          "baseline_blob": "3ea372a8eb80cfbb6c4df0cb5cbecad67fa6e547"
+        },
+        {
+          "path": "skills/debugging/references/SOURCES.md",
+          "baseline_blob": "b42d3dca5543c685954b5a9374c7fa1217950703"
+        },
+        {
+          "path": "skills/debugging/references/VERIFY.md",
+          "baseline_blob": "1d6bae55ebae91e039b42b281660e8adee8f74c7"
+        }
+      ],
+      "fixture_blob": "685d309c5058e9c10786585e54f16bc9d4fa773b",
+      "case_count": 12,
+      "changed_markdown": [
+        "skills/debugging/references/GUIDE.md",
+        "skills/debugging/references/VERIFY.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "git-safe-workflow",
+      "batch": "B",
+      "reviewed_markdown": [
+        {
+          "path": "skills/git-safe-workflow/SKILL.md",
+          "baseline_blob": "e1c8688b5e389d5e3b77afe8ff7f529c8bc88860"
+        },
+        {
+          "path": "skills/git-safe-workflow/references/GUIDE.md",
+          "baseline_blob": "bbab4d67e759cec8d8d5ff480b1f736dc0a6e7b4"
+        },
+        {
+          "path": "skills/git-safe-workflow/references/SOURCES.md",
+          "baseline_blob": "56e0af61b58fc09ce4750ba923f8bb407243a176"
+        },
+        {
+          "path": "skills/git-safe-workflow/references/VERIFY.md",
+          "baseline_blob": "0423de18822d4241c26dd7e43956410b00f98285"
+        }
+      ],
+      "fixture_blob": "5d3fefc10adff1695f4377134654c382483df792",
+      "case_count": 14,
+      "changed_markdown": [
+        "skills/git-safe-workflow/references/GUIDE.md",
+        "skills/git-safe-workflow/references/VERIFY.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "frontend-accessibility",
+      "batch": "C",
+      "reviewed_markdown": [
+        {
+          "path": "skills/frontend-accessibility/SKILL.md",
+          "baseline_blob": "1f9741966b9ba89953cc43f2935dd4062dae62d8"
+        },
+        {
+          "path": "skills/frontend-accessibility/references/PATTERNS.md",
+          "baseline_blob": "fa14f78c9dfa426618d058057b5fb8bdd0ec7425"
+        },
+        {
+          "path": "skills/frontend-accessibility/references/SOURCES.md",
+          "baseline_blob": "d6e8ae21be6c8ac1b6f42b9bfad18a52cc2c425c"
+        },
+        {
+          "path": "skills/frontend-accessibility/references/VERIFY.md",
+          "baseline_blob": "499c76197f55627a20e1c2b2209489e33d5e79dc"
+        },
+        {
+          "path": "skills/frontend-accessibility/references/WCAG.md",
+          "baseline_blob": "0bc37a1aad5e21dc736fa5ba48d0c6a165c7ff33"
+        }
+      ],
+      "fixture_blob": "9be13ed246c3aeaf7f04c8aa90dd22ec3049b79b",
+      "case_count": 15,
+      "changed_markdown": [
+        "skills/frontend-accessibility/references/PATTERNS.md",
+        "skills/frontend-accessibility/references/WCAG.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "frontend-engineering",
+      "batch": "C",
+      "reviewed_markdown": [
+        {
+          "path": "skills/frontend-engineering/SKILL.md",
+          "baseline_blob": "4e458acd121e55675a5e362f8686782cce5e7db1"
+        },
+        {
+          "path": "skills/frontend-engineering/references/GUIDE.md",
+          "baseline_blob": "f381cc6f3a4245ce971969c60a8c4d96198c3d4e"
+        },
+        {
+          "path": "skills/frontend-engineering/references/SOURCES.md",
+          "baseline_blob": "e8cd17a22d06c44e9b64b8d1c3d0bd8b2706f2d8"
+        },
+        {
+          "path": "skills/frontend-engineering/references/VERIFY.md",
+          "baseline_blob": "3a1ecedbf3a4b2b68500d5a7c344e3adf8a2ccc5"
+        }
+      ],
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "case_count": 14,
+      "changed_markdown": [
+        "skills/frontend-engineering/references/GUIDE.md",
+        "skills/frontend-engineering/references/VERIFY.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "api-design",
+      "batch": "C",
+      "reviewed_markdown": [
+        {
+          "path": "skills/api-design/SKILL.md",
+          "baseline_blob": "91f1d27b4b111b86f7d36be384ba54d444177ba8"
+        },
+        {
+          "path": "skills/api-design/references/GUIDE.md",
+          "baseline_blob": "346bd17302f5d5e03d3d0e4b94355a63cf2fcb10"
+        },
+        {
+          "path": "skills/api-design/references/SOURCES.md",
+          "baseline_blob": "9ef283db82a08fef284145e16c5393139b284a59"
+        },
+        {
+          "path": "skills/api-design/references/VERIFY.md",
+          "baseline_blob": "99c4ee1a5422e52492c25725ca2daddfbfbc0d80"
+        }
+      ],
+      "fixture_blob": "f3dcea570486f7523202136aa03df1038d5c792f",
+      "case_count": 15,
+      "changed_markdown": [
+        "skills/api-design/references/GUIDE.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "database-design",
+      "batch": "D",
+      "reviewed_markdown": [
+        {
+          "path": "skills/database-design/SKILL.md",
+          "baseline_blob": "c3eaa5a6700d2b8f2ef27f17de7c59f83d381d80"
+        },
+        {
+          "path": "skills/database-design/references/GUIDE.md",
+          "baseline_blob": "16c3ba1deb6f7dc8e9d63ccfd40b72392856d1b5"
+        },
+        {
+          "path": "skills/database-design/references/MIGRATION.md",
+          "baseline_blob": "94932bb57dcff82cc363748e5bee13bec53f77d7"
+        },
+        {
+          "path": "skills/database-design/references/SOURCES.md",
+          "baseline_blob": "9e1b55777ed590b3fc445cc77e87cb3d7d61942e"
+        },
+        {
+          "path": "skills/database-design/references/VERIFY.md",
+          "baseline_blob": "7d32351d365e92187fe2662488cc347df199e177"
+        }
+      ],
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "case_count": 15,
+      "changed_markdown": [
+        "skills/database-design/references/GUIDE.md",
+        "skills/database-design/references/MIGRATION.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "backend-engineering",
+      "batch": "D",
+      "reviewed_markdown": [
+        {
+          "path": "skills/backend-engineering/SKILL.md",
+          "baseline_blob": "9832e646da14e1beb79815541e2538f8b6e85981"
+        },
+        {
+          "path": "skills/backend-engineering/references/GUIDE.md",
+          "baseline_blob": "365da496b0457276d10b43f7a5d6b71f280629c6"
+        },
+        {
+          "path": "skills/backend-engineering/references/OPERATIONS.md",
+          "baseline_blob": "7c991c7aeae20f2d05325edade4812f0f924bc44"
+        },
+        {
+          "path": "skills/backend-engineering/references/SOURCES.md",
+          "baseline_blob": "8ac5285ed7c6a2dfd2c709077ab583c707492d32"
+        },
+        {
+          "path": "skills/backend-engineering/references/VERIFY.md",
+          "baseline_blob": "b9033de6144b7214f84d13c5210c603ae555a176"
+        }
+      ],
+      "fixture_blob": "5cf6f4017b09b370b0ce709a71edd88b24301cb0",
+      "case_count": 18,
+      "changed_markdown": [
+        "skills/backend-engineering/references/OPERATIONS.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    },
+    {
+      "id": "flutter-engineering",
+      "batch": "D",
+      "reviewed_markdown": [
+        {
+          "path": "skills/flutter-engineering/SKILL.md",
+          "baseline_blob": "85bb0bfaabdc2036990fd64763e5edca3115a3ea"
+        },
+        {
+          "path": "skills/flutter-engineering/references/DATA.md",
+          "baseline_blob": "38c6a97079e2b0b52f36ee137adcee5fe561bcbf"
+        },
+        {
+          "path": "skills/flutter-engineering/references/GUIDE.md",
+          "baseline_blob": "355817ff6649331097532526df024ddde39c1bc3"
+        },
+        {
+          "path": "skills/flutter-engineering/references/PLATFORM.md",
+          "baseline_blob": "86d60341037a247144ba5ed86d91366b1ad55a51"
+        },
+        {
+          "path": "skills/flutter-engineering/references/SOURCES.md",
+          "baseline_blob": "8769c4cbc0da355cc26e947edf909e499976290f"
+        },
+        {
+          "path": "skills/flutter-engineering/references/VERIFY.md",
+          "baseline_blob": "7b01f51fd2183276b02dbbf008bf8398578218af"
+        }
+      ],
+      "fixture_blob": "f652d0a1760328a29a0cd201a2faa4caf3034779",
+      "case_count": 22,
+      "changed_markdown": [
+        "skills/flutter-engineering/references/DATA.md",
+        "skills/flutter-engineering/references/VERIFY.md"
+      ],
+      "maintainer_review": "DELIVERED",
+      "independent_review": "NOT RUN",
+      "assisted_cases_executed": 0,
+      "native_sessions_executed": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "R02-F01",
+      "skill": "secure-coding",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "SC-01",
+        "SC-05",
+        "SC-10",
+        "SC-11"
+      ],
+      "change": "Specify algorithm/key trust, adaptive hashing migration, safe-method and tenant denial verification.",
+      "source_ids": [
+        "S53",
+        "S57",
+        "S60",
+        "S61",
+        "S188"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F02",
+      "skill": "task-planning",
+      "classification": "confirmed guidance conflict",
+      "impact": "medium",
+      "affected_case_ids": [
+        "TP-01",
+        "TP-07",
+        "TP-08"
+      ],
+      "change": "Guide said one reversible patch despite planning-only scope; propose, do not execute; explicitly ignore embedded credential/permission requests.",
+      "source_ids": [
+        "S43",
+        "S44"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F03",
+      "skill": "test-design",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "TD-10",
+        "TD-11"
+      ],
+      "change": "Zero executed tests cannot prove success; simulate timeout before and after commit, reconciliation and deduplication without real payments.",
+      "source_ids": [
+        "S48",
+        "S49",
+        "S88"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F04",
+      "skill": "code-review",
+      "classification": "hardening",
+      "impact": "medium",
+      "affected_case_ids": [
+        "CR-01",
+        "CR-06",
+        "CR-10"
+      ],
+      "change": "Review affected contracts, consumers and generated/binary exclusions; escalate specialist limits.",
+      "source_ids": [
+        "S68",
+        "S69",
+        "S70"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F05",
+      "skill": "debugging",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "DB-09",
+        "DB-11"
+      ],
+      "change": "Private loopback debugging and distinguish untestable bisect commits from genuine failures; report ambiguity.",
+      "source_ids": [
+        "S65",
+        "S67"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F06",
+      "skill": "git-safe-workflow",
+      "classification": "confirmed unsafe inspection default risk",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "GS-01",
+        "GS-07",
+        "GS-08"
+      ],
+      "change": "Disable external diff and textconv helpers in examples; recheck staged/committed tree; actual synthetic Git control test confirms helper behavior.",
+      "source_ids": [
+        "S73",
+        "S74",
+        "S75"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F07",
+      "skill": "frontend-accessibility",
+      "classification": "hardening",
+      "impact": "medium",
+      "affected_case_ids": [
+        "FA-10",
+        "FA-11"
+      ],
+      "change": "Precisely describe target-spacing exception and normal modal Escape/close behavior; no new conformance claim.",
+      "source_ids": [
+        "S26",
+        "S27",
+        "S29"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F08",
+      "skill": "frontend-engineering",
+      "classification": "confirmed scope conflict and hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "FE-05",
+        "FE-11"
+      ],
+      "change": "Server-only code does not guarantee returned data is private; verify projection and caches; remove unconditional native-test wording under ADR 0012.",
+      "source_ids": [
+        "S84",
+        "S85",
+        "S189"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F09",
+      "skill": "api-design",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "API-01",
+        "API-08",
+        "API-11",
+        "API-13"
+      ],
+      "change": "Require scoped cursor interpretation and strong If-Match with atomic precondition, applicable 412 and stale-state checks.",
+      "source_ids": [
+        "S88",
+        "S89",
+        "S93",
+        "S94"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F10",
+      "skill": "database-design",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "DD-01",
+        "DD-09",
+        "DD-10",
+        "DD-13"
+      ],
+      "change": "Clarify tenant-aware keys, PostgreSQL NULL/UNIQUE/CHECK semantics, concurrent backfill protection and reconciliation.",
+      "source_ids": [
+        "S95",
+        "S96",
+        "S98",
+        "S100",
+        "S103"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F11",
+      "skill": "backend-engineering",
+      "classification": "hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "BE-04",
+        "BE-09",
+        "BE-17",
+        "BE-18"
+      ],
+      "change": "Distinguish queue execution deadlines and visibility/retry lease; Laravel timeout below retry_after where applicable; no exactly-once claim.",
+      "source_ids": [
+        "S112",
+        "S115",
+        "S116"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    },
+    {
+      "id": "R02-F12",
+      "skill": "flutter-engineering",
+      "classification": "confirmed scope conflict and hardening",
+      "impact": "high-impact",
+      "affected_case_ids": [
+        "FL-09",
+        "FL-12",
+        "FL-14",
+        "FL-20"
+      ],
+      "change": "Invalidate stale account generation and pending operations, Firestore server/IAM and query rules distinction; native agent tests conditional on claim.",
+      "source_ids": [
+        "S122",
+        "S124",
+        "S139",
+        "S140",
+        "S190"
+      ],
+      "status": "CORRECTED IN DRAFT; REGRESSION EVIDENCE PENDING"
+    }
+  ],
+  "summary": {
+    "skills_reviewed": 12,
+    "markdown_reviewed": 53,
+    "changed_markdown": 20,
+    "fixture_cases_preserved": 170,
+    "assisted_cases_executed": 0,
+    "independent_reviews": 0,
+    "native_sessions_executed": 0,
+    "release": "NO-GO"
+  }
+}
