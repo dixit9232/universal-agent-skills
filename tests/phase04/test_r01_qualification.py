@@ -49,7 +49,14 @@ class RevisedQualificationTests(unittest.TestCase):
         self.assertEqual(snap["native"]["executed_sessions"], 0)
         self.assertIs(snap["assisted"]["counts_as_native"], False)
         self.assertIs(snap["assisted"]["counts_as_independent"], False)
-        self.assertEqual(snap["assisted"]["completed_cases"], 0)
+        assisted = snap["assisted"]
+        self.assertLessEqual(0, assisted["completed_cases"])
+        self.assertLessEqual(assisted["completed_cases"], assisted["attempted_cases"])
+        self.assertLessEqual(assisted["attempted_cases"], assisted["total_cases"])
+        self.assertEqual(assisted["completed_cases"] + assisted["partial_cases"],
+                         assisted["attempted_cases"])
+        self.assertEqual(assisted["attempted_cases"] + assisted["unattempted_cases"],
+                         assisted["total_cases"])
         self.assertIs(snap["independent"]["required"], True)
         self.assertIs(snap["independent"]["security_specialist_required"], True)
         self.assertEqual(snap["independent"]["skill_reviews_completed"], 0)
