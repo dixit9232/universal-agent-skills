@@ -46,4 +46,8 @@ See [maintenance guidance](docs/maintenance.md) and the [reproducible structural
 
 ## Continuity and qualification
 
-See [recovery and handoff](docs/phase12-continuity.md) and [test ledger](docs/phase12-test-ledger.md). Upstream reference format validation passed 12/12 at the historical recovery candidate. Native behavior and formal release acceptance remain blocked.
+See [recovery and handoff](docs/phase12-continuity.md) and [test ledger](docs/phase12-test-ledger.md). Upstream reference format validation passed 12/12 at the historical recovery candidate. Native behavior remains unverified; formal release acceptance remains blocked.
+
+## Revised qualification scope
+
+[ADR 0012](docs/adr/0012-manual-first-qualification.md) makes manually selected portable guidance the release target. [R01 protocol](docs/r01-qualification.md) defines actual assisted analyses and synthetic target tests, with native integration evidence optional unless claimed. Independent review, security, rights and validated dependency closure remain mandatory. No native agents or paid API required; current release NO-GO.
