@@ -69,7 +69,7 @@
     },
     {
       "id": "R03",
-      "status": "RESPONSE CORPUS DELIVERED; CI PENDING; TARGET EVIDENCE OPEN"
+      "status": "RESPONSE CORPUS DELIVERED; CI PARTIAL/PENDING; TARGET EVIDENCE OPEN"
     },
     {
       "id": "R04",
@@ -185,6 +185,33 @@
     "skill_revision": "262d5691dc69f974bfdaf9181357a992dcfc85e8",
     "structural_methods_expected": 143,
     "target_executions": 0,
-    "independent_reviews": 0
+    "independent_reviews": 0,
+    "ci": {
+      "candidate": "a0d0729d585ee7a6646d54bc462134a38eabd819",
+      "run_id": 49693248844,
+      "full_matrix_pass": false,
+      "passes": 0,
+      "expected_skips": 0,
+      "jobs": [
+        {
+          "id": 153072054038,
+          "name": "validate (ubuntu-latest)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 153072054532,
+          "name": "validate (windows-latest)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 153072054610,
+          "name": "validate (macos-latest)",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
   }
 }
