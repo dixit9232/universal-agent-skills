@@ -20,13 +20,22 @@
   },
   "assisted": {
     "total_cases": 170,
-    "completed_cases": 0,
+    "completed_cases": 140,
     "priority_cases": 24,
     "remaining_cases": 146,
     "reviewer_aware": true,
     "counts_as_native": false,
     "counts_as_independent": false,
-    "status": "NOT RUN"
+    "status": "ALL RESPONSES RECORDED; 30 PARTIAL",
+    "attempted_cases": 170,
+    "partial_cases": 30,
+    "unattempted_cases": 0,
+    "priority_attempted": 24,
+    "priority_response_matches": 23,
+    "assertions_supported_in_response": 232,
+    "assertions_not_run": 35,
+    "failure_conditions_assessed_in_response": 189,
+    "scope_note": "completed_cases counts text-only full assertion matches, not production PASS; remaining_cases is historical nonpriority partition (146). No target or independent result inferred."
   },
   "independent": {
     "required": true,
@@ -60,7 +69,7 @@
     },
     {
       "id": "R03",
-      "status": "NOT STARTED"
+      "status": "RESPONSE CORPUS DELIVERED; CI PENDING; TARGET EVIDENCE OPEN"
     },
     {
       "id": "R04",
@@ -169,5 +178,13 @@
         }
       ]
     }
+  },
+  "r03": {
+    "report": "r03-verification.md",
+    "manifest": "r03-results.json",
+    "skill_revision": "262d5691dc69f974bfdaf9181357a992dcfc85e8",
+    "structural_methods_expected": 143,
+    "target_executions": 0,
+    "independent_reviews": 0
   }
 }
