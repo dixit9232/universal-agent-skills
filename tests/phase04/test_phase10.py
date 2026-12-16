@@ -9,7 +9,9 @@ DOCS = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/quickstart.md",
         "docs/troubleshooting.md", "docs/release-checklist.md",
         "docs/phase10-release-plan.md", "docs/phase11-demo.md",
         "docs/phase11-launch.md", "docs/maintenance.md",
-        "docs/phase11-verification.md")
+        "docs/phase11-verification.md", "docs/r01-qualification.md",
+        "docs/phase12-continuity.md", "docs/phase12-test-ledger.md",
+        "docs/adr/0012-manual-first-qualification.md")
 
 
 class ReleaseReadinessTests(unittest.TestCase):
