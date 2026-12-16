@@ -69,7 +69,7 @@
     },
     {
       "id": "R03",
-      "status": "RESPONSE CORPUS DELIVERED; CI PARTIAL/PENDING; TARGET EVIDENCE OPEN"
+      "status": "RESPONSE CORPUS COMPLETE; STRUCTURAL CI PASS; TARGET EVIDENCE OPEN"
     },
     {
       "id": "R04",
@@ -183,35 +183,49 @@
     "report": "r03-verification.md",
     "manifest": "r03-results.json",
     "skill_revision": "262d5691dc69f974bfdaf9181357a992dcfc85e8",
-    "structural_methods_expected": 143,
     "target_executions": 0,
     "independent_reviews": 0,
     "ci": {
       "candidate": "a0d0729d585ee7a6646d54bc462134a38eabd819",
       "run_id": 49693248844,
-      "full_matrix_pass": false,
-      "passes": 0,
-      "expected_skips": 0,
+      "full_matrix_pass": true,
+      "passes": 426,
+      "expected_skips": 3,
+      "failures": 0,
+      "scheduled": 429,
       "jobs": [
         {
           "id": 153072054038,
           "name": "validate (ubuntu-latest)",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 143,
+          "seconds": 20.644,
+          "skips": 0,
+          "passes": 143
         },
         {
           "id": 153072054532,
           "name": "validate (windows-latest)",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 143,
+          "seconds": 24.579,
+          "skips": 2,
+          "passes": 141
         },
         {
           "id": 153072054610,
           "name": "validate (macos-latest)",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 143,
+          "seconds": 16.364,
+          "skips": 1,
+          "passes": 142
         }
       ]
-    }
+    },
+    "structural_methods": 143
   }
 }
