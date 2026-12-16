@@ -25,7 +25,7 @@ Effort labels are relative planning complexity for a solo maintainer, not delive
 | 11 Launch and maintenance | P25–P26 | M, recurring | 10; authorization for publication | Evidence-backed demo and launch copy, triage, regression fixes and source updates. Gate: honest claims and safe maintenance. |
 | 12 Continuity and recovery | P27–P28 | S, recurring | All phases | Project-state, file manifest, test ledger and recovery patches. Gate: next task and actual evidence recorded. |
 
-Phase 06/07 may be deferred without blocking a content-first v0.1.0 if requirements do not justify them. Phase 08 starts with OpenAI Codex, then Claude Code, Google Antigravity, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Cline and Roo Code where verifiable. No host is currently represented as supported or tested.
+Phase 06/07 may be deferred without blocking a content-first v0.1.0 if requirements do not justify them. Historical native research sequence: OpenAI Codex, Claude Code, Google Antigravity, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Cline and Roo Code where verifiable. Under ADR 0012 these are optional host-specific tracks; manual selection is the baseline. No host is currently represented as supported or tested.
 
 ## 3. Initial ten tasks (dependency ordered)
 
@@ -55,3 +55,22 @@ T01 and T02 are completed as handbook-derived artifacts; applying them to an act
 ## 5. Personal-branding plan
 
 Build credibility through one real reproducible demonstration, technical architecture notes, honest before/after evaluations where evidence exists, and contributor-friendly documentation. At a demonstrable MVP, prepare a four-week sequence: (1) problem and architecture, (2) reference skill and authoring process, (3) testing and observed limitations, (4) release/demo and contributor invitation. Use GitHub and LinkedIn without mandatory paid promotion. Avoid invented results, stars, users, customer claims and fabricated links. Measure reproducible demos, substantive feedback and resolved issues rather than vanity metrics. No content is published in Phase 01.
+
+## 6. Revised qualification roadmap — R01–R10 (2026-12-16)
+
+The original phase history remains intact. R01 changes the release claim scope, not the evidence or independent review standard. R02–R10 supersede the former native-only critical path for manual-content qualification; native evidence stays NOT RUN.
+
+| ID | Work and exit criterion |
+|---|---|
+| R01 | Scope decision, requirements/traceability, protocol, CI reconciliation and regression guards; no promotion. |
+| R02 | Deep content and reference review of all 12 skills in batches <=3; findings tied to sources, severity and actual evidence. |
+| R03 | Analyze all 170 original cases, record actual outputs/assertions, failure conditions and unavailable evidence; reviewer-aware sessions labeled; independent grading separate. |
+| R04 | Execute minimal synthetic target projects for applicable web/UI, API, data, backend and Flutter cases using available toolchains; record exact tests and gaps. |
+| R05 | Defensive security/adversarial testing, permission boundaries, secret-safe fixtures; specialist review remains mandatory for high-risk acceptance. |
+| R06 | Evaluate seven mandatory relationships and conditional edge; explicit manual composition scenarios and independently validated closure. |
+| R07 | Improve concise guidance; measure actual bytes/lines and tokens only with known tokenizer; no unsupported agent latency/accuracy claim. |
+| R08 | Resolve confirmed defects, preserve cases and IDs, rerun affected target/structural checks and independent review. |
+| R09 | Source rights/NOTICE, supply chain, checksum manifest, reproducible recovery, safe approved scope packaging; no package while allowlist empty. |
+| R10 | Independent gate review, explicit release decision, no unresolved high/critical defects; authorization before publication. |
+
+See [R01 protocol](r01-qualification.md). R02 is next. No paid API or additional subscription. Existing free capacity may be used where available; no costs incurred or guaranteed quota. Do not start the other 62 skills before MVP quality work unless separately approved.
