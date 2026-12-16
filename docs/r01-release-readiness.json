@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.1.0",
+  "as_of": "2026-12-16",
+  "baseline": "2ebcc29e98a0478afcc53b3e331a45e54b8ef100",
+  "current_version": "0.0.1-dev",
+  "target_version": "0.1.0",
+  "release_scope": "manual-portable-guidance",
+  "mandatory_additional_spend_inr": 0,
+  "decision": "NO-GO",
+  "publication_authorized": false,
+  "release_skill_ids": [],
+  "native": {
+    "mandatory_for_manual_scope": false,
+    "required_for_claimed_integration": true,
+    "hosts_researched": 9,
+    "hosts_certified": 0,
+    "planned_sessions": 483,
+    "executed_sessions": 0,
+    "status": "NOT RUN"
+  },
+  "assisted": {
+    "total_cases": 170,
+    "completed_cases": 0,
+    "priority_cases": 24,
+    "remaining_cases": 146,
+    "reviewer_aware": true,
+    "counts_as_native": false,
+    "counts_as_independent": false,
+    "status": "NOT RUN"
+  },
+  "independent": {
+    "required": true,
+    "skill_reviews_completed": 0,
+    "skill_reviews_total": 12,
+    "security_specialist_required": true,
+    "status": "HOLD"
+  },
+  "dependencies": {
+    "required_edges": 7,
+    "validated_edges": 0,
+    "conditional_edges": 1,
+    "status": "HOLD"
+  },
+  "gates": {
+    "source_rights": "HOLD",
+    "actual_applicable_target_tests": "NOT RUN",
+    "high_critical_findings_resolution": "HOLD",
+    "manual_lifecycle": "HOLD",
+    "stable_release": "HOLD",
+    "packaging": "NOT RUN"
+  },
+  "phases": [
+    {
+      "id": "R01",
+      "status": "IMPLEMENTED; CI PENDING"
+    },
+    {
+      "id": "R02",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R03",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R04",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R05",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R06",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R07",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R08",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R09",
+      "status": "NOT STARTED"
+    },
+    {
+      "id": "R10",
+      "status": "NOT STARTED"
+    }
+  ]
+}
