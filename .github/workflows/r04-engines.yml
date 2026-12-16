@@ -1,0 +1,26 @@
+name: R04 installed database engines
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/r04-engines.yml'
+      - 'tests/r04/engine_targets.sh'
+permissions:
+  contents: read
+jobs:
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [postgresql, mysql]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Execute disposable installed engine target
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: bash tests/r04/engine_targets.sh "$ENGINE"
