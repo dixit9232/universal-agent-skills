@@ -56,7 +56,7 @@
     },
     {
       "id": "R02",
-      "status": "MAINTAINER REVIEW DELIVERED; CI PENDING"
+      "status": "MAINTAINER REVIEW DELIVERED; SCOPED CI EVIDENCE"
     },
     {
       "id": "R03",
@@ -127,6 +127,41 @@
     "independent": false,
     "report": "r02-review.md",
     "manifest": "r02-review.json",
-    "regression_methods_expected": 140
+    "regression_methods": 140,
+    "ci": {
+      "candidate": "8d4d5e23673f737ae813758f40a937fbbe5a473c",
+      "run_id": 49688960428,
+      "full_matrix_pass": false,
+      "passes": 278,
+      "expected_skips": 2,
+      "jobs": [
+        {
+          "id": 153057435528,
+          "name": "validate (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 140,
+          "seconds": 19.624,
+          "skips": 2,
+          "passes": 138
+        },
+        {
+          "id": 153057436175,
+          "name": "validate (macos-latest)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 153057436440,
+          "name": "validate (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "methods": 140,
+          "seconds": 20.58,
+          "skips": 0,
+          "passes": 140
+        }
+      ]
+    }
   }
 }
