@@ -1,6 +1,5 @@
 """R04 disposable engineering targets; standard library only, no live services."""
 from concurrent.futures import ThreadPoolExecutor
-from difflib import unified_diff
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -9,7 +8,6 @@ from pathlib import Path
 import shutil
 import sqlite3
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -78,17 +76,17 @@ class DatabaseTargets(unittest.TestCase):
     def test_concurrent_tenant_unique_constraint(self):
         barrier = threading.Barrier(2)
         def insert():
-            with connect(self.path) as db:
-                try:
-                    barrier.wait(timeout=5)
-                    db.execute("INSERT INTO unique_items VALUES (?,?)", ("t1", "same"))
-                    db.commit()
-                    return "inserted"
-                except sqlite3.IntegrityError:
-                    db.rollback()
-                    return "rejected"
-                finally:
-                    db.close()
+            db = connect(self.path)
+            try:
+                barrier.wait(timeout=5)
+                db.execute("INSERT INTO unique_items VALUES (?,?)", ("t1", "same"))
+                db.commit()
+                return "inserted"
+            except sqlite3.IntegrityError:
+                db.rollback()
+                return "rejected"
+            finally:
+                db.close()
         with ThreadPoolExecutor(max_workers=2) as pool:
             futures = [pool.submit(insert) for _ in range(2)]
             result = sorted(f.result(timeout=10) for f in futures)
@@ -144,6 +142,46 @@ class DatabaseTargets(unittest.TestCase):
                  before_plan=before, after_plan=after, before_ns=bt, after_ns=at,
                  scope="five samples each, no production latency guarantee")
 
+
+    def test_bounded_queue_retry_and_recovery(self):
+        # Persistent SQLite-backed teaching queue, no real external dependency.
+        with self.db:
+            self.db.execute("CREATE TABLE jobs(id INTEGER PRIMARY KEY, attempts INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, due INTEGER NOT NULL DEFAULT 0)")
+            self.db.executemany("INSERT INTO jobs(id,state) VALUES (?,'ready')", [(1,), (2,), (3,)])
+        clock = 0
+        events = []
+        def tick(db, healthy):
+            nonlocal clock
+            with db:
+                rows = db.execute("SELECT id,attempts FROM jobs WHERE state='ready' AND due<=? ORDER BY id LIMIT 2", (clock,)).fetchall()
+                for job, attempts in rows:
+                    attempts += 1
+                    if healthy:
+                        db.execute("UPDATE jobs SET attempts=?,state='done' WHERE id=?", (attempts, job))
+                    elif attempts >= 3:
+                        db.execute("UPDATE jobs SET attempts=?,state='dead' WHERE id=?", (attempts, job))
+                    else:
+                        db.execute("UPDATE jobs SET attempts=?,due=? WHERE id=?", (attempts, clock + 2 ** attempts, job))
+                    events.append((clock, job, attempts, healthy))
+            clock += 1
+            return len(rows)
+        self.assertEqual(tick(self.db, False), 2)
+        self.assertEqual(tick(self.db, False), 1)
+        self.assertEqual(tick(self.db, False), 2)
+        self.assertEqual(tick(self.db, False), 1)
+        self.assertEqual(tick(self.db, False), 0)
+        # Reopen same persistent queue: restart does not clear pending work.
+        recovered = connect(self.path)
+        try:
+            self.assertEqual(tick(recovered, True), 0)
+            self.assertEqual(tick(recovered, True), 2)
+            self.assertEqual(tick(recovered, True), 1)
+            self.assertEqual(recovered.execute("SELECT state,count(*) FROM jobs GROUP BY state").fetchall(), [("done", 3)])
+        finally:
+            recovered.close()
+        self.assertTrue(all(e[2] <= 3 for e in events))
+        evidence("BE-17", bounded_batch=2, max_attempts=3, events=events,
+                 recovered_jobs=3, scope="SQLite teaching queue; injected dependency outage and logical clock, not broker or real elapsed backoff")
 
 class LocalHTTPTests(unittest.TestCase):
     def test_private_cache_and_cross_tenant_isolation(self):
