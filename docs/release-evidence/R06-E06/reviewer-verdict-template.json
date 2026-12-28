@@ -1,0 +1,159 @@
+{
+  "schema_version": "0.1.0",
+  "template_for": "R06-E06",
+  "record_type": "independent_edge_review",
+  "status": "NOT REVIEWED",
+  "decision": "NOT RECORDED",
+  "edge_id": "R06-E06",
+  "gate": "G-DEP",
+  "parent": "frontend-engineering",
+  "dependency": "test-design",
+  "closure": ["test-design", "frontend-engineering"],
+  "edge_status": "NOT VALIDATED",
+  "target_checks": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "candidate_revision": null,
+  "candidate_branch": null,
+  "candidate_working_tree_dirty": null,
+  "reviewed_artifact_hashes": {},
+  "reviewer": {
+    "name": null,
+    "role": null,
+    "qualifications": null,
+    "independent": null,
+    "independence_declaration": null,
+    "conflicts_of_interest": null
+  },
+  "reviewed_at": null,
+  "evidence_reviewed": [
+    {
+      "path": "docs/reviewer-handoff-r06-e06.md",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/release-evidence/R06-E06/preflight-local.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/release-evidence/R06-E06/evidence-plan.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/r06-composition.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/r06-verification.md",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "registry/registry.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "R06-E06-C01",
+      "item": "Exact candidate identity and input SHA-256 values",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C02",
+      "item": "Registry edge, required closure, draft maturity and deferred conditional edge match",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C03",
+      "item": "Positive structural preflight order and review-only result with deferred conditional edge",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C04",
+      "item": "Negative structural controls and explicit conditional inclusion are separate and reproducible",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C05",
+      "item": "Exact-candidate cross-platform CI on three target platforms",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C06",
+      "item": "Actual guidance-use scenario with dependency-first order, assertion and failure-condition evidence",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C07",
+      "item": "Actual browser target checks for loading, empty, error, filter and retry states",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C08",
+      "item": "Independent skill reviews for frontend-engineering and test-design",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C09",
+      "item": "Security specialist scope check for this closure and separate conditional accessibility scope",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C10",
+      "item": "Findings disposition with no unresolved high or critical finding",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C11",
+      "item": "Reviewer qualification, independence declaration and conflicts",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E06-C12",
+      "item": "Attributable edge verdict with exact revision, date, limits and retests",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    }
+  ],
+  "conditions": [],
+  "findings": [],
+  "limitations": [
+    "Unfilled template. No reviewer has reviewed this edge.",
+    "Local structural preflight is SCOPED PASS only.",
+    "Target checks are NOT RUN.",
+    "Guidance-use is NOT RUN.",
+    "Independent review is NOT RUN.",
+    "The conditional frontend-accessibility edge remains separate and NOT VALIDATED.",
+    "Edge remains NOT VALIDATED until a separate qualified reviewer completes and records the review."
+  ],
+  "retest_of": null,
+  "verdict": "NOT RECORDED"
+}

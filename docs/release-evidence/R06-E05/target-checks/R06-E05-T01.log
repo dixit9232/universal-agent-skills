@@ -1,0 +1,17 @@
+# R06-E05-T01 raw log
+# collected_at: 2026-12-21T09:20:40Z
+# head: 10c32db63b292897a2c78b085a481cd722f019c8
+# branch: freebuff/cedd1c3cfd14c4944346560e
+# dirty: true
+# command: .venv/bin/python -m unittest tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint -v
+# python: Python 3.12.3
+# sqlite: 3.45.1
+test_concurrent_tenant_unique_constraint (tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint) ... R04_TARGET {"case": "DD-01", "concurrent_outcomes": ["inserted", "rejected"], "distinct_tenant_insert": true, "engine": "3.45.1", "rejected_state_unchanged": true}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK
+# exit_code: 0
+# finished_at: 2026-12-21T09:20:40Z

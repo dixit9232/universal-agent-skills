@@ -1,6 +1,10 @@
 # Quickstart — development review only
 
-Version 0.0.1-dev. No released or validated skill and no certified native host. Do not install the full draft library into a real project or personal global scope.
+Version 0.0.1-dev. No released or validated skill and no certified native host. Do not install the full draft library into a real project or personal global scope as a release.
+
+## Preview local installer
+
+See [installer guide](installer.md). The preview is local and offline, copies only `SKILL.md` and `references/`, requires `--include-drafts` while skills are draft, and records ownership in `.uas/install-state.json`. It does not publish, promote or certify host behavior. Use a disposable project for evaluation.
 
 ## Read the educational example
 

@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "agents": [
+    {
+      "id": "universal",
+      "display_name": "Universal Agent Skills",
+      "aliases": ["generic", "agent"],
+      "project_root": ".agents/skills",
+      "global_root": ".agents/skills",
+      "documentation": "documented",
+      "sources": ["S155"],
+      "notes": "Shared Agent Skills location. Multiple agents can read this root."
+    },
+    {
+      "id": "codex",
+      "display_name": "OpenAI Codex",
+      "aliases": ["openai-codex"],
+      "project_root": ".agents/skills",
+      "global_root": ".agents/skills",
+      "documentation": "documented",
+      "sources": ["S155"],
+      "notes": "Documented project and personal discovery. Duplicate names are not merged."
+    },
+    {
+      "id": "claude",
+      "display_name": "Claude Code",
+      "aliases": ["claude-code"],
+      "project_root": ".claude/skills",
+      "global_root": ".claude/skills",
+      "documentation": "documented",
+      "sources": ["S156"],
+      "notes": "Project and personal skill locations. Check scope precedence in the host."
+    },
+    {
+      "id": "copilot",
+      "display_name": "GitHub Copilot CLI",
+      "aliases": ["github-copilot"],
+      "project_root": ".github/skills",
+      "global_root": ".copilot/skills",
+      "documentation": "documented",
+      "sources": ["S158"],
+      "notes": "CLI locations only. Cloud and other products can use different discovery paths."
+    },
+    {
+      "id": "antigravity",
+      "display_name": "Google Antigravity",
+      "aliases": [],
+      "project_root": ".agents/skills",
+      "global_root": ".agents/skills",
+      "documentation": "partial",
+      "sources": ["S157"],
+      "notes": "Official indexed path only. Native discovery is NOT RUN."
+    },
+    {
+      "id": "cursor",
+      "display_name": "Cursor",
+      "aliases": [],
+      "project_root": ".cursor/skills",
+      "global_root": ".cursor/skills",
+      "documentation": "partial",
+      "sources": ["S159", "S164"],
+      "notes": "Also mapped by the upstream ui-ux-pro-max CLI. Current native behavior is NOT RUN."
+    },
+    {
+      "id": "gemini",
+      "display_name": "Gemini CLI",
+      "aliases": ["gemini-cli"],
+      "project_root": ".gemini/skills",
+      "global_root": ".gemini/skills",
+      "documentation": "legacy",
+      "sources": ["S161", "S162"],
+      "notes": "Legacy documentation. Verify the current product before relying on native discovery."
+    },
+    {
+      "id": "windsurf",
+      "display_name": "Windsurf",
+      "aliases": [],
+      "project_root": ".windsurf/skills",
+      "global_root": ".windsurf/skills",
+      "documentation": "unverified",
+      "sources": ["S16"],
+      "notes": "Mapped from upstream ui-ux-pro-max templates. Native discovery is NOT RUN."
+    },
+    {
+      "id": "opencode",
+      "display_name": "OpenCode",
+      "aliases": [],
+      "project_root": ".opencode/skills",
+      "global_root": ".opencode/skills",
+      "documentation": "upstream-mapped",
+      "sources": [],
+      "notes": "Mapped from upstream ui-ux-pro-max templates. Not independently verified."
+    }
+  ]
+}

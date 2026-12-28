@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-T01",
+  "record_id": "R06-E05-T01-2026-12-21",
+  "scenario_id": "R06-E05-T01",
+  "record_type": "target_check",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "candidate_note": "Local uncommitted working tree with 45 status entries at collection time. HEAD alone does not pin inputs; the SHA-256 values below pin the files used.",
+  "fixture_id": "FIX-E05-SQLITE-01",
+  "fixture_path": "tests/phase04/test_r04_targets.py",
+  "fixture_sha256": "c784cddca4b08b89e0e26f327387d8ec49a1603c60a3b70fa5ca70c61e4e1464",
+  "fixture_state": "EXISTING",
+  "input_sha256": {
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570",
+    "tests/phase04/test_r04_targets.py": "c784cddca4b08b89e0e26f327387d8ec49a1603c60a3b70fa5ca70c61e4e1464",
+    "registry/registry.json": "b235a10a7223e43dc43c42510ee59f660a47d6897bc8a13bf047b18ab127a160",
+    "tools/uas.py": "3c9ab8ed8f4512c46f0412ac81387de8b379895713012e254d0ff32ab6c69fff"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint",
+    "-v"
+  ],
+  "command_display": ".venv/bin/python -m unittest tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint -v",
+  "exit_code": 0,
+  "environment": "Local isolated Python 3.12.3 virtual environment created from exact requirements.lock versions. Not the declared Python 3.13.x target and not cross-platform CI.",
+  "engine": "SQLite",
+  "engine_role": "supplemental only; not proof of PostgreSQL or MySQL behavior",
+  "engine_version": "3.45.1",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "executor_role": "R-TGT",
+  "executor_identity": "Freebuff local agent acting as maintainer-side target executor",
+  "independent": false,
+  "maintainer_assisted": true,
+  "counts_as_edge_validation": false,
+  "observed_result": "Command exited 0. Unittest reported 1 test OK in 0.058s. R04_TARGET line: {\"case\": \"DD-01\", \"concurrent_outcomes\": [\"inserted\", \"rejected\"], \"distinct_tenant_insert\": true, \"engine\": \"3.45.1\", \"rejected_state_unchanged\": true}.",
+  "assertions": [
+    {
+      "id": "R06-E05-T01-A1",
+      "text": "Sorted concurrent outcomes must be ['inserted','rejected'].",
+      "status": "PASS",
+      "evidence": "Raw R04_TARGET line records concurrent_outcomes [\"inserted\", \"rejected\"] and the unittest method passed."
+    },
+    {
+      "id": "R06-E05-T01-A2",
+      "text": "Only ('t1','same') must remain after the rejected insert.",
+      "status": "PASS",
+      "evidence": "Unittest assertion on SELECT * FROM unique_items passed; raw line records rejected_state_unchanged true."
+    },
+    {
+      "id": "R06-E05-T01-A3",
+      "text": "Distinct tenant insert must succeed and total rows must be 2.",
+      "status": "PASS",
+      "evidence": "Unittest assertion on count(*) passed; raw line records distinct_tenant_insert true."
+    },
+    {
+      "id": "R06-E05-T01-A4",
+      "text": "R04_TARGET DD-01 line must record engine and flags.",
+      "status": "PASS",
+      "evidence": "Raw line includes case DD-01, engine 3.45.1, concurrent_outcomes, distinct_tenant_insert and rejected_state_unchanged."
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-T01-F1",
+      "text": "A missing engine, tool, reviewer or worker is treated as PASS.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "Only the available supplemental SQLite check was run. Mandatory PostgreSQL and MySQL remain NOT RUN."
+    },
+    {
+      "id": "R06-E05-T01-F2",
+      "text": "SQLite result is claimed as proof of PostgreSQL or MySQL behavior.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "Record limits mark SQLite as supplemental only."
+    },
+    {
+      "id": "R06-E05-T01-F3",
+      "text": "Result is treated as edge validation or independent review.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "independent false and counts_as_edge_validation false; reviewer NOT ASSIGNED."
+    }
+  ],
+  "raw_log_path": "docs/release-evidence/R06-E05/target-checks/R06-E05-T01.log",
+  "raw_log_sha256": "7c9db32447c16186109090a27fa34e57aa331d3c296dab5cac759294acd2e2a8",
+  "cleanup_evidence": "Test uses tempfile.TemporaryDirectory(prefix='uas-r04-db-') with addCleanup(self.tmp.cleanup) and closes connections. No database file remains in the repository.",
+  "status": "PASS",
+  "status_scope": "SUPPLEMENTAL SQLITE TARGET CHECK ONLY",
+  "limitations": [
+    "Supplemental SQLite check only. It does not prove PostgreSQL or MySQL behavior.",
+    "Local uncommitted working tree; exact-candidate cross-platform CI is NOT RUN.",
+    "Run by a maintainer-side executor. Not independent review or edge validation.",
+    "The old R04 scoped record alone is not R06-E05 validation; this is a fresh rerun on the recorded local snapshot."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

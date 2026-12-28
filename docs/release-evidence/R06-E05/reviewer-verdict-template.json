@@ -1,0 +1,152 @@
+{
+  "schema_version": "0.1.0",
+  "template_for": "R06-E05",
+  "record_type": "independent_edge_review",
+  "status": "NOT REVIEWED",
+  "decision": "NOT RECORDED",
+  "edge_id": "R06-E05",
+  "gate": "G-DEP",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": ["test-design", "database-design"],
+  "edge_status": "NOT VALIDATED",
+  "target_checks": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "candidate_revision": null,
+  "candidate_branch": null,
+  "candidate_working_tree_dirty": null,
+  "reviewed_artifact_hashes": {},
+  "reviewer": {
+    "name": null,
+    "role": null,
+    "qualifications": null,
+    "independent": null,
+    "independence_declaration": null,
+    "conflicts_of_interest": null
+  },
+  "reviewed_at": null,
+  "evidence_reviewed": [
+    {
+      "path": "docs/reviewer-handoff-r06-e05.md",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/release-evidence/R06-E05/preflight-local.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/r06-composition.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "docs/r06-verification.md",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    },
+    {
+      "path": "registry/registry.json",
+      "sha256": null,
+      "status": "NOT REVIEWED"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "R06-E05-C01",
+      "item": "Exact candidate identity and input SHA-256 values",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C02",
+      "item": "Registry edge, closure and draft maturity match",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C03",
+      "item": "Positive structural preflight order and review-only result",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C04",
+      "item": "Negative structural controls block missing and unvalidated closure",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C05",
+      "item": "Exact-candidate cross-platform CI on three target platforms",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C06",
+      "item": "Actual guidance-use scenario with assertion and failure-condition evidence",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C07",
+      "item": "Actual database target checks for uniqueness constraint and migration recovery",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C08",
+      "item": "Independent skill reviews for database-design and test-design",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C09",
+      "item": "Security specialist scope check for this closure",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C10",
+      "item": "Findings disposition with no unresolved high or critical finding",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C11",
+      "item": "Reviewer qualification, independence declaration and conflicts",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "R06-E05-C12",
+      "item": "Attributable edge verdict with exact revision, date, limits and retests",
+      "status": "NOT RUN",
+      "evidence": [],
+      "notes": ""
+    }
+  ],
+  "conditions": [],
+  "findings": [],
+  "limitations": [
+    "Unfilled template. No reviewer has reviewed this edge.",
+    "Local structural preflight is SCOPED PASS only.",
+    "Target checks are NOT RUN.",
+    "Independent review is NOT RUN.",
+    "Edge remains NOT VALIDATED until a separate qualified reviewer completes and records the review."
+  ],
+  "retest_of": null,
+  "verdict": "NOT RECORDED"
+}

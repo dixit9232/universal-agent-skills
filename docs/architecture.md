@@ -129,6 +129,10 @@ Phase 04 builds bounded validator, registry and policies; Phase 05 authors skill
 
 FR-018/019 full context/routing remain deferred. Optional contributor-only tools/context_probe.py observes fixed markers without content access; tools/selection_plan.py preflights explicitly chosen skill IDs, not automatic activation. No reverse dependency from canonical content or native hosts. See [diagnostics](phase06-diagnostics.md) and [ADR 0009](adr/0009-phase06-diagnostics.md).
 
+## Local installer preview (ADR 0013)
+
+`tools/installer.py` and `installer/agents.json` add a local Python preview installer for nine agent adapters. It copies only `SKILL.md` and `references/`, records per-file ownership in `.uas/install-state.json`, supports dependency closure, dry-run, conflict checks and rollback, and requires explicit draft opt-in while all skills remain draft. No network, package publishing, host configuration edit or native compatibility claim is added. Release and independent gates remain HOLD.
+
 ## R01 — Manual-first qualification (ADR 0012)
 
 Manual reader and explicit composition are the required use path; native host is an optional integration boundary. The maintainer-assisted scenario controller consumes frozen case data outside any subject workspace, records actual outputs and rubric-aware assessments; runnable synthetic target tests execute separately under restricted CI/local permissions. Neither component grants tool authority or constitutes an independent reviewer. Keep tests, rubrics and controller records outside agent-facing projection. Independent review gates and validated lifecycle remain. No new runtime, service, adapter, dependencies or automatic evaluation engine introduced. See [ADR 0012](adr/0012-manual-first-qualification.md) and [qualification protocol](r01-qualification.md).

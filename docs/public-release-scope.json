@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1.0",
+  "as_of": "2026-12-19",
+  "status": "DRAFT - NOT APPROVED",
+  "contract": "public-release-contract.md",
+  "decision": "NO-GO",
+  "publication_authorized": false,
+  "channel": "NONE",
+  "current_version": "0.0.1-dev",
+  "target_version": "0.1.0",
+  "approved_release_skill_ids": [],
+  "approved_agents": [],
+  "approved_platforms": [],
+  "public_preview_approved": false,
+  "candidate_scope": {
+    "status": "PROPOSED - QUALIFICATION REQUIRED",
+    "skill_ids": [
+      "api-design",
+      "backend-engineering",
+      "code-review",
+      "database-design",
+      "debugging",
+      "flutter-engineering",
+      "frontend-accessibility",
+      "frontend-engineering",
+      "git-safe-workflow",
+      "secure-coding",
+      "task-planning",
+      "test-design"
+    ],
+    "required_dependency_edges": 7,
+    "conditional_dependency_edges": 1,
+    "validated_required_edges": 0,
+    "supported_agents": [
+      {"id": "universal", "documentation": "documented", "native_discovery": "NOT RUN"},
+      {"id": "codex", "documentation": "documented", "native_discovery": "NOT RUN"},
+      {"id": "claude", "documentation": "documented", "native_discovery": "NOT RUN"},
+      {"id": "copilot", "documentation": "documented", "native_discovery": "NOT RUN"}
+    ],
+    "experimental_agents": [
+      {"id": "antigravity", "documentation": "partial", "native_discovery": "NOT RUN"},
+      {"id": "cursor", "documentation": "partial", "native_discovery": "NOT RUN"},
+      {"id": "gemini", "documentation": "legacy", "native_discovery": "NOT RUN"},
+      {"id": "windsurf", "documentation": "unverified", "native_discovery": "NOT RUN"},
+      {"id": "opencode", "documentation": "upstream-mapped", "native_discovery": "NOT RUN"}
+    ],
+    "platforms": [
+      {"os": "Linux", "arch": "x86_64", "python": "3.13.x", "state": "QUALIFICATION TARGET"},
+      {"os": "macOS", "arch": "arm64", "python": "3.13.x", "state": "QUALIFICATION TARGET"},
+      {"os": "Windows", "arch": "x86_64", "python": "3.13.x", "state": "QUALIFICATION TARGET"}
+    ],
+    "release_path": "STABLE_ONLY",
+    "draft_skills_in_public_scope": false
+  },
+  "gates": {
+    "explicit_owner_approval": "HOLD",
+    "independent_skill_reviews": {"required": 12, "completed": 0, "status": "HOLD"},
+    "security_specialist_review": "NOT RUN",
+    "target_behavior_evidence": "HOLD",
+    "dependency_closure": {"required": 7, "validated": 0, "status": "HOLD"},
+    "rights_and_notices": "HOLD",
+    "supply_chain_and_wheels": "HOLD",
+    "exact_candidate_cross_platform_ci": "NOT RUN",
+    "native_agent_discovery": "NOT RUN",
+    "packaging_and_artifact_verification": "NOT RUN",
+    "publication_authorization": "HOLD"
+  },
+  "artifacts": {
+    "package": "NOT BUILT",
+    "tag": "NOT CREATED",
+    "publication": "NONE"
+  },
+  "approval": {
+    "owner": "NOT RECORDED",
+    "independent_review": "NOT RECORDED",
+    "security_specialist": "NOT RECORDED",
+    "rights_and_notices": "NOT RECORDED",
+    "release_manager": "NOT RECORDED",
+    "approved_at": null,
+    "evidence": []
+  }
+}

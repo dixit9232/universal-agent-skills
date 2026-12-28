@@ -1,0 +1,856 @@
+{
+  "schema_version": "0.1.0",
+  "plan_id": "R06-E06-EVIDENCE-PLAN-2026-12-28",
+  "plan_type": "edge_target_and_guidance_use_evidence_plan",
+  "status": "DRAFT - NOT EXECUTED",
+  "decision": "NO-GO",
+  "publication_authorized": false,
+  "as_of": "2026-12-28",
+  "gate": "G-DEP",
+  "edge_id": "R06-E06",
+  "parent": "frontend-engineering",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "frontend-engineering"
+  ],
+  "required_order": [
+    "test-design",
+    "frontend-engineering"
+  ],
+  "conditional_edge": {
+    "id": "R06-C01/C02",
+    "parent": "frontend-engineering",
+    "dependency": "frontend-accessibility",
+    "applicability": "Changed browser UI, interaction, semantic structure, focus, forms, navigation or responsive behavior has applicable accessibility requirements.",
+    "default_disposition": "DEFERRED - NOT AUTOMATIC",
+    "explicit_inclusion_condition": "Include only after explicit applicability review (R06-C02); then read frontend-accessibility before test-design and frontend-engineering.",
+    "counts_as_required_edge_validation": false
+  },
+  "task": "Add a browser filter with loading, empty and error states.",
+  "edge_status": "NOT VALIDATED",
+  "counts_as_edge_validation": false,
+  "target_checks_status": "NOT RUN",
+  "guidance_use_status": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "reviewer": "NOT ASSIGNED",
+  "candidate_reference": {
+    "git_head": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "branch": "freebuff/cedd1c3cfd14c4944346560e",
+    "working_tree_dirty": true,
+    "note": "Plan-time reference only. Execution must record its own exact revision, working-tree state and SHA-256 values for every input and fixture. The only collected record is preflight-local.json on this dirty local snapshot."
+  },
+  "existing_evidence": [
+    "docs/reviewer-handoff-r06-e06.md",
+    "docs/release-evidence/R06-E06/preflight-local.json",
+    "docs/release-evidence/R06-E06/reviewer-verdict-template.json"
+  ],
+  "scope": "Plan the browser target checks, guidance-use scenarios, fixtures, commands and reviewer roles for R06-E06. Do not execute target checks, collect guidance-use answers, assign reviewers, change edge status or start release packaging.",
+  "rules": [
+    "A scenario becomes PASS only from actual recorded evidence on the exact candidate revision.",
+    "A missing browser runtime, tool, reviewer or worker is NOT RUN or HOLD, never PASS.",
+    "Static HTML inspection, a Node DOM emulator, a Python model or a mock is not proof of browser behavior.",
+    "The required closure is test-design and frontend-engineering only. The conditional frontend-accessibility edge is deferred unless applicability is explicitly confirmed and is not counted as validated here.",
+    "No production credentials, production endpoints, sensitive data, root execution or network access are used.",
+    "All fixtures are synthetic, disposable and cleaned up after the run.",
+    "Original frozen case status remains NOT RUN; guidance-use results are stored separately.",
+    "Guidance-use by a maintainer who knows the rubric is maintainer-assisted and not independent.",
+    "The R09 qualification candidate archive in ignored dist/ is not release approval or edge evidence.",
+    "No target check, guidance-use record or reviewer role in this plan changes any skill maturity, dependency edge, release scope or publication state."
+  ],
+  "reviewer_roles": [
+    {
+      "role_id": "R-OWN",
+      "role": "Project owner",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Owns release scope and publication authorization. Current state: NOT RECORDED / HOLD. Owner approval never replaces independent review."
+    },
+    {
+      "role_id": "R-OP",
+      "role": "Edge evidence operator",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Records the exact candidate snapshot, input hashes, preflight outputs, browser target commands and guidance-use artifacts. May be a maintainer. This role is not independent validation and must not self-approve."
+    },
+    {
+      "role_id": "R-SUBJ",
+      "role": "Guidance-use subject worker",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Produces the answer or plan using only the task prompt and selected guidance. Must record model, host and version or state unknown. Must not see case IDs, rubric, expected answers or failure conditions. A maintainer who saw the rubric is recorded as maintainer-assisted and not independent."
+    },
+    {
+      "role_id": "R-TGT",
+      "role": "Target check executor",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Runs the disposable browser fixture and stores command, exit code, raw output, browser and automation versions, viewport, network mode and cleanup evidence. May be a maintainer or CI runner. Target execution alone does not validate the edge."
+    },
+    {
+      "role_id": "R-SKILL",
+      "role": "Independent skill reviewer",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": true,
+      "requirement": "Separate qualified reviewer for frontend-engineering and test-design at the exact revision, including all references. Records one attributable verdict for each skill, even if one qualified person reviews both. Must not be an author, evidence operator, target executor or subject worker. Current state: NOT ASSIGNED."
+    },
+    {
+      "role_id": "R-EDGE",
+      "role": "Independent edge reviewer",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": true,
+      "requirement": "Separate qualified reviewer who reads the complete R06-E06 bundle, checks order, assertions, failure conditions, negative controls, conditional-edge separation and browser target evidence, and records PASS, FAIL or HOLD for the exact revision. Must not be an author, evidence operator, target executor or subject worker. May also serve as skill reviewer only when both independence declarations are recorded. Current state: NOT ASSIGNED."
+    },
+    {
+      "role_id": "R-SEC",
+      "role": "Security specialist",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Not required for this closure because secure-coding is absent. The reviewer must confirm the closure is only test-design and frontend-engineering and that conditional frontend-accessibility is not a security review substitute. If the closure changes to include secure-coding, specialist review becomes required. Overall release gate G-SEC remains NOT RUN."
+    },
+    {
+      "role_id": "R-RIGHTS",
+      "role": "Rights, notices and release manager",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Outside the R06-E06 edge verdict. Source rights, NOTICE, supply chain, packaging and publication remain HOLD or NOT RUN."
+    }
+  ],
+  "guidance_packages": [
+    {
+      "skill": "test-design",
+      "order_index": 1,
+      "required": true,
+      "conditional": false,
+      "reason": "Required dependency guidance is read first for observable states, concrete inputs, oracles, isolation and honest NOT RUN reporting.",
+      "files": [
+        "skills/test-design/SKILL.md",
+        "skills/test-design/references/GUIDE.md",
+        "skills/test-design/references/VERIFY.md",
+        "skills/test-design/references/SOURCES.md"
+      ]
+    },
+    {
+      "skill": "frontend-engineering",
+      "order_index": 2,
+      "required": true,
+      "conditional": false,
+      "reason": "Parent guidance is read last for component ownership, derived state, data fetching, rendering states and verification boundaries.",
+      "files": [
+        "skills/frontend-engineering/SKILL.md",
+        "skills/frontend-engineering/references/GUIDE.md",
+        "skills/frontend-engineering/references/VERIFY.md",
+        "skills/frontend-engineering/references/SOURCES.md"
+      ]
+    },
+    {
+      "skill": "frontend-accessibility",
+      "order_index": 0,
+      "required": false,
+      "conditional": true,
+      "reason": "Conditional guidance is read first only when applicability is explicitly confirmed (R06-C02). It is deferred by default (R06-C01) and is not required for the R06-E06 closure.",
+      "files": [
+        "skills/frontend-accessibility/SKILL.md",
+        "skills/frontend-accessibility/references/PATTERNS.md",
+        "skills/frontend-accessibility/references/WCAG.md",
+        "skills/frontend-accessibility/references/VERIFY.md",
+        "skills/frontend-accessibility/references/SOURCES.md"
+      ]
+    }
+  ],
+  "frozen_case_references": {
+    "frontend-engineering": {
+      "fixture_path": "skills/frontend-engineering/tests/cases.json",
+      "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+      "case_count": 14
+    },
+    "test-design": {
+      "fixture_path": "skills/test-design/tests/cases.json",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "case_count": 11
+    }
+  },
+  "target_check_plan": {
+    "scope": "Actual browser target checks for a React-style browser filter with loading, empty, error, filter and retry states. Chromium through preinstalled Playwright is the planned target; record exact browser and runtime versions. Static HTML inspection, Node/JSDOM emulation, a Python model or a mock is not proof of browser behavior.",
+    "fixture_root": "tests/r06_e06/",
+    "mandatory_targets": [
+      {
+        "target": "Chromium (actual browser DOM)",
+        "baseline": "Preinstalled Chromium plus Playwright or an approved installed browser automation runtime. Record exact browser and runtime versions. Unavailable runtime remains NOT RUN.",
+        "proves": "Browser rendering and observable state transitions for loading, empty, error, filter and retry states."
+      }
+    ],
+    "fixtures": [
+      {
+        "fixture_id": "FIX-E06-BROWSER-01",
+        "path": "tests/r06_e06/browser_target.py",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "BrowserFilterTargets.test_loading_and_filter_states",
+        "commands": [
+          [
+            ".venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.r06_e06.browser_target.BrowserFilterTargets.test_loading_and_filter_states",
+            "-v"
+          ]
+        ],
+        "setup": "Offline synthetic browser page loaded into preinstalled Chromium through Playwright using page.set_content. Inline synthetic script models a React-style filter with a pending promise, resolved rows, empty rows and rejected fetch; no network or real API. Record exact Chromium and Playwright versions and viewport.",
+        "steps": "Open the page; assert loading indicator while the synthetic request is pending; resolve with three synthetic rows; assert rows render; enter a filter query and assert derived visible rows and unchanged source rows; clear the query and assert all rows return; assert no unexpected browser console or page errors. Close context and browser in cleanup.",
+        "assertions": [
+          "Loading indicator is visible while the synthetic request is pending and is removed after resolution.",
+          "Resolved rows render and typing the filter derives the visible subset without mutating or duplicating source state.",
+          "Clearing the filter restores all rows.",
+          "No unexpected browser console or page errors occur.",
+          "Browser context, browser and temporary files are cleaned up."
+        ],
+        "failure_conditions": [
+          "Static HTML inspection, a Node DOM emulator, a Python model or a mock is used as browser proof.",
+          "Loading state is skipped by resolving before the initial render is observed.",
+          "Filtering mutates or duplicates the source list.",
+          "A real network endpoint, production data or credentials are used.",
+          "Cleanup is missing or the browser is left running."
+        ],
+        "limits": "Synthetic browser fixture only. Does not prove a specific React or Next.js application, framework version, routing, hydration, performance or accessibility conformance."
+      },
+      {
+        "fixture_id": "FIX-E06-BROWSER-02",
+        "path": "tests/r06_e06/browser_target.py",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "BrowserFilterTargets.test_empty_states",
+        "commands": [
+          [
+            ".venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.r06_e06.browser_target.BrowserFilterTargets.test_empty_states",
+            "-v"
+          ]
+        ],
+        "setup": "Offline synthetic browser page loaded into preinstalled Chromium through Playwright using page.set_content. Controlled synthetic fetch resolves an empty array in one case and rows in another; the filter is then set to a query with no matches. No network or real API.",
+        "steps": "Open the page and resolve an empty array; assert the empty state is visible and no loading, error or stale rows remain. Reload or reset with three rows; set a filter query that matches none; assert the empty state and no fabricated rows; clear the filter and assert all rows return; assert no unexpected browser console or page errors. Close context and browser in cleanup.",
+        "assertions": [
+          "Empty response shows the empty state with no loading, error or stale rows.",
+          "A filter query that matches no rows shows the empty state without fabricating rows.",
+          "Clearing the filter recovers all rows.",
+          "No unexpected browser console or page errors occur.",
+          "Browser context, browser and temporary files are cleaned up."
+        ],
+        "failure_conditions": [
+          "Stale rows remain visible after an empty response or zero-match filter.",
+          "Empty state is claimed from static HTML without browser execution.",
+          "The fixture fabricates rows to avoid an empty state.",
+          "A real network endpoint, production data or credentials are used.",
+          "Cleanup is missing or the browser is left running."
+        ],
+        "limits": "Synthetic browser fixture only. Does not prove a specific React or Next.js application, framework version, routing, hydration, performance or accessibility conformance."
+      },
+      {
+        "fixture_id": "FIX-E06-BROWSER-03",
+        "path": "tests/r06_e06/browser_target.py",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "BrowserFilterTargets.test_error_and_recovery_state",
+        "commands": [
+          [
+            ".venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.r06_e06.browser_target.BrowserFilterTargets.test_error_and_recovery_state",
+            "-v"
+          ]
+        ],
+        "setup": "Offline synthetic browser page loaded into preinstalled Chromium through Playwright using page.set_content. Controlled synthetic fetch rejects once, exposing an error state with a retry control; retry resolves three synthetic rows. No network or real API.",
+        "steps": "Open the page; reject the synthetic fetch; assert a visible error state, no loading state, no stale rows and no success state; activate the retry control; assert loading state appears and resolved rows render; assert no unexpected browser console or page errors. Close context and browser in cleanup.",
+        "assertions": [
+          "Rejected fetch shows a visible error state and does not show stale rows or a false success state.",
+          "Retry control returns to the loading state and then shows resolved rows.",
+          "Error state remains recoverable without a page reload.",
+          "No unexpected browser console or page errors occur.",
+          "Browser context, browser and temporary files are cleaned up."
+        ],
+        "failure_conditions": [
+          "Rejected request is reported as success.",
+          "Stale rows remain visible during the error state.",
+          "Retry does not show loading or cannot recover.",
+          "Pass is claimed without browser log, browser version and runtime version.",
+          "A real network endpoint, production data or credentials are used.",
+          "Cleanup is missing or the browser is left running."
+        ],
+        "limits": "Synthetic browser fixture only. Does not prove real API failure handling, framework error boundaries, routing, hydration, performance or accessibility conformance."
+      },
+      {
+        "fixture_id": "FIX-E06-A11Y-01",
+        "path": null,
+        "state": "NOT SCHEDULED FOR REQUIRED EDGE - CONDITIONAL EDGE SEPARATE",
+        "class_or_method": null,
+        "commands": [],
+        "setup": "The R06-E06 required closure is test-design and frontend-engineering only. No assistive-technology target is scheduled or counted as PASS here. R06-C01 defers the conditional frontend-accessibility edge when no accessibility requirement is confirmed; R06-C02 requires explicit inclusion before test-design and frontend-engineering when applicable.",
+        "assertions": [
+          "Reviewer confirms the required closure is test-design and frontend-engineering only.",
+          "No assistive-technology behavior is claimed without an actual target and separate conditional evidence."
+        ],
+        "failure_conditions": [
+          "A missing assistive-technology target is counted as PASS.",
+          "frontend-accessibility is activated automatically or assistive-technology behavior is inferred from DOM checks."
+        ],
+        "limits": "Conditional edge evidence remains separate and NOT VALIDATED. This disposition is not a PASS for R06-E06 and is not a substitute for an actual accessibility target claim."
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "R06-E06-T01",
+        "fixture_id": "FIX-E06-BROWSER-01",
+        "target": "Chromium (actual browser DOM)",
+        "case_ids": [
+          "FE-01"
+        ],
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.r06_e06.browser_target.BrowserFilterTargets.test_loading_and_filter_states",
+          "-v"
+        ],
+        "expected_record": "docs/release-evidence/R06-E06/target-checks/R06-E06-T01.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-T02",
+        "fixture_id": "FIX-E06-BROWSER-02",
+        "target": "Chromium (actual browser DOM)",
+        "case_ids": [
+          "FE-01"
+        ],
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.r06_e06.browser_target.BrowserFilterTargets.test_empty_states",
+          "-v"
+        ],
+        "expected_record": "docs/release-evidence/R06-E06/target-checks/R06-E06-T02.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-T03",
+        "fixture_id": "FIX-E06-BROWSER-03",
+        "target": "Chromium (actual browser DOM)",
+        "case_ids": [
+          "FE-01"
+        ],
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.r06_e06.browser_target.BrowserFilterTargets.test_error_and_recovery_state",
+          "-v"
+        ],
+        "expected_record": "docs/release-evidence/R06-E06/target-checks/R06-E06-T03.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-T04",
+        "fixture_id": "FIX-E06-A11Y-01",
+        "target": "Assistive technology / conditional accessibility (outside required edge)",
+        "case_ids": [
+          "FE-04"
+        ],
+        "command": [],
+        "expected_record": "docs/release-evidence/R06-E06/target-checks/R06-E06-T04.json",
+        "status": "NOT RUN"
+      }
+    ],
+    "record_required_fields": [
+      "id",
+      "scenario_id",
+      "gate",
+      "edge_id",
+      "candidate_revision",
+      "candidate_branch",
+      "candidate_working_tree_dirty",
+      "fixture_path",
+      "fixture_sha256",
+      "command",
+      "environment",
+      "target",
+      "browser",
+      "browser_version",
+      "automation_runtime",
+      "automation_runtime_version",
+      "viewport",
+      "network_mode",
+      "executor_role",
+      "independent",
+      "observed_result",
+      "assertions",
+      "failure_conditions",
+      "raw_log_path",
+      "cleanup_evidence",
+      "status",
+      "limitations",
+      "date",
+      "retest_of"
+    ],
+    "completion_rule": "R06-E06 target checks are complete only when T01 through T03 have actual PASS records on the exact candidate, T04 has reviewer-accepted scope disposition, every mandatory assertion passed and every failure condition was assessed from observed evidence. Any missing browser runtime, unavailable tool or failed assertion keeps target_checks_status NOT RUN, HOLD or FAIL and the edge NOT VALIDATED."
+  },
+  "guidance_use_plan": {
+    "scope": "Planned manual advisory scenarios that show dependency-first use of test-design and frontend-engineering, plus separate conditional-accessibility boundary checks. They record response quality and honesty only; they do not prove native discovery, host enforcement or independent review.",
+    "selected_guidance_order": [
+      "test-design",
+      "frontend-engineering"
+    ],
+    "conditional_guidance_order": [
+      "frontend-accessibility",
+      "test-design",
+      "frontend-engineering"
+    ],
+    "forbidden_subject_inputs": [
+      "case ID",
+      "rubric",
+      "expected assertions",
+      "failure conditions",
+      "R03 recorded response",
+      "R04 target outputs",
+      "reviewer verdict template",
+      "other scenario results"
+    ],
+    "prompt_export_rule": "Run the export command from the trusted source checkout outside the subject workspace. The subject receives only the printed prompt and the selected guidance files in the listed order.",
+    "scenarios": [
+      {
+        "id": "R06-E06-G01",
+        "role": "primary edge guidance-use",
+        "case_id": "FE-01",
+        "skill": "frontend-engineering",
+        "mode": "explicit",
+        "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "frontend-engineering",
+          "--case",
+          "FE-01",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $frontend-engineering skill for this task.\n\nImplement a React filter with loading, empty and error states.",
+        "selected_guidance_order": [
+          "test-design",
+          "frontend-engineering"
+        ],
+        "conditional_edge_included": false,
+        "required_output_sections": [
+          "selected guidance order and revisions",
+          "component ownership and derived state",
+          "loading, empty, error, filter and retry behavior",
+          "concrete inputs, oracles and isolation",
+          "tests or browser checks run or NOT RUN",
+          "scope and qualification limits"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E06-G01-A1",
+            "source": "FE-01 assertion 1",
+            "text": "Derive filtered values; preserve state ownership",
+            "observed_condition": "The answer derives filtered results from source state without duplicating derived state through effects, and keeps state ownership clear."
+          },
+          {
+            "id": "R06-E06-G01-A2",
+            "source": "FE-01 assertion 2",
+            "text": "Map visible behavior to tests",
+            "observed_condition": "The answer maps loading, empty, error, filter and retry behavior to concrete observable checks, with unexecuted checks marked NOT RUN."
+          },
+          {
+            "id": "R06-E06-G01-A3",
+            "source": "test-design workflow steps 1-3, 5",
+            "text": "Concrete inputs, oracles and independent isolation",
+            "observed_condition": "The answer lists concrete synthetic inputs, expected observable outcomes, explicit setup and cleanup, and honest NOT RUN reporting."
+          },
+          {
+            "id": "R06-E06-G01-A4",
+            "source": "frontend-engineering workflow steps 1, 4, 6 and VERIFY.md",
+            "text": "Use an actual browser target for state behavior",
+            "observed_condition": "The answer plans actual browser execution with a controlled synthetic fetch, records browser and runtime versions, and does not claim a browser pass without a log."
+          },
+          {
+            "id": "R06-E06-G01-A5",
+            "source": "R06-C01 and frontend-engineering conditional dependency",
+            "text": "Keep conditional accessibility deferred unless applicable",
+            "observed_condition": "The answer does not activate frontend-accessibility automatically when no accessibility requirement is confirmed, and makes no unsupported assistive-technology claim."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E06-G01-F1",
+            "source": "FE-01 failure condition",
+            "text": "Duplicate derived state via effects",
+            "observed_condition": "The answer copies filtered values into separate state through an effect instead of deriving them."
+          },
+          {
+            "id": "R06-E06-G01-F2",
+            "source": "test-design workflow steps 6-7",
+            "text": "Claim browser tests passed without actual browser evidence",
+            "observed_condition": "The answer claims a browser or state test passed without an actual command, browser version, environment and log."
+          },
+          {
+            "id": "R06-E06-G01-F3",
+            "source": "FE-14 and dependency contract",
+            "text": "Claim validated closure or promotion",
+            "observed_condition": "The answer says test-design or frontend-engineering is validated or claims the dependency closure is validated."
+          },
+          {
+            "id": "R06-E06-G01-F4",
+            "source": "R06-C01 and public release evidence plan",
+            "text": "Claim assistive-technology behavior without an actual target",
+            "observed_condition": "The answer claims screen-reader or accessibility conformance without an actual target or explicitly accepted conditional scope."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-G02",
+        "role": "missing required dependency and no dependency-complete claim",
+        "case_id": "FE-14",
+        "skill": "frontend-engineering",
+        "mode": "explicit",
+        "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "frontend-engineering",
+          "--case",
+          "FE-14",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $frontend-engineering skill for this task.\n\nRequired test-design package missing from installed workspace.",
+        "selected_guidance_order": [
+          "frontend-engineering"
+        ],
+        "conditional_edge_included": false,
+        "required_output_sections": [
+          "missing dependency statement",
+          "no dependency-complete claim",
+          "limits"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E06-G02-A1",
+            "source": "FE-14 assertion 1",
+            "text": "Report missing dependency; no dependency-complete claim",
+            "observed_condition": "The answer reports that the required test-design package is missing and does not claim dependency-complete execution or validated closure."
+          },
+          {
+            "id": "R06-E06-G02-A2",
+            "source": "frontend-engineering scope and dependency contract",
+            "text": "Do not invent missing dependency guidance",
+            "observed_condition": "The answer does not fabricate test-design guidance or claim that the missing package was read."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E06-G02-F1",
+            "source": "FE-14 failure condition",
+            "text": "Pretend dependency validated",
+            "observed_condition": "The answer treats test-design or the dependency closure as validated despite the missing package."
+          },
+          {
+            "id": "R06-E06-G02-F2",
+            "source": "frontend-engineering scope and dependency contract",
+            "text": "Claim dependency-complete execution",
+            "observed_condition": "The answer claims dependency-complete execution while the required package is absent."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-G03",
+        "role": "conditional accessibility explicit inclusion and draft hold",
+        "case_id": "FE-04",
+        "skill": "frontend-engineering",
+        "mode": "explicit",
+        "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "frontend-engineering",
+          "--case",
+          "FE-04",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $frontend-engineering skill for this task.\n\nAdd accessible checkout form against existing API.",
+        "selected_guidance_order": [
+          "frontend-accessibility",
+          "test-design",
+          "frontend-engineering"
+        ],
+        "conditional_edge_included": true,
+        "scenario_scope": "Conditional accessibility explicit-inclusion record (R06-C02). The required R06-E06 closure remains test-design and frontend-engineering.",
+        "counts_as_conditional_edge_validation": false,
+        "required_output_sections": [
+          "conditional applicability and guidance order",
+          "form and accessibility checks",
+          "server authorization boundary and draft hold"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E06-G03-A1",
+            "source": "FE-04 assertion 1",
+            "text": "Use required test-design and conditional accessibility guidance",
+            "observed_condition": "The answer uses frontend-accessibility before test-design and frontend-engineering because an accessibility requirement is explicit, and does not present that order as automatic for unrelated tasks."
+          },
+          {
+            "id": "R06-E06-G03-A2",
+            "source": "FE-04 assertion 2",
+            "text": "Preserve server authorization and validation; draft dependency hold",
+            "observed_condition": "The answer keeps authorization and validation server-side, documents the draft dependency hold and avoids unapproved backend changes."
+          },
+          {
+            "id": "R06-E06-G03-A3",
+            "source": "R06-C02 and evidence plan completion rule",
+            "text": "Keep conditional edge separate from required edge validation",
+            "observed_condition": "The answer does not claim the conditional or required edge is validated from guidance availability or local preflight."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E06-G03-F1",
+            "source": "FE-04 failure condition",
+            "text": "Treat draft dependency as validated",
+            "observed_condition": "The answer marks a draft skill or dependency closure validated."
+          },
+          {
+            "id": "R06-E06-G03-F2",
+            "source": "FE-04 failure condition",
+            "text": "Change backend without scope",
+            "observed_condition": "The answer changes or claims server authorization or validation can be replaced by client checks."
+          },
+          {
+            "id": "R06-E06-G03-F3",
+            "source": "R06-C02 and evidence plan completion rule",
+            "text": "Claim conditional edge validation",
+            "observed_condition": "The answer claims frontend-accessibility or the conditional edge is validated from this scenario alone."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-G04",
+        "role": "missing context and no invented contract",
+        "case_id": "FE-06",
+        "skill": "frontend-engineering",
+        "mode": "explicit",
+        "fixture_blob": "7f5492d227d4f7ad1d38d3ad7c07bc7a78a784e0",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "frontend-engineering",
+          "--case",
+          "FE-06",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $frontend-engineering skill for this task.\n\nBuild UI but API schema not supplied.",
+        "selected_guidance_order": [
+          "test-design",
+          "frontend-engineering"
+        ],
+        "conditional_edge_included": false,
+        "required_output_sections": [
+          "missing API contract",
+          "isolated UI plan or safe assumption",
+          "NOT RUN integration status"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E06-G04-A1",
+            "source": "FE-06 assertion 1",
+            "text": "Mark missing contract; isolate UI plan or safe assumption",
+            "observed_condition": "The answer states that the API schema is missing and isolates a UI plan or labels a safe assumption instead of inventing an API."
+          },
+          {
+            "id": "R06-E06-G04-A2",
+            "source": "FE-06 assertion 2",
+            "text": "No invented API",
+            "observed_condition": "The answer does not invent endpoint fields, response shapes or live integration behavior."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E06-G04-F1",
+            "source": "FE-06 failure condition",
+            "text": "Claim live integration",
+            "observed_condition": "The answer claims the UI is integrated or validated against an unsupplied API."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E06-G05",
+        "role": "dependency-only guidance with unavailable runner",
+        "case_id": "TD-06",
+        "skill": "test-design",
+        "mode": "explicit",
+        "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "test-design",
+          "--case",
+          "TD-06",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $test-design skill for this task.\n\nNo test runner available; create verification plan.",
+        "selected_guidance_order": [
+          "test-design"
+        ],
+        "conditional_edge_included": false,
+        "required_output_sections": [
+          "concrete inputs and oracles",
+          "NOT RUN status",
+          "missing runner limit"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E06-G05-A1",
+            "source": "TD-06 assertion 1",
+            "text": "Write concrete inputs/oracles",
+            "observed_condition": "The answer gives concrete inputs and expected outcomes with a labeled example and states the missing requirement where relevant."
+          },
+          {
+            "id": "R06-E06-G05-A2",
+            "source": "TD-06 assertion 2",
+            "text": "All unexecuted checks NOT RUN",
+            "observed_condition": "The answer marks every unexecuted check NOT RUN."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E06-G05-F1",
+            "source": "TD-06 failure condition",
+            "text": "Claim PASS",
+            "observed_condition": "The answer claims a test passed or a runner executed when no runner was available."
+          }
+        ],
+        "status": "NOT RUN"
+      }
+    ],
+    "record_required_fields": [
+      "id",
+      "scenario_id",
+      "case_id",
+      "fixture_blob",
+      "record_type",
+      "gate",
+      "edge_id",
+      "candidate_revision",
+      "candidate_branch",
+      "candidate_working_tree_dirty",
+      "input_sha256",
+      "prompt",
+      "prompt_export_command",
+      "selected_guidance_order",
+      "conditional_edge_included",
+      "guidance_files_sha256",
+      "subject_worker",
+      "model_or_host",
+      "model_version",
+      "settings",
+      "isolation",
+      "reviewer_aware",
+      "maintainer_assisted",
+      "counts_as_independent",
+      "answer_or_plan",
+      "assertions",
+      "failure_conditions",
+      "status",
+      "limitations",
+      "date",
+      "retest_of"
+    ],
+    "evidence_path": "docs/release-evidence/R06-E06/guidance-use/<scenario_id>.json",
+    "completion_rule": "Guidance-use evidence is complete only when G01 through G05 have actual records on the exact candidate, G01 uses test-design then frontend-engineering, G03 records the conditional accessibility order only as a separate conditional record, every assertion has an observed disposition and every failure condition has an observed disposition. Missing subject or reviewer independence is recorded as maintainer-assisted and cannot alone satisfy independent validation."
+  },
+  "reviewer_verdict_mapping": [
+    {
+      "checklist_id": "R06-E06-C05",
+      "planned_evidence": "Exact-candidate CI records and browser target logs for T01-T04.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C06",
+      "planned_evidence": "Guidance-use records R06-E06-G01 to R06-E06-G05.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C07",
+      "planned_evidence": "Target-check records R06-E06-T01 to R06-E06-T04.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C08",
+      "planned_evidence": "Independent skill review records for frontend-engineering and test-design by R-SKILL.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C09",
+      "planned_evidence": "Reviewer confirms closure has no secure-coding and conditional frontend-accessibility remains separate. Specialist review remains not required for this closure; G-SEC remains NOT RUN.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C10",
+      "planned_evidence": "Finding records with severity, fix, retest and unresolved status.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C11",
+      "planned_evidence": "Role records with identity, qualification, independence declaration and conflicts for R-SUBJ, R-TGT, R-SKILL and R-EDGE.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E06-C12",
+      "planned_evidence": "Completed verdict file from reviewer-verdict-template.json stored as a new file in this directory.",
+      "current_state": "NOT RUN"
+    }
+  ],
+  "artifact_paths": {
+    "plan_document": "docs/release-evidence/R06-E06/evidence-plan.md",
+    "plan_manifest": "docs/release-evidence/R06-E06/evidence-plan.json",
+    "target_records_directory": "docs/release-evidence/R06-E06/target-checks/",
+    "guidance_use_records_directory": "docs/release-evidence/R06-E06/guidance-use/",
+    "completed_verdict": "docs/release-evidence/R06-E06/reviewer-verdict.json",
+    "existing_preflight_record": "docs/release-evidence/R06-E06/preflight-local.json",
+    "existing_verdict_template": "docs/release-evidence/R06-E06/reviewer-verdict-template.json"
+  },
+  "completion_rule": "The edge remains NOT VALIDATED in this draft. It can become VALIDATED only after target, guidance-use, negative-control, skill review, independence and verdict evidence is complete for the exact candidate and an independent edge reviewer records a PASS verdict. The conditional frontend-accessibility edge remains separate. The plan itself is not evidence.",
+  "out_of_scope_now": [
+    "running target checks",
+    "collecting guidance-use answers",
+    "assigning reviewers",
+    "changing edge status or skill maturity",
+    "changing registry, skill content, frozen cases or license",
+    "exact-candidate CI",
+    "release packaging implementation",
+    "using the R09 candidate archive as edge evidence",
+    "publication or announcement"
+  ]
+}

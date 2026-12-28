@@ -28,4 +28,8 @@ Decisions below are planning baselines, not completed architecture ADRs. Revisit
 
 ## R01 decision — 2026-12-16
 
-D014: owner authorized manual-first qualification without mandatory external native agents. ADR 0012 records exact scope and rationale. D002 zero-cost, D011 independent review, D012 authority and D013 evidence honesty unchanged. No release or native compatibility claims; 483-session native plan preserved as optional integration backlog. Next R02 technical review.
+D014: owner authorized manual-first qualification without mandatory external native agents. ADR 0012 records exact scope and rationale. D002 zero-cost, D011 independent review, D012 authority and D013 evidence honesty unchanged. No release or native compatibility claims; 483-session native plan preserved as optional integration backlog.
+
+## Installer preview decision — 2026-12-19
+
+D015: owner requested a universal multi-agent installation system. ADR 0013 records a local Python installer preview with adapter metadata, per-file ownership, rollback, dependency closure and explicit draft opt-in. No new runtime, publication, skill promotion or native compatibility claim. Release remains NO-GO.

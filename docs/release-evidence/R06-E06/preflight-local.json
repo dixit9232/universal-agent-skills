@@ -1,0 +1,254 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "R06-E06-PREFLIGHT-LOCAL-2026-12-28",
+  "record_type": "local_structural_preflight",
+  "gate": "G-DEP",
+  "edge_id": "R06-E06",
+  "parent": "frontend-engineering",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "frontend-engineering"
+  ],
+  "conditional_edge": {
+    "parent": "frontend-engineering",
+    "dependency": "frontend-accessibility",
+    "default_disposition": "DEFERRED - NOT AUTOMATIC",
+    "explicit_inclusion_condition": "Include only after explicit applicability review (R06-C02); then read frontend-accessibility before test-design and frontend-engineering.",
+    "counts_as_required_edge_validation": false
+  },
+  "as_of": "2026-12-28",
+  "scope": "Local structural preflight only. No skill execution, browser target check, native host session or independent review.",
+  "evidence_status": "SCOPED PASS - LOCAL STRUCTURAL PREFLIGHT ONLY",
+  "edge_status": "NOT VALIDATED",
+  "target_checks": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "reviewer": "NOT ASSIGNED",
+  "counts_as_independent": false,
+  "counts_as_edge_validation": false,
+  "candidate": {
+    "git_head": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "branch": "freebuff/cedd1c3cfd14c4944346560e",
+    "working_tree_dirty": true,
+    "note": "Local uncommitted working tree snapshot. HEAD alone does not pin the inputs. The SHA-256 values below pin the files used for this record. No commit, tag, release package or publication was created.",
+    "python_version": "3.12.3",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "environment_note": "Local isolated Python 3.12.3 environment using exact requirements.lock versions; not the declared Python 3.13.x target, not exact-candidate cross-platform CI and not an independent environment."
+  },
+  "inputs_sha256": {
+    "registry/registry.json": "b235a10a7223e43dc43c42510ee59f660a47d6897bc8a13bf047b18ab127a160",
+    "docs/r06-composition.json": "e5cad5e27baa13e5aa130f4d16ac0910244f4b85d7fe0637dee379c885ea4494",
+    "tools/selection_plan.py": "3b3dcc604007038a11f57cfa19b54f580cc9713737351b414e1bb7b723dad572",
+    "tools/uas.py": "3c9ab8ed8f4512c46f0412ac81387de8b379895713012e254d0ff32ab6c69fff",
+    "skills/frontend-engineering/SKILL.md": "ab8595a27aa6994c660483930df4f1e2e2f4d3002005df1b5c8626ee4464894c",
+    "skills/frontend-engineering/skill.yaml": "50d1d6624debbb6b88d79afc3a3cc894cf4d85e45efde704ae6637b9caf46c23",
+    "skills/test-design/SKILL.md": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+    "skills/test-design/skill.yaml": "3fa496c50ab8df265f67106d18a56779ff989b69073273be571f9a1b008cc48f",
+    "skills/frontend-accessibility/SKILL.md": "a927710f0c43917941e2d6f898d366ec948c2d7319c5658e681b2cb49f22b798",
+    "skills/frontend-accessibility/skill.yaml": "2d3aa6e1ca80f6b82ef1e1d524834a5b5318ddd28366817c83de16fd06aeeacb"
+  },
+  "source_validation": {
+    "method": "tools.uas.build during local preflight collection",
+    "diagnostics": [],
+    "canonical_skills": 12,
+    "registry_edge": {
+      "parent": "frontend-engineering",
+      "parent_maturity": "draft",
+      "parent_required_dependencies": [
+        "test-design"
+      ],
+      "parent_conditional_dependencies": [
+        {
+          "id": "frontend-accessibility",
+          "when": "Changed browser UI, interaction, semantic structure, focus, forms, navigation or responsive behavior has applicable accessibility requirements."
+        }
+      ],
+      "dependency": "test-design",
+      "dependency_maturity": "draft",
+      "dependency_required_dependencies": [],
+      "dependency_conditional_dependencies": [],
+      "conflicts": []
+    }
+  },
+  "checks": [
+    {
+      "id": "R06-E06-POS",
+      "purpose": "Required-edge positive preflight in draft-review mode; conditional accessibility edge stays deferred",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "frontend-engineering",
+        "--allow",
+        "frontend-engineering",
+        "--allow",
+        "test-design",
+        "--draft-review"
+      ],
+      "exit_code": 0,
+      "stdout_json": {
+        "deferred": [
+          "frontend-engineering:frontend-accessibility"
+        ],
+        "execution_authorized": false,
+        "mode": "draft-review",
+        "order": [
+          "test-design",
+          "frontend-engineering"
+        ],
+        "reasons": [
+          "explicit-selection",
+          "no-execution"
+        ],
+        "requested": [
+          "frontend-engineering"
+        ],
+        "schema_version": "0.1.0",
+        "status": "review-only",
+        "supporting": [
+          "test-design"
+        ],
+        "unvalidated": [
+          "frontend-engineering",
+          "test-design"
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "R06-E06-COND-EXPLICIT",
+      "purpose": "Explicit conditional accessibility inclusion in draft-review mode (R06-C02); separate conditional record only",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "frontend-engineering",
+        "--allow",
+        "frontend-engineering",
+        "--allow",
+        "test-design",
+        "--allow",
+        "frontend-accessibility",
+        "--include-conditional",
+        "frontend-engineering:frontend-accessibility",
+        "--draft-review"
+      ],
+      "exit_code": 0,
+      "stdout_json": {
+        "deferred": [],
+        "execution_authorized": false,
+        "mode": "draft-review",
+        "order": [
+          "frontend-accessibility",
+          "test-design",
+          "frontend-engineering"
+        ],
+        "reasons": [
+          "explicit-selection",
+          "no-execution"
+        ],
+        "requested": [
+          "frontend-engineering"
+        ],
+        "schema_version": "0.1.0",
+        "status": "review-only",
+        "supporting": [
+          "frontend-accessibility",
+          "test-design"
+        ],
+        "unvalidated": [
+          "frontend-accessibility",
+          "frontend-engineering",
+          "test-design"
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "R06-E06-NEG-MISSING",
+      "purpose": "Missing required dependency must block",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "frontend-engineering",
+        "--allow",
+        "frontend-engineering",
+        "--draft-review"
+      ],
+      "exit_code": 1,
+      "stdout_json": {
+        "deferred": [
+          "frontend-engineering:frontend-accessibility"
+        ],
+        "execution_authorized": false,
+        "mode": "draft-review",
+        "order": [],
+        "reasons": [
+          "not-allowed"
+        ],
+        "requested": [
+          "frontend-engineering"
+        ],
+        "schema_version": "0.1.0",
+        "status": "blocked",
+        "supporting": [],
+        "unvalidated": [
+          "frontend-engineering"
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "R06-E06-NEG-VALIDATED",
+      "purpose": "Validated-only mode must block the draft closure",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "frontend-engineering",
+        "--allow",
+        "frontend-engineering",
+        "--allow",
+        "test-design"
+      ],
+      "exit_code": 1,
+      "stdout_json": {
+        "deferred": [
+          "frontend-engineering:frontend-accessibility"
+        ],
+        "execution_authorized": false,
+        "mode": "validated-only",
+        "order": [],
+        "reasons": [
+          "unvalidated-dependency-or-selection"
+        ],
+        "requested": [
+          "frontend-engineering"
+        ],
+        "schema_version": "0.1.0",
+        "status": "blocked",
+        "supporting": [],
+        "unvalidated": [
+          "frontend-engineering",
+          "test-design"
+        ]
+      },
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "Structural preflight only. No browser, DOM, React, target application or skill instruction was executed.",
+    "No actual guidance-use record, assertion-by-assertion analysis or failure-condition disposition exists.",
+    "No independent reviewer reviewed this record. Reviewer is not assigned.",
+    "Target checks are NOT RUN. Independent review is NOT RUN.",
+    "This record does not validate R06-E06, the conditional frontend-accessibility edge, any skill maturity or any public release gate.",
+    "The candidate is an uncommitted local working tree on the recorded HEAD; exact-candidate cross-platform CI is NOT RUN.",
+    "No release packaging, release tag, publisher setup or publication was performed."
+  ]
+}

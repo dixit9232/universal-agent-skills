@@ -1,0 +1,19 @@
+# R06-E05-T02 raw log
+# collected_at: 2026-12-21T11:31:07Z
+# head: 10c32db63b292897a2c78b085a481cd722f019c8
+# branch: freebuff/cedd1c3cfd14c4944346560e
+# dirty: true
+# command: .venv/bin/python -m unittest tests.r06_e05.target_checks.SQLiteMigrationTargets -v
+# python: 3.12.3
+# sqlite: 3.45.1
+test_collision_preflight_blocks_migration (tests.r06_e05.target_checks.SQLiteMigrationTargets.test_collision_preflight_blocks_migration) ... R06_E05_TARGET {"case_ids": ["DD-01", "DD-13"], "collision_groups": 1, "engine": "SQLite", "engine_version": "3.45.1", "fixture": "FIX-E05-SQLITE-02", "migration_exit_code": 1, "phase": "collision", "rows_unchanged": true, "scenario": "R06-E05-T02", "scope": "supplemental SQLite only; not proof of PostgreSQL or MySQL behavior", "unique_index_absent": true}
+ok
+test_forward_migration_constraint_and_restore (tests.r06_e05.target_checks.SQLiteMigrationTargets.test_forward_migration_constraint_and_restore) ... R06_E05_TARGET {"batches": 2, "case_ids": ["DD-01", "DD-13"], "distinct_tenant_allowed": true, "dump_restore_verified": true, "duplicate_rejected": true, "engine": "SQLite", "engine_version": "3.45.1", "fixture": "FIX-E05-SQLITE-02", "phase": "forward", "rejected_state_unchanged": true, "rows_preserved": 3, "scenario": "R06-E05-T02", "scope": "supplemental SQLite only; not proof of PostgreSQL or MySQL behavior"}
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.085s
+
+OK
+# exit_code: 0
+# finished_at: 2026-12-21T11:31:08Z

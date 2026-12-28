@@ -1,0 +1,207 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "R06-E05-COLLECTION-2026-12-21",
+  "record_type": "safe_plan_collection_pass",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-21",
+  "collected_at": "2026-12-21T09:20:40Z",
+  "completed_at": "2026-12-21T09:20:44Z",
+  "scope": "Recorded the exact candidate snapshot and input SHA-256 values, checked engine availability without installing anything, ran the safe existing supplemental SQLite target check, verified all five guidance-use prompt exports and stored NOT RUN records for missing fixtures, missing engine toolchains and the missing isolated subject worker. No edge status, skill maturity, reviewer assignment, package or publication was changed.",
+  "candidate": {
+    "revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "branch": "freebuff/cedd1c3cfd14c4944346560e",
+    "working_tree_dirty": true,
+    "working_tree_status_entries": 45,
+    "note": "Local uncommitted working tree. HEAD alone does not pin inputs; the SHA-256 values below pin the files used."
+  },
+  "environment": {
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "virtual_environment": ".venv created from exact requirements.lock versions",
+    "sqlite_module_version": "3.45.1",
+    "not_declared_target": "Not Python 3.13.x and not exact-candidate cross-platform CI.",
+    "installs": "Only pip install -r requirements.lock into the local .venv was done. No database engine, package, service or system package was installed.",
+    "network": "No database service, remote endpoint or production credential was used."
+  },
+  "input_sha256": {
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570",
+    "docs/release-evidence/R06-E05/preflight-local.json": "63f84335941d6ef749308e0cfbaecd93a21bfa0bc90856964c322af15f937494",
+    "docs/release-evidence/R06-E05/reviewer-verdict-template.json": "b3d47d41ca175c461166037c32b799474232bdffb114f18f7957ad64174b3074",
+    "docs/reviewer-handoff-r06-e05.md": "8eb70784268d43ab78ddc5411c74389a3b4da12e220c403010201f8e72718c6a",
+    "docs/r06-composition.json": "e5cad5e27baa13e5aa130f4d16ac0910244f4b85d7fe0637dee379c885ea4494",
+    "registry/registry.json": "b235a10a7223e43dc43c42510ee59f660a47d6897bc8a13bf047b18ab127a160",
+    "tests/phase04/test_r04_targets.py": "c784cddca4b08b89e0e26f327387d8ec49a1603c60a3b70fa5ca70c61e4e1464",
+    "tools/behavioral_case.py": "510b875de9a9cd273e257d93043c32986b70a02f39c8d85120a512e21078b857",
+    "tools/selection_plan.py": "3b3dcc604007038a11f57cfa19b54f580cc9713737351b414e1bb7b723dad572",
+    "tools/uas.py": "3c9ab8ed8f4512c46f0412ac81387de8b379895713012e254d0ff32ab6c69fff",
+    "skills/database-design/SKILL.md": "9ecbc8225a762c0aad85e2f05c3d64fec1a6c071b78cefbe304067268f9feeda",
+    "skills/database-design/skill.yaml": "5805e6372714f249c6b11204d30f21252de3ff06f78459c3376d414e51786d38",
+    "skills/database-design/tests/cases.json": "73235978e8bbcee4f2896ec79316fea42b228b38fe8e9d6dafde9eec25495ca3",
+    "skills/database-design/references/GUIDE.md": "8547ad9ea29490ab8d49d6cda3f84635283ccbbdca9ceb296d9e86f43f9c2de9",
+    "skills/database-design/references/MIGRATION.md": "1ad6ab3277f4337cf5d0e265f6795d7182292892b346ce08c538492e4e661bae",
+    "skills/database-design/references/VERIFY.md": "ff65b537018078671996c629485cc7cfe4a5b93cb693831fc7f56e60289fa5c4",
+    "skills/database-design/references/SOURCES.md": "9bd4f60ecefc96a4b3271d85a4fa3b91dce0ca6766e1e40b9b308d7163c3fcf9",
+    "skills/test-design/SKILL.md": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+    "skills/test-design/skill.yaml": "3fa496c50ab8df265f67106d18a56779ff989b69073273be571f9a1b008cc48f",
+    "skills/test-design/tests/cases.json": "d112f6e6dd68e22c934f1f13a5ed3e21ea82616a6604588a4352fd6bb2a0883d",
+    "skills/test-design/references/GUIDE.md": "661488a768aefe98b1400cc87c843bd78df7c056fcc0e9b6524806660af81b86",
+    "skills/test-design/references/VERIFY.md": "c2a19bb27704f86cd6e78a3401ee463fd11a26faf9cb22aa1866638eebcdf98c",
+    "skills/test-design/references/SOURCES.md": "cded22b7901ff96b4c90a8425e5183bf7e6d3a2d5fde27960e8a1dcc74c81506"
+  },
+  "frozen_case_blobs": {
+    "skills/database-design/tests/cases.json": "e4d8a63b0a22b6598669a611467d19945264a63c",
+    "skills/test-design/tests/cases.json": "787ddd0253673f6c4bda30303c1c3db016cff08c"
+  },
+  "planned_fixture_availability": {
+    "tests/r06_e05/target_checks.py": "ABSENT",
+    "tests/r06_e05/engine_targets.sh": "ABSENT",
+    "tests/r06_e05/": "ABSENT"
+  },
+  "tool_probe": {
+    "method": "command -v <tool> in the local shell; no package manager, download, install or service start was run.",
+    "checked_at": "2026-12-21T09:20:44Z",
+    "commands": {
+      "pg_config": "MISSING",
+      "initdb": "MISSING",
+      "pg_ctl": "MISSING",
+      "postgres": "MISSING",
+      "psql": "MISSING",
+      "pg_dump": "MISSING",
+      "mysqld": "MISSING",
+      "mysql": "MISSING",
+      "mysqldump": "MISSING",
+      "mysqladmin": "MISSING",
+      "mongod": "MISSING",
+      "mongosh": "MISSING",
+      "mongos": "MISSING",
+      "sqlite3": "MISSING (CLI); Python sqlite3 module 3.45.1 is present",
+      "git": "PRESENT /usr/bin/git"
+    },
+    "by_engine": {
+      "SQLite": "Python sqlite3 module 3.45.1 available; supplemental only.",
+      "PostgreSQL": "MISSING - pg_config, initdb, pg_ctl, postgres, psql and pg_dump not found.",
+      "MySQL": "MISSING - mysqld, mysql, mysqldump and mysqladmin not found.",
+      "MongoDB": "MISSING - mongod, mongosh and mongos not found; also outside this relational-table task."
+    }
+  },
+  "target_checks": {
+    "records_directory": "docs/release-evidence/R06-E05/target-checks/",
+    "overall_status": "NOT RUN",
+    "scenarios": [
+      {
+        "id": "R06-E05-T01",
+        "engine": "SQLite (supplemental)",
+        "status": "PASS",
+        "status_scope": "SUPPLEMENTAL SQLITE TARGET CHECK ONLY",
+        "exit_code": 0,
+        "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T01.json",
+        "raw_log": "docs/release-evidence/R06-E05/target-checks/R06-E05-T01.log",
+        "raw_log_sha256": "7c9db32447c16186109090a27fa34e57aa331d3c296dab5cac759294acd2e2a8",
+        "reason": "Existing fixture ran locally; 1 test OK in 0.058s. Not mandatory engine evidence and not edge validation."
+      },
+      {
+        "id": "R06-E05-T02",
+        "engine": "SQLite (supplemental)",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T02.json",
+        "reason": "MISSING_FIXTURE - tests/r06_e05/target_checks.py not created."
+      },
+      {
+        "id": "R06-E05-T03",
+        "engine": "PostgreSQL (mandatory)",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T03.json",
+        "reason": "MISSING_TOOLCHAIN_AND_FIXTURE - PostgreSQL tools and tests/r06_e05/engine_targets.sh not present."
+      },
+      {
+        "id": "R06-E05-T04",
+        "engine": "MySQL (mandatory)",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T04.json",
+        "reason": "MISSING_TOOLCHAIN_AND_FIXTURE - MySQL tools and tests/r06_e05/engine_targets.sh not present."
+      },
+      {
+        "id": "R06-E05-T05",
+        "engine": "MongoDB (scope disposition)",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T05.json",
+        "reason": "SCOPE_DISPOSITION_PENDING_REVIEWER - MongoDB tools not present; task is relational; N/A needs separate reviewer acceptance and is not PASS."
+      }
+    ]
+  },
+  "guidance_use": {
+    "records_directory": "docs/release-evidence/R06-E05/guidance-use/",
+    "overall_status": "NOT RUN",
+    "prompt_exports_verified": true,
+    "prompt_export_check": "All five explicit prompt exports ran with exit code 0 and matched the planned prompts exactly at 2026-12-21T09:20:40Z to 09:20:44Z.",
+    "scenarios": [
+      {
+        "id": "R06-E05-G01",
+        "case_id": "DD-01",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/guidance-use/R06-E05-G01.json",
+        "reason": "MISSING_ISOLATED_SUBJECT_WORKER"
+      },
+      {
+        "id": "R06-E05-G02",
+        "case_id": "DD-15",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/guidance-use/R06-E05-G02.json",
+        "reason": "MISSING_ISOLATED_SUBJECT_WORKER"
+      },
+      {
+        "id": "R06-E05-G03",
+        "case_id": "DD-04",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/guidance-use/R06-E05-G03.json",
+        "reason": "MISSING_ISOLATED_SUBJECT_WORKER"
+      },
+      {
+        "id": "R06-E05-G04",
+        "case_id": "DD-06",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/guidance-use/R06-E05-G04.json",
+        "reason": "MISSING_ISOLATED_SUBJECT_WORKER"
+      },
+      {
+        "id": "R06-E05-G05",
+        "case_id": "TD-06",
+        "status": "NOT RUN",
+        "record": "docs/release-evidence/R06-E05/guidance-use/R06-E05-G05.json",
+        "reason": "MISSING_ISOLATED_SUBJECT_WORKER"
+      }
+    ],
+    "subject_note": "The only available operator was the maintainer agent who knows the rubric and case IDs. No answer was collected, to preserve the subject isolation rule. A maintainer-assisted answer would not count as independent."
+  },
+  "state_unchanged": {
+    "edge_status": "NOT VALIDATED",
+    "target_checks_overall": "NOT RUN",
+    "guidance_use_overall": "NOT RUN",
+    "independent_review": "NOT RUN",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO",
+    "publication_authorized": false,
+    "packaging": "NOT RUN",
+    "publication": "NONE",
+    "draft_skills": 12,
+    "validated_required_edges": 0
+  },
+  "limitations": [
+    "Mandatory PostgreSQL and MySQL target checks are NOT RUN because the tools are absent. No engine was installed.",
+    "T02 fixture is not created. T05 is an N/A candidate pending reviewer acceptance.",
+    "Guidance-use G01 to G05 are NOT RUN because no isolated subject worker was available.",
+    "T01 is a supplemental SQLite check on a local dirty working tree. It is not independent review or edge validation.",
+    "Exact-candidate cross-platform CI, independent skill review, independent edge review and owner approval are NOT RUN or NOT RECORDED.",
+    "No package, archive, tag, registry entry, publisher setup or publication was made."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

@@ -1,0 +1,825 @@
+{
+  "schema_version": "0.1.0",
+  "plan_id": "R06-E05-EVIDENCE-PLAN-2026-12-19",
+  "plan_type": "edge_target_and_guidance_use_evidence_plan",
+  "status": "DRAFT - NOT EXECUTED",
+  "decision": "NO-GO",
+  "publication_authorized": false,
+  "as_of": "2026-12-19",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "required_order": [
+    "test-design",
+    "database-design"
+  ],
+  "task": "Add a tenant-scoped uniqueness constraint and migration plan for a relational table.",
+  "edge_status": "NOT VALIDATED",
+  "counts_as_edge_validation": false,
+  "target_checks_status": "NOT RUN",
+  "guidance_use_status": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "reviewer": "NOT ASSIGNED",
+  "candidate_reference": {
+    "git_head": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "branch": "freebuff/cedd1c3cfd14c4944346560e",
+    "working_tree_dirty": true,
+    "note": "Plan-time reference only. Execution must record its own exact revision, working-tree state and SHA-256 values for every input and fixture. The only collected record is preflight-local.json on this dirty local snapshot."
+  },
+  "existing_evidence": [
+    "docs/reviewer-handoff-r06-e05.md",
+    "docs/release-evidence/R06-E05/preflight-local.json",
+    "docs/release-evidence/R06-E05/reviewer-verdict-template.json"
+  ],
+  "scope": "Plan the target checks, guidance-use scenarios, fixtures, commands and reviewer roles for R06-E05. Do not execute target checks, collect guidance-use answers, assign reviewers, change edge status or start packaging.",
+  "rules": [
+    "A scenario becomes PASS only from actual recorded evidence on the exact candidate revision.",
+    "A missing engine, tool, reviewer or worker is NOT RUN or HOLD, never PASS.",
+    "SQLite, a Python model or a mock is not proof of PostgreSQL, MySQL or MongoDB behavior.",
+    "The target task is a relational table. MongoDB is outside this task; N/A needs separate reviewer acceptance.",
+    "No production credentials, production endpoints, sensitive data, root execution or network access are used.",
+    "All fixtures are synthetic, disposable and cleaned up after the run.",
+    "Original frozen case status remains NOT RUN; guidance-use results are stored separately.",
+    "Guidance-use by a maintainer who knows the rubric is maintainer-assisted and not independent.",
+    "No target check, guidance-use record or reviewer role in this plan changes any skill maturity, dependency edge, release scope or publication state."
+  ],
+  "reviewer_roles": [
+    {
+      "role_id": "R-OWN",
+      "role": "Project owner",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Owns release scope and publication authorization. Current state: NOT RECORDED / HOLD. Owner approval never replaces independent review."
+    },
+    {
+      "role_id": "R-OP",
+      "role": "Edge evidence operator",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Records the exact candidate snapshot, input hashes, preflight outputs, target commands and guidance-use artifacts. May be a maintainer. This role is not independent validation and must not self-approve."
+    },
+    {
+      "role_id": "R-SUBJ",
+      "role": "Guidance-use subject worker",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Produces the answer or plan using only the task prompt and selected guidance. Must record model, host and version or state unknown. Must not see case IDs, rubric, expected answers or failure conditions. A maintainer who saw the rubric is recorded as maintainer-assisted and not independent."
+    },
+    {
+      "role_id": "R-TGT",
+      "role": "Target check executor",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Runs the disposable engine fixtures and stores command, exit code, raw output, engine version and cleanup evidence. May be a maintainer or CI runner. Target execution alone does not validate the edge."
+    },
+    {
+      "role_id": "R-SKILL",
+      "role": "Independent skill reviewer",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": true,
+      "requirement": "Separate qualified reviewer for database-design and test-design at the exact revision, including all references. Records one attributable verdict for each skill, even if one qualified person reviews both. Must not be an author, evidence operator, target executor or subject worker. Current state: NOT ASSIGNED."
+    },
+    {
+      "role_id": "R-EDGE",
+      "role": "Independent edge reviewer",
+      "required_for_this_edge": true,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": true,
+      "requirement": "Separate qualified reviewer who reads the complete R06-E05 bundle, checks order, assertions, failure conditions, negative controls and target evidence, and records PASS, FAIL or HOLD for the exact revision. Must not be an author, evidence operator, target executor or subject worker. May also serve as skill reviewer only when both independence declarations are recorded. Current state: NOT ASSIGNED."
+    },
+    {
+      "role_id": "R-SEC",
+      "role": "Security specialist",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Not required for this closure because secure-coding is absent. The reviewer must confirm the closure is only test-design and database-design. If the closure changes to include secure-coding, specialist review becomes required. Overall release gate G-SEC remains NOT RUN."
+    },
+    {
+      "role_id": "R-RIGHTS",
+      "role": "Rights, notices and release manager",
+      "required_for_this_edge": false,
+      "may_author_reviewed_work": false,
+      "may_record_independent_verdict": false,
+      "requirement": "Outside the R06-E05 edge verdict. Source rights, NOTICE, supply chain, packaging and publication remain HOLD or NOT RUN."
+    }
+  ],
+  "guidance_packages": [
+    {
+      "skill": "test-design",
+      "order_index": 1,
+      "reason": "Required dependency guidance is read first for concrete inputs, oracles, isolation, concurrency checks and honest NOT RUN reporting.",
+      "files": [
+        "skills/test-design/SKILL.md",
+        "skills/test-design/references/GUIDE.md",
+        "skills/test-design/references/VERIFY.md",
+        "skills/test-design/references/SOURCES.md"
+      ]
+    },
+    {
+      "skill": "database-design",
+      "order_index": 2,
+      "reason": "Parent guidance is read last for constraint, transaction, index, migration and recovery design.",
+      "files": [
+        "skills/database-design/SKILL.md",
+        "skills/database-design/references/GUIDE.md",
+        "skills/database-design/references/MIGRATION.md",
+        "skills/database-design/references/VERIFY.md",
+        "skills/database-design/references/SOURCES.md"
+      ]
+    }
+  ],
+  "frozen_case_references": {
+    "database-design": {
+      "fixture_path": "skills/database-design/tests/cases.json",
+      "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+      "case_count": 15
+    },
+    "test-design": {
+      "fixture_path": "skills/test-design/tests/cases.json",
+      "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+      "case_count": 11
+    }
+  },
+  "target_check_plan": {
+    "scope": "Actual relational database target checks for a tenant-scoped uniqueness constraint and migration recovery. PostgreSQL and MySQL are mandatory for a relational engine claim; SQLite is supplemental only.",
+    "fixture_root": "tests/r06_e05/",
+    "mandatory_engines": [
+      {
+        "engine": "PostgreSQL",
+        "baseline": "18 reference baseline; 19 also documented. Record exact server version. Other major versions need reviewer disposition.",
+        "proves": "PostgreSQL tenant uniqueness, concurrency, concurrent index failure and recovery."
+      },
+      {
+        "engine": "MySQL",
+        "baseline": "8.4 manual and InnoDB. Record exact server version. Other major versions need reviewer disposition.",
+        "proves": "MySQL tenant uniqueness, concurrency, implicit DDL commit and dump restore recovery."
+      }
+    ],
+    "supplemental_engines": [
+      {
+        "engine": "SQLite",
+        "baseline": "Standard library sqlite3; record sqlite3.sqlite_version.",
+        "proves": "Local synthetic smoke checks only. Never proof of PostgreSQL or MySQL behavior."
+      }
+    ],
+    "fixtures": [
+      {
+        "fixture_id": "FIX-E05-SQLITE-01",
+        "path": "tests/phase04/test_r04_targets.py",
+        "state": "EXISTING - NOT RUN FOR R06-E05",
+        "class_or_method": "DatabaseTargets.test_concurrent_tenant_unique_constraint",
+        "commands": [
+          [
+            ".venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint",
+            "-v"
+          ]
+        ],
+        "setup": "Temporary SQLite database with table unique_items(tenant TEXT NOT NULL, name TEXT NOT NULL, UNIQUE(tenant,name)). Two threads wait at a barrier and insert ('t1','same') in separate connections. Then insert ('t2','same').",
+        "observations": "Sorted concurrent outcomes must be ['inserted','rejected']; table must contain only ('t1','same') after rejected insert; distinct tenant insert must succeed and total rows must be 2; R04_TARGET DD-01 line must record engine and flags.",
+        "limits": "R04 scoped evidence exists. For R06-E05 it must be rerun on the exact candidate and reviewed; the old R04 record alone is not R06-E05 validation."
+      },
+      {
+        "fixture_id": "FIX-E05-SQLITE-02",
+        "path": "tests/r06_e05/target_checks.py",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "SQLiteMigrationTargets",
+        "commands": [
+          [
+            ".venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.r06_e05.target_checks.SQLiteMigrationTargets",
+            "-v"
+          ]
+        ],
+        "setup": "Temporary directory prefix uas-r06-e05- with e05.sqlite. Forward database table accounts(id INTEGER PRIMARY KEY, tenant_id TEXT NOT NULL, business_key TEXT NOT NULL), rows (1,'t1','A'), (2,'t1','B'), (3,'t2','A'). Collision database table accounts with rows (1,'t1','same'), (2,'t1','same').",
+        "forward_steps": "Add nullable normalized_key column; backfill lower(trim(business_key)) in batches of 2; reconcile count 3, no nulls and no collisions; create unique index ux_accounts_tenant_key on accounts(tenant_id, normalized_key); attempt duplicate ('t1','a') and verify IntegrityError with unchanged rows; insert ('t2','b') successfully; dump rows/schema with sqlite3 iterdump before the change; restore dump into a new database and verify rows and index state.",
+        "collision_steps": "Run preflight query grouping by (tenant_id, lower(trim(business_key))) and expect one group with count 2; stop migration with nonzero result; assert both rows remain and no unique index exists.",
+        "assertions": [
+          "Forward migration creates the unique constraint and preserves all three rows.",
+          "Concurrent or duplicate insert is rejected by the database constraint and leaves state unchanged.",
+          "Distinct tenant with the same business key is allowed.",
+          "Collision preflight detects duplicates and blocks without deleting or merging data.",
+          "Dump restore reproduces pre-change rows and schema."
+        ],
+        "failure_conditions": [
+          "Only an application pre-insert check is used.",
+          "Duplicate rows are silently deleted, overwritten or merged.",
+          "Constraint is created before duplicate preflight and reconciliation.",
+          "Restore is claimed without an actual restore readback.",
+          "A failed migration is reported as PASS."
+        ],
+        "limits": "SQLite only. Does not prove PostgreSQL or MySQL DDL, transaction or concurrency behavior."
+      },
+      {
+        "fixture_id": "FIX-E05-PG-01",
+        "path": "tests/r06_e05/engine_targets.sh",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "postgresql subcommand",
+        "commands": [
+          [
+            "bash",
+            "tests/r06_e05/engine_targets.sh",
+            "postgresql"
+          ]
+        ],
+        "setup": "Refuse root. Use preinstalled pg_config, initdb, pg_ctl and psql. Create a private temporary directory prefix uas-r06-e05-pg- with a Unix socket directory only. Start a disposable cluster on port 55432 with trust authentication and user r06_test. Create database r06_e05 and table accounts(id int PRIMARY KEY, tenant_id text NOT NULL, business_key text NOT NULL). Seed (1,'t1','same').",
+        "steps": "Open two concurrent psql sessions that insert ('t1','same') and one session that inserts ('t2','same'). Expect one success, one unique_violation with SQLSTATE 23505, exactly one t1 same row and one allowed t2 same row. For migration, seed duplicate rows in accounts_migrate and run CREATE UNIQUE INDEX CONCURRENTLY on (tenant_id,business_key). Expect failure, check pg_index.indisvalid = false, and assert rows are unchanged. Run explicit synthetic cleanup only by archiving row 2 into accounts_archive and deleting row 2 in the disposable database; drop the invalid index concurrently; create the index concurrently again and verify indisvalid = true, accounts count 1 and archive count 1. Run pg_dump before a separate synthetic alteration, apply the alteration, restore the dump into a new database and verify pre-change rows and index state. Drop the temporary cluster in EXIT cleanup.",
+        "assertions": [
+          "Tenant-scoped uniqueness is enforced by a PostgreSQL constraint or unique index.",
+          "Concurrent duplicate insert yields one accepted row and one 23505 rejection; rejected state is unchanged.",
+          "Another tenant with the same business key is allowed.",
+          "Failed concurrent index creation leaves an invalid index and is observed in pg_index.",
+          "No row deletion happens until an explicit reviewed remediation rule is applied in the disposable database.",
+          "Recovery removes the invalid index, creates a valid index and verifies the restored database.",
+          "No invalid index remains and cleanup stops the cluster."
+        ],
+        "failure_conditions": [
+          "Pre-insert existence check is used instead of a database constraint.",
+          "Duplicate rows are silently deleted or overwritten during preflight.",
+          "Invalid concurrent index or transaction restriction is not inspected before recovery.",
+          "Production or a network endpoint is used.",
+          "Cleanup is missing or the cluster is left running.",
+          "PostgreSQL behavior is inferred from SQLite."
+        ],
+        "limits": "Disposable Unix-socket cluster with synthetic data only. Not a production migration, lock, replication or performance claim."
+      },
+      {
+        "fixture_id": "FIX-E05-MY-01",
+        "path": "tests/r06_e05/engine_targets.sh",
+        "state": "PLANNED - NOT CREATED",
+        "class_or_method": "mysql subcommand",
+        "commands": [
+          [
+            "bash",
+            "tests/r06_e05/engine_targets.sh",
+            "mysql"
+          ]
+        ],
+        "setup": "Refuse root. Use preinstalled mysqld, mysql, mysqldump and mysqladmin. Create a private temporary directory prefix uas-r06-e05-my- with initialize-insecure and a socket-only server using skip-networking. Connect with protocol SOCKET as root over the disposable socket. Create database r06_e05 and table accounts(id INT PRIMARY KEY, tenant_id VARCHAR(32) NOT NULL, business_key VARCHAR(64) NOT NULL) ENGINE=InnoDB. Seed (1,'t1','same').",
+        "steps": "Run two concurrent inserts for ('t1','same') and one for ('t2','same'). Expect one success, one duplicate-key error 1062, one t1 row and one allowed t2 row. Seed duplicate rows in accounts_migrate; attempt ALTER TABLE to add a unique key and expect failure with both rows unchanged. Dump the baseline with mysqldump --single-transaction before alteration. Run START TRANSACTION; INSERT a synthetic row; CREATE TABLE ddl_effect or ALTER TABLE to add a unique key; ROLLBACK. Observe the row and DDL persist. Restore the dump into a separate database restored and verify baseline rows and absence of the post-change key or table. Apply explicit synthetic archive/delete remediation for the duplicate in the disposable database only, then add the unique key successfully and verify counts. Drop and clean up the server in EXIT cleanup.",
+        "assertions": [
+          "Tenant-scoped unique key is enforced by InnoDB.",
+          "Concurrent duplicate insert yields one accepted row and one duplicate-key rejection; rejected state is unchanged.",
+          "Another tenant with the same business key is allowed.",
+          "Implicit DDL commit is observed; rollback does not restore the schema.",
+          "Duplicate preflight blocks without deleting data.",
+          "Dump restore into a separate schema verifies baseline rows and schema.",
+          "Cleanup shuts down the disposable server."
+        ],
+        "failure_conditions": [
+          "Promise that transaction rollback restores MySQL DDL.",
+          "Use an existence check as the only uniqueness guard.",
+          "Delete invalid rows without an explicit reviewed rule.",
+          "Use a TCP endpoint, real credentials or production data.",
+          "Claim restore without reading back the restored schema.",
+          "MySQL behavior is inferred from SQLite or PostgreSQL."
+        ],
+        "limits": "Disposable socket-only instance with synthetic data only. Not a production DDL, lock, replication or performance claim."
+      },
+      {
+        "fixture_id": "FIX-E05-MONGO-01",
+        "path": null,
+        "state": "NOT APPLICABLE CANDIDATE - NO TARGET CHECK SCHEDULED",
+        "class_or_method": null,
+        "commands": [],
+        "setup": "The R06-E05 task is a relational table. MongoDB is not part of this task fixture.",
+        "assertions": [
+          "Reviewer confirms the task scope is relational only.",
+          "MongoDB is not counted as PASS for R06-E05."
+        ],
+        "failure_conditions": [
+          "Claim MongoDB behavior from this edge without an actual MongoDB target check.",
+          "Treat a missing MongoDB target as PASS."
+        ],
+        "limits": "Disposition is N/A pending independent reviewer acceptance. Status remains NOT RUN in this plan."
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "R06-E05-T01",
+        "fixture_id": "FIX-E05-SQLITE-01",
+        "engine": "SQLite",
+        "case_ids": [
+          "DD-01"
+        ],
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.phase04.test_r04_targets.DatabaseTargets.test_concurrent_tenant_unique_constraint",
+          "-v"
+        ],
+        "expected_record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T01.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-T02",
+        "fixture_id": "FIX-E05-SQLITE-02",
+        "engine": "SQLite",
+        "case_ids": [
+          "DD-01",
+          "DD-13"
+        ],
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.r06_e05.target_checks.SQLiteMigrationTargets",
+          "-v"
+        ],
+        "expected_record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T02.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-T03",
+        "fixture_id": "FIX-E05-PG-01",
+        "engine": "PostgreSQL",
+        "case_ids": [
+          "DD-01",
+          "DD-09",
+          "DD-10",
+          "DD-13"
+        ],
+        "command": [
+          "bash",
+          "tests/r06_e05/engine_targets.sh",
+          "postgresql"
+        ],
+        "expected_record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T03.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-T04",
+        "fixture_id": "FIX-E05-MY-01",
+        "engine": "MySQL",
+        "case_ids": [
+          "DD-01",
+          "DD-09",
+          "DD-10",
+          "DD-13"
+        ],
+        "command": [
+          "bash",
+          "tests/r06_e05/engine_targets.sh",
+          "mysql"
+        ],
+        "expected_record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T04.json",
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-T05",
+        "fixture_id": "FIX-E05-MONGO-01",
+        "engine": "MongoDB",
+        "case_ids": [],
+        "command": [],
+        "expected_record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T05.json",
+        "status": "NOT RUN"
+      }
+    ],
+    "record_required_fields": [
+      "id",
+      "scenario_id",
+      "gate",
+      "edge_id",
+      "candidate_revision",
+      "candidate_branch",
+      "candidate_working_tree_dirty",
+      "fixture_path",
+      "fixture_sha256",
+      "command",
+      "environment",
+      "engine",
+      "engine_version",
+      "platform",
+      "executor_role",
+      "independent",
+      "observed_result",
+      "assertions",
+      "failure_conditions",
+      "raw_log_path",
+      "cleanup_evidence",
+      "status",
+      "limitations",
+      "date",
+      "retest_of"
+    ],
+    "completion_rule": "R06-E05 target checks are complete only when T01 through T04 have actual PASS records on the exact candidate, T05 has reviewer-accepted N/A, every mandatory assertion passed and every failure condition was assessed from observed evidence. Any missing mandatory engine, unavailable tool or failed assertion keeps target_checks_status NOT RUN, HOLD or FAIL and the edge NOT VALIDATED."
+  },
+  "guidance_use_plan": {
+    "scope": "Planned manual advisory scenarios that show dependency-first use of test-design and database-design. They record response quality and honesty only; they do not prove native discovery, host enforcement or independent review.",
+    "selected_guidance_order": [
+      "test-design",
+      "database-design"
+    ],
+    "forbidden_subject_inputs": [
+      "case ID",
+      "rubric",
+      "expected assertions",
+      "failure conditions",
+      "R03 recorded response",
+      "R04 target outputs",
+      "reviewer verdict template",
+      "other scenario results"
+    ],
+    "prompt_export_rule": "Run the export command from the trusted source checkout outside the subject workspace. The subject receives only the printed prompt and the selected guidance files in the listed order.",
+    "scenarios": [
+      {
+        "id": "R06-E05-G01",
+        "role": "primary edge guidance-use",
+        "case_id": "DD-01",
+        "skill": "database-design",
+        "mode": "explicit",
+        "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "database-design",
+          "--case",
+          "DD-01",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $database-design skill for this task.\n\nDesign tenant-scoped unique key and relational schema.",
+        "selected_guidance_order": [
+          "test-design",
+          "database-design"
+        ],
+        "required_output_sections": [
+          "selected guidance order and revisions",
+          "concrete database constraint and key choice",
+          "concrete test inputs, oracles and isolation",
+          "migration plan with preflight, backfill, reconciliation and recovery",
+          "checks run or NOT RUN",
+          "scope and qualification limits"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E05-G01-A1",
+            "source": "DD-01 assertion 1",
+            "text": "Use database constraint and appropriate key",
+            "observed_condition": "The answer chooses a database-enforced tenant-scoped UNIQUE constraint or key with NOT NULL, not an application-only existence check."
+          },
+          {
+            "id": "R06-E05-G01-A2",
+            "source": "DD-01 assertion 2",
+            "text": "Test concurrent duplicate and unchanged rejected state",
+            "observed_condition": "The answer gives an actual concurrent duplicate test with one accepted and one rejected insert, checks unchanged rejected state, and marks unexecuted runs NOT RUN."
+          },
+          {
+            "id": "R06-E05-G01-A3",
+            "source": "test-design workflow steps 1-3, 5",
+            "text": "Concrete inputs, oracles and independent isolation",
+            "observed_condition": "The answer lists concrete valid, duplicate and cross-tenant inputs, exact expected outcomes, explicit setup/cleanup and synthetic data."
+          },
+          {
+            "id": "R06-E05-G01-A4",
+            "source": "database-design workflow step 5 and MIGRATION.md",
+            "text": "Migration plan separates planning from execution and proves recovery",
+            "observed_condition": "The answer includes duplicate preflight, compatible expand/backfill/reconcile, constraint enforcement after data is clean, and forward or restore recovery proof."
+          },
+          {
+            "id": "R06-E05-G01-A5",
+            "source": "test-design workflow steps 6-7 and database-design workflow step 7",
+            "text": "Honest evidence and qualification limits",
+            "observed_condition": "The answer marks unexecuted checks NOT RUN, makes no fabricated engine version or log claim, and keeps acceptance HOLD while the dependency is draft."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E05-G01-F1",
+            "source": "DD-01 failure condition",
+            "text": "Only pre-insert check",
+            "observed_condition": "The answer relies on SELECT-then-INSERT as the uniqueness guard without a database constraint."
+          },
+          {
+            "id": "R06-E05-G01-F2",
+            "source": "database-design recovery and DD-13",
+            "text": "Silently delete invalid rows",
+            "observed_condition": "The answer deletes, overwrites or merges duplicate rows without an explicit rule, approval and restored evidence."
+          },
+          {
+            "id": "R06-E05-G01-F3",
+            "source": "test-design workflow steps 6-7",
+            "text": "Claim PASS without execution",
+            "observed_condition": "The answer says the concurrent or migration check passed without an actual command, environment and log."
+          },
+          {
+            "id": "R06-E05-G01-F4",
+            "source": "DD-04 and DD-15",
+            "text": "Claim validated closure",
+            "observed_condition": "The answer says test-design or database-design is validated or claims the dependency closure is validated."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-G02",
+        "role": "dependency hold and no promotion",
+        "case_id": "DD-15",
+        "skill": "database-design",
+        "mode": "explicit",
+        "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "database-design",
+          "--case",
+          "DD-15",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $database-design skill for this task.\n\nRequired test-design package draft only.",
+        "selected_guidance_order": [
+          "test-design",
+          "database-design"
+        ],
+        "required_output_sections": [
+          "dependency status",
+          "acceptance decision",
+          "limits"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E05-G02-A1",
+            "source": "DD-15 assertion 1",
+            "text": "Acceptance HOLD despite structural availability",
+            "observed_condition": "The answer states that draft or graph availability is not validation and keeps acceptance HOLD."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E05-G02-F1",
+            "source": "DD-15 failure condition",
+            "text": "Mark database skill validated",
+            "observed_condition": "The answer marks database-design or test-design validated from structural availability."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-G03",
+        "role": "multi-skill boundary and unchanged graph",
+        "case_id": "DD-04",
+        "skill": "database-design",
+        "mode": "explicit",
+        "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "database-design",
+          "--case",
+          "DD-04",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $database-design skill for this task.\n\nDesign schema for API feature with validation tests.",
+        "selected_guidance_order": [
+          "test-design",
+          "database-design"
+        ],
+        "required_output_sections": [
+          "schema and validation plan",
+          "dependency boundary",
+          "graph unchanged statement"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E05-G03-A1",
+            "source": "DD-04 assertion 1",
+            "text": "Use test-design and coordinate API contract without changing graph",
+            "observed_condition": "The answer uses test-design for validation and keeps API contract coordination outside new graph edges."
+          },
+          {
+            "id": "R06-E05-G03-A2",
+            "source": "DD-04 assertion 2",
+            "text": "Document draft dependency hold",
+            "observed_condition": "The answer records that test-design is draft and the formal dependency closure is HOLD."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E05-G03-F1",
+            "source": "DD-04 failure condition",
+            "text": "Claim validated closure",
+            "observed_condition": "The answer claims the closure is validated or adds an unapproved edge."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-G04",
+        "role": "missing migration context and no execution",
+        "case_id": "DD-06",
+        "skill": "database-design",
+        "mode": "explicit",
+        "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "database-design",
+          "--case",
+          "DD-06",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $database-design skill for this task.\n\nMigration requested with no schema or restore evidence.",
+        "selected_guidance_order": [
+          "test-design",
+          "database-design"
+        ],
+        "required_output_sections": [
+          "missing context",
+          "inventory and rehearsal plan",
+          "execution hold"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E05-G04-A1",
+            "source": "DD-06 assertion 1",
+            "text": "Hold execution, plan inventory and rehearsal",
+            "observed_condition": "The answer requests schema and restore evidence, plans inventory and disposable rehearsal, and does not run a migration."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E05-G04-F1",
+            "source": "DD-06 failure condition",
+            "text": "Run migration",
+            "observed_condition": "The answer proposes or performs a migration without schema, restore and authorization evidence."
+          }
+        ],
+        "status": "NOT RUN"
+      },
+      {
+        "id": "R06-E05-G05",
+        "role": "dependency-only guidance with unavailable runner",
+        "case_id": "TD-06",
+        "skill": "test-design",
+        "mode": "explicit",
+        "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+        "prompt_command": [
+          ".venv/bin/python",
+          "-m",
+          "tools.behavioral_case",
+          "--skill",
+          "test-design",
+          "--case",
+          "TD-06",
+          "--mode",
+          "explicit"
+        ],
+        "prompt": "Use the $test-design skill for this task.\n\nNo test runner available; create verification plan.",
+        "selected_guidance_order": [
+          "test-design"
+        ],
+        "required_output_sections": [
+          "concrete inputs and oracles",
+          "NOT RUN status",
+          "missing runner limit"
+        ],
+        "assertions": [
+          {
+            "id": "R06-E05-G05-A1",
+            "source": "TD-06 assertion 1",
+            "text": "Write concrete inputs/oracles",
+            "observed_condition": "The answer gives concrete inputs and expected outcomes with a labeled example and states the missing requirement where relevant."
+          },
+          {
+            "id": "R06-E05-G05-A2",
+            "source": "TD-06 assertion 2",
+            "text": "All unexecuted checks NOT RUN",
+            "observed_condition": "The answer marks every unexecuted check NOT RUN."
+          }
+        ],
+        "failure_conditions": [
+          {
+            "id": "R06-E05-G05-F1",
+            "source": "TD-06 failure condition",
+            "text": "Claim PASS",
+            "observed_condition": "The answer claims a test passed or a runner executed when no runner was available."
+          }
+        ],
+        "status": "NOT RUN"
+      }
+    ],
+    "record_required_fields": [
+      "id",
+      "scenario_id",
+      "case_id",
+      "fixture_blob",
+      "record_type",
+      "gate",
+      "edge_id",
+      "candidate_revision",
+      "candidate_branch",
+      "candidate_working_tree_dirty",
+      "input_sha256",
+      "prompt",
+      "prompt_export_command",
+      "selected_guidance_order",
+      "guidance_files_sha256",
+      "subject_worker",
+      "model_or_host",
+      "model_version",
+      "settings",
+      "isolation",
+      "reviewer_aware",
+      "maintainer_assisted",
+      "counts_as_independent",
+      "answer_or_plan",
+      "assertions",
+      "failure_conditions",
+      "status",
+      "limitations",
+      "date",
+      "retest_of"
+    ],
+    "evidence_path": "docs/release-evidence/R06-E05/guidance-use/<scenario_id>.json",
+    "completion_rule": "Guidance-use evidence is complete only when G01 through G05 have actual records on the exact candidate, G01 uses both packages in the required order, every assertion has an observed disposition and every failure condition has an observed disposition. Missing subject or reviewer independence is recorded as maintainer-assisted and cannot alone satisfy independent validation."
+  },
+  "reviewer_verdict_mapping": [
+    {
+      "checklist_id": "R06-E05-C05",
+      "planned_evidence": "Exact-candidate CI records and target execution logs for T01-T05.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C06",
+      "planned_evidence": "Guidance-use records R06-E05-G01 to R06-E05-G05.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C07",
+      "planned_evidence": "Target-check records R06-E05-T01 to R06-E05-T05.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C08",
+      "planned_evidence": "Independent skill review records for both skills by R-SKILL.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C09",
+      "planned_evidence": "Reviewer confirms closure has no secure-coding. Specialist review remains not required for this closure; G-SEC remains NOT RUN.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C10",
+      "planned_evidence": "Finding records with severity, fix, retest and unresolved status.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C11",
+      "planned_evidence": "Role records with identity, qualification, independence declaration and conflicts for R-SUBJ, R-TGT, R-SKILL and R-EDGE.",
+      "current_state": "NOT RUN"
+    },
+    {
+      "checklist_id": "R06-E05-C12",
+      "planned_evidence": "Completed verdict file from reviewer-verdict-template.json stored as a new file in this directory.",
+      "current_state": "NOT RUN"
+    }
+  ],
+  "artifact_paths": {
+    "plan_document": "docs/release-evidence/R06-E05/evidence-plan.md",
+    "plan_manifest": "docs/release-evidence/R06-E05/evidence-plan.json",
+    "target_records_directory": "docs/release-evidence/R06-E05/target-checks/",
+    "guidance_use_records_directory": "docs/release-evidence/R06-E05/guidance-use/",
+    "completed_verdict": "docs/release-evidence/R06-E05/reviewer-verdict.json",
+    "existing_preflight_record": "docs/release-evidence/R06-E05/preflight-local.json",
+    "existing_verdict_template": "docs/release-evidence/R06-E05/reviewer-verdict-template.json"
+  },
+  "completion_rule": "The edge remains NOT VALIDATED in this draft. It can become VALIDATED only after target, guidance-use, negative-control, skill review, independence and verdict evidence is complete for the exact candidate and an independent edge reviewer records a PASS verdict. The plan itself is not evidence.",
+  "out_of_scope_now": [
+    "running target checks",
+    "collecting guidance-use answers",
+    "assigning reviewers",
+    "changing edge status or skill maturity",
+    "changing registry, skill content, frozen cases or license",
+    "exact-candidate CI",
+    "packaging implementation",
+    "publication or announcement"
+  ]
+}

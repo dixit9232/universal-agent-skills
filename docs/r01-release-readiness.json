@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-28",
   "baseline": "2ebcc29e98a0478afcc53b3e331a45e54b8ef100",
   "current_version": "0.0.1-dev",
   "target_version": "0.1.0",
@@ -77,23 +77,23 @@
     },
     {
       "id": "R05",
-      "status": "SCOPED SECURITY WORK DELIVERED; CORRECTED CI PARTIAL; SPECIALIST HOLD"
+      "status": "SCOPED SECURITY WORK DELIVERED; CORRECTED CI FAILED (MACOS CANCELLED); SPECIALIST HOLD"
     },
     {
       "id": "R06",
-      "status": "NOT STARTED"
+      "status": "MAINTAINER COMPOSITION SCENARIOS DELIVERED; INDEPENDENT VALIDATION HOLD"
     },
     {
       "id": "R07",
-      "status": "NOT STARTED"
+      "status": "MAINTAINER GUIDANCE METRICS DELIVERED; TOKEN/BEHAVIOR AND CI NOT RUN"
     },
     {
       "id": "R08",
-      "status": "NOT STARTED"
+      "status": "CONFIRMED TEST DEFECT FIXED; AFFECTED CHECKS RERUN; CI/INDEPENDENT REVIEW NOT RUN; HOLD"
     },
     {
       "id": "R09",
-      "status": "NOT STARTED"
+      "status": "CANDIDATE PACKAGING TOOLING IMPLEMENTED; RELEASE PACKAGING NOT RUN; HOLD"
     },
     {
       "id": "R10",
@@ -312,10 +312,267 @@
     "corrected_ci": {
       "candidate": "bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab",
       "run_id": 49775624493,
+      "run_conclusion": "failure",
       "full_matrix_pass": false,
       "passes": 326,
       "expected_skips": 2,
-      "macos": "queued"
+      "macos": "cancelled",
+      "macos_job_id": 153345371080,
+      "macos_completed_at": "2026-12-16T10:45:43Z",
+      "reconciled_at": "2026-12-19"
+    }
+  },
+  "r06": {
+    "report": "r06-verification.md",
+    "manifest": "r06-composition.json",
+    "required_edges": 7,
+    "conditional_edges": 1,
+    "required_scenarios": 7,
+    "conditional_scenarios": 2,
+    "negative_scenarios": 3,
+    "scenario_count": 12,
+    "validated_edges": 0,
+    "independent_validation": "NOT RUN",
+    "decision": "NO-GO",
+    "execution_authorized": false,
+    "regression_methods": 168,
+    "ci": {
+      "status": "NOT RUN",
+      "note": "Maintainer-side local checks only; exact-candidate cross-platform CI not yet run."
+    }
+  },
+  "r07": {
+    "report": "r07-verification.md",
+    "manifest": "r07-metrics.json",
+    "markdown_files": 53,
+    "main_skill_files": 12,
+    "reference_files": 41,
+    "total_bytes": 161822,
+    "total_lines": 1236,
+    "tokens": "NOT RUN",
+    "agent_latency": "NOT RUN",
+    "agent_accuracy": "NOT RUN",
+    "independent_review": "NOT RUN",
+    "decision": "NO-GO",
+    "regression_methods": 172,
+    "ci": {
+      "status": "NOT RUN",
+      "note": "Maintainer-side local checks only; exact-candidate cross-platform CI not yet run."
+    }
+  },
+  "installer_preview": {
+    "report": "installer.md",
+    "research": "installer-research.md",
+    "adr": "adr/0013-local-multi-agent-installer.md",
+    "adapters": 9,
+    "cli_commands": [
+      "install",
+      "update",
+      "uninstall",
+      "list-agents"
+    ],
+    "ownership_manifest": ".uas/install-state.json",
+    "draft_opt_in_required": true,
+    "network": "NONE",
+    "published": false,
+    "native_discovery": "NOT RUN",
+    "independent_review": "NOT RUN",
+    "decision": "PREVIEW; RELEASE NO-GO",
+    "regression_methods_added": 13,
+    "regression_methods_total": 189,
+    "ci": {
+      "status": "NOT RUN",
+      "note": "Maintainer-side local checks only; exact-candidate cross-platform CI not yet run."
+    }
+  },
+  "public_release_contract": {
+    "contract": "public-release-contract.md",
+    "scope": "public-release-scope.json",
+    "status": "DRAFT; NOT APPROVED",
+    "decision": "NO-GO",
+    "publication_authorized": false,
+    "approved_release_skill_ids": [],
+    "candidate_skill_ids": 12,
+    "candidate_supported_agents": 4,
+    "candidate_experimental_agents": 5,
+    "candidate_platforms": 3,
+    "public_preview_approved": false,
+    "packaging": "NOT RUN",
+    "publication": "NONE"
+  },
+  "public_release_evidence_plan": {
+    "plan": "public-release-evidence-plan.md",
+    "manifest": "public-release-evidence-plan.json",
+    "status": "DRAFT; NOT APPROVED",
+    "decision": "NO-GO",
+    "publication_authorized": false,
+    "packaging_implemented": false,
+    "first_edge": "R06-E05",
+    "required_edges": 7,
+    "validated_edges": 0,
+    "conditional_edges": 1,
+    "gate_count": 11,
+    "packaging": "NOT RUN",
+    "publication": "NONE"
+  },
+  "r06_e05_handoff": {
+    "packet": "reviewer-handoff-r06-e05.md",
+    "preflight_record": "release-evidence/R06-E05/preflight-local.json",
+    "reviewer_template": "release-evidence/R06-E05/reviewer-verdict-template.json",
+    "edge_id": "R06-E05",
+    "edge_status": "NOT VALIDATED",
+    "preflight": "SCOPED PASS - LOCAL STRUCTURAL PREFLIGHT ONLY",
+    "target_checks": "NOT RUN",
+    "independent_review": "NOT RUN",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO"
+  },
+  "r06_e05_evidence_plan": {
+    "plan": "release-evidence/R06-E05/evidence-plan.md",
+    "manifest": "release-evidence/R06-E05/evidence-plan.json",
+    "status": "DRAFT - NOT EXECUTED",
+    "edge_id": "R06-E05",
+    "target_scenarios": 5,
+    "guidance_use_scenarios": 5,
+    "target_checks": "NOT RUN",
+    "guidance_use": "NOT RUN",
+    "edge_status": "NOT VALIDATED",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO"
+  },
+  "r06_e05_evidence_collection": {
+    "record_document": "release-evidence/R06-E05/collection-record-2026-12-21.md",
+    "record_manifest": "release-evidence/R06-E05/collection-record-2026-12-21.json",
+    "edge_id": "R06-E05",
+    "target_records_directory": "release-evidence/R06-E05/target-checks/",
+    "guidance_use_records_directory": "release-evidence/R06-E05/guidance-use/",
+    "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "candidate_working_tree_dirty": true,
+    "target_checks_overall": "NOT RUN",
+    "t01_supplemental_sqlite": "PASS - SUPPLEMENTAL SQLITE TARGET CHECK ONLY",
+    "t02_sqlite_migration": "NOT RUN",
+    "t03_postgresql": "NOT RUN",
+    "t04_mysql": "NOT RUN",
+    "t05_mongodb_scope": "NOT RUN",
+    "guidance_use": "NOT RUN",
+    "missing_toolchains": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB"
+    ],
+    "missing_fixtures": [
+      "tests/r06_e05/target_checks.py",
+      "tests/r06_e05/engine_targets.sh"
+    ],
+    "missing_subject_worker": true,
+    "engine_installs": "NONE",
+    "packaging": "NOT RUN",
+    "edge_status": "NOT VALIDATED",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO"
+  },
+  "r06_e05_target_fixtures": {
+    "fixture_state": "IMPLEMENTED - NOT RUN",
+    "fixture_sha256": {
+      "tests/r06_e05/target_checks.py": "8b794d870ec42268062317a6d25ea03746c6d620bb3dec84e7cbf44fab98564d",
+      "tests/r06_e05/engine_targets.sh": "e6cee00946484037a5227f8c6e532456ad08857d3da141c6fe5f74eedf97017e"
+    },
+    "syntax_checks": {
+      "python_py_compile": "PASS",
+      "bash_n": "PASS"
+    },
+    "target_checks": "NOT RUN",
+    "mandatory_engine_checks": "NOT RUN",
+    "packaging": "NOT RUN",
+    "publication": "NONE",
+    "edge_status": "NOT VALIDATED",
+    "decision": "NO-GO"
+  },
+  "r06_e05_t02_execution": {
+    "record": "docs/release-evidence/R06-E05/target-checks/R06-E05-T02.json",
+    "raw_log": "docs/release-evidence/R06-E05/target-checks/R06-E05-T02.log",
+    "raw_log_sha256": "1b24098379ad2d2fb722f1e40e700e0925d398b3049549ac3626f877458ff5a8",
+    "fixture_path": "tests/r06_e05/target_checks.py",
+    "fixture_sha256": "8b794d870ec42268062317a6d25ea03746c6d620bb3dec84e7cbf44fab98564d",
+    "command": ".venv/bin/python -m unittest tests.r06_e05.target_checks.SQLiteMigrationTargets -v",
+    "exit_code": 0,
+    "status": "PASS - SUPPLEMENTAL SQLITE TARGET CHECK ONLY",
+    "engine": "SQLite",
+    "engine_version": "3.45.1",
+    "tests_run": 2,
+    "target_checks": "NOT RUN",
+    "mandatory_engine_checks": "NOT RUN",
+    "packaging": "NOT RUN",
+    "publication": "NONE",
+    "edge_status": "NOT VALIDATED",
+    "decision": "NO-GO"
+  },
+  "r06_e06_handoff": {
+    "packet": "reviewer-handoff-r06-e06.md",
+    "preflight_record": "release-evidence/R06-E06/preflight-local.json",
+    "reviewer_template": "release-evidence/R06-E06/reviewer-verdict-template.json",
+    "edge_id": "R06-E06",
+    "edge_status": "NOT VALIDATED",
+    "preflight": "SCOPED PASS - LOCAL STRUCTURAL PREFLIGHT ONLY",
+    "target_checks": "NOT RUN",
+    "independent_review": "NOT RUN",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO"
+  },
+  "r06_e06_evidence_plan": {
+    "plan": "release-evidence/R06-E06/evidence-plan.md",
+    "manifest": "release-evidence/R06-E06/evidence-plan.json",
+    "status": "DRAFT - NOT EXECUTED",
+    "edge_id": "R06-E06",
+    "target_scenarios": 4,
+    "guidance_use_scenarios": 5,
+    "conditional_edge": "frontend-engineering:frontend-accessibility (deferred unless explicitly applicable; separate)",
+    "target_checks": "NOT RUN",
+    "guidance_use": "NOT RUN",
+    "edge_status": "NOT VALIDATED",
+    "reviewer": "NOT ASSIGNED",
+    "decision": "NO-GO"
+  },
+  "r09_packaging": {
+    "record_document": "r09-packaging.md",
+    "record_manifest": "r09-packaging.json",
+    "implementation": "tools/packaging.py",
+    "tests": "tests/phase04/test_r09_packaging.py",
+    "status": "CANDIDATE PACKAGING TOOLING IMPLEMENTED - NOT A RELEASE",
+    "candidate_skills": 12,
+    "validated_skills": 0,
+    "candidate_artifact": "dist/universal-agent-skills-0.0.1-dev-candidate.tar.gz",
+    "candidate_artifact_status": "BUILT LOCALLY - NOT COMMITTED - NOT A RELEASE",
+    "candidate_artifact_bytes": 63727,
+    "candidate_artifact_sha256": "459260e9535a58c165890ad39dfa86a33fde81441735075ece41b9618a26bd66",
+    "candidate_artifact_git_ignored": true,
+    "candidate_artifact_committed": false,
+    "release_ready": false,
+    "release_artifact": "NOT BUILT",
+    "release_guard": "BLOCKED - EMPTY APPROVED SCOPE (build-release exit 1, E_RELEASE, no release file written)",
+    "local_verification": "LOCAL STRUCTURAL PASS - CANDIDATE PACKAGING ONLY (7 new tests; targeted 27 PASS; full suite 213 PASS; 58 files and 12 skills verified; local candidate archive at dist/universal-agent-skills-0.0.1-dev-candidate.tar.gz, 63,727 bytes, SHA-256 459260e9535a58c165890ad39dfa86a33fde81441735075ece41b9618a26bd66; build-release blocked with exit 1 E_RELEASE and no release file written)",
+    "gate": "NOT RUN",
+    "publication": "NONE",
+    "skill_maturity_changed": false,
+    "decision": "NO-GO"
+  },
+  "r08": {
+    "report": "r08-verification.md",
+    "manifest": "r08-review.json",
+    "recorded_findings_reviewed": 24,
+    "new_confirmed_defects_fixed": 1,
+    "open_confirmed_defects": 0,
+    "r04_partial_assertions": 6,
+    "r04_unavailable_assertions": 9,
+    "frozen_cases_preserved": 170,
+    "skill_ids_changed": 0,
+    "skill_markdown_changed": 0,
+    "independent_review": "NOT RUN",
+    "decision": "NO-GO",
+    "regression_methods": 176,
+    "ci": {
+      "status": "NOT RUN",
+      "note": "Maintainer-side local checks only; exact-candidate cross-platform CI not yet run."
     }
   }
 }

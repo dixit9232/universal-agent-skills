@@ -8,6 +8,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import sys
 import tempfile
 from urllib.parse import unquote, urlsplit
 
@@ -494,6 +495,10 @@ def build(root):
 
 
 def main(argv=None):
+    raw = sys.argv[1:] if argv is None else list(argv)
+    if raw and raw[0] in ("install", "update", "uninstall", "list-agents"):
+        from tools.installer import main as installer_main
+        return installer_main(raw)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["validate", "generate-registry", "check-registry"])
     parser.add_argument("--root", default=".")
