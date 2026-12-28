@@ -15,7 +15,7 @@ Design-only typed contracts. Serialize as UTF-8 JSON with explicit schema_versio
 | PolicyEvaluator (FR-008/020) | proposed action, explicit authorization/capabilities, policy constraints | Decision {allow/deny/unknown,rule_ids[],reason}; unknown denies high-risk action; only advisory unless actual action intercepted by authorized host | MVP text only; runtime deferred |
 | WorkflowPlanner (FR-020) | selection, context, requirements, capabilities | Plan {stages[],edges[],gates[],rollback[],status}; DAG, conditional stages, no automatic execution; failed required gate blocks dependent stages | Deferred |
 | HostAdapter (FR-021) | canonical package, verified host/version/capabilities, explicit scope | AdapterPlan {files[],mapping[],checks[],warnings[]}; source digest, no silent overwrite; manual fallback | Deferred |
-| Installer (FR-022) | AdapterPlan, target inventory, explicit approval, verified backup | TransactionReport {owned_paths[],before_after_hashes[],state,rollback_status,diagnostics[]}; dry-run default, recheck path/inventory, preserve unrelated files | Deferred |
+| Installer (FR-022) | AdapterPlan, target inventory, explicit approval, verified backup | TransactionReport {owned_paths[],before_after_hashes[],state,rollback_status,diagnostics[]}; dry-run default, recheck path/inventory, preserve unrelated files | Local preview implemented (ADR 0013); native/release HOLD |
 | EvaluationHarness (FR-012/016) | labeled fixtures, exact artifact revision, available host/model/settings | RunReport {fixture_id,expected,observed,status,evidence,environment}; no fabricated run, sanitized logs, aggregate denominators explicit | Fixture design now; runner Phase 09 |
 
 ## Versioning and error taxonomy

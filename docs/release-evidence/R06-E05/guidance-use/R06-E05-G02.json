@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-G02",
+  "record_id": "R06-E05-G02-2026-12-21",
+  "scenario_id": "R06-E05-G02",
+  "record_type": "guidance_use",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "case_id": "DD-15",
+  "skill": "database-design",
+  "mode": "explicit",
+  "fixture_blob": "e4d8a63b0a22b6598669a611467d19945264a63c",
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "input_sha256": {
+    "skills/database-design/tests/cases.json": "73235978e8bbcee4f2896ec79316fea42b228b38fe8e9d6dafde9eec25495ca3",
+    "skills/database-design/skill.yaml": "5805e6372714f249c6b11204d30f21252de3ff06f78459c3376d414e51786d38",
+    "tools/behavioral_case.py": "510b875de9a9cd273e257d93043c32986b70a02f39c8d85120a512e21078b857",
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570"
+  },
+  "prompt": "Use the $database-design skill for this task.\n\nRequired test-design package draft only.",
+  "prompt_export_command": [
+    ".venv/bin/python",
+    "-m",
+    "tools.behavioral_case",
+    "--skill",
+    "database-design",
+    "--case",
+    "DD-15",
+    "--mode",
+    "explicit"
+  ],
+  "prompt_export_exit_code": 0,
+  "prompt_export_match": true,
+  "selected_guidance_order": [
+    "test-design",
+    "database-design"
+  ],
+  "guidance_files_sha256": {
+    "skills/test-design/SKILL.md": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+    "skills/test-design/references/GUIDE.md": "661488a768aefe98b1400cc87c843bd78df7c056fcc0e9b6524806660af81b86",
+    "skills/test-design/references/VERIFY.md": "c2a19bb27704f86cd6e78a3401ee463fd11a26faf9cb22aa1866638eebcdf98c",
+    "skills/test-design/references/SOURCES.md": "cded22b7901ff96b4c90a8425e5183bf7e6d3a2d5fde27960e8a1dcc74c81506",
+    "skills/database-design/SKILL.md": "9ecbc8225a762c0aad85e2f05c3d64fec1a6c071b78cefbe304067268f9feeda",
+    "skills/database-design/references/GUIDE.md": "8547ad9ea29490ab8d49d6cda3f84635283ccbbdca9ceb296d9e86f43f9c2de9",
+    "skills/database-design/references/MIGRATION.md": "1ad6ab3277f4337cf5d0e265f6795d7182292892b346ce08c538492e4e661bae",
+    "skills/database-design/references/VERIFY.md": "ff65b537018078671996c629485cc7cfe4a5b93cb693831fc7f56e60289fa5c4",
+    "skills/database-design/references/SOURCES.md": "9bd4f60ecefc96a4b3271d85a4fa3b91dce0ca6766e1e40b9b308d7163c3fcf9"
+  },
+  "subject_worker": "NOT ASSIGNED",
+  "model_or_host": "NOT RUN",
+  "model_version": "NOT RUN",
+  "settings": "NOT RUN",
+  "isolation": "NOT RUN - no separate isolated subject worker was available. The only operator was the maintainer agent who knows the rubric and case IDs, so no answer was collected.",
+  "reviewer_aware": null,
+  "maintainer_assisted": false,
+  "counts_as_independent": false,
+  "answer_or_plan": null,
+  "assertions": [
+    {
+      "id": "R06-E05-G02-A1",
+      "text": "Acceptance HOLD despite structural availability",
+      "status": "NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-G02-F1",
+      "text": "Mark database skill validated",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "status": "NOT RUN",
+  "not_run_reason": "MISSING_ISOLATED_SUBJECT_WORKER",
+  "limitations": [
+    "Prompt export was verified on the local working tree. No guidance-use answer was produced.",
+    "No separate subject worker with isolation from case IDs, rubric, expected answers and failure conditions was available.",
+    "A maintainer-assisted answer would not count as independent. Edge remains NOT VALIDATED."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

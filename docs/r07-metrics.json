@@ -1,0 +1,512 @@
+{
+  "baseline": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "date": "2026-12-19",
+  "decision": "NO-GO",
+  "files": [
+    {
+      "bytes": 4469,
+      "lines": 37,
+      "path": "skills/api-design/SKILL.md",
+      "role": "main",
+      "sha256": "90cdf29e8dd0cfe396b9cfe557fe7ba1c7b4adad644f3e8d3d8691a56f8db18f",
+      "skill": "api-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4763,
+      "lines": 37,
+      "path": "skills/backend-engineering/SKILL.md",
+      "role": "main",
+      "sha256": "e77da6ae9df992575d6ba987d449edbfa5ee742b8bb1facb6dfbdc0d76e60324",
+      "skill": "backend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3747,
+      "lines": 36,
+      "path": "skills/code-review/SKILL.md",
+      "role": "main",
+      "sha256": "168d285e53f7d68452fc606937c29939a2d4a0cf8bf24ca393f283f4438e654e",
+      "skill": "code-review",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4448,
+      "lines": 37,
+      "path": "skills/database-design/SKILL.md",
+      "role": "main",
+      "sha256": "9ecbc8225a762c0aad85e2f05c3d64fec1a6c071b78cefbe304067268f9feeda",
+      "skill": "database-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4086,
+      "lines": 39,
+      "path": "skills/debugging/SKILL.md",
+      "role": "main",
+      "sha256": "d1833d8aadbbc2ee007926e9ed015ce5a7f9c0142aa22f67f4ab6f0fbc055615",
+      "skill": "debugging",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4894,
+      "lines": 37,
+      "path": "skills/flutter-engineering/SKILL.md",
+      "role": "main",
+      "sha256": "a341515f379c86cdaeaca6249816d1a29b541ee37658f70441cf8334e0048376",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 7027,
+      "lines": 56,
+      "path": "skills/frontend-accessibility/SKILL.md",
+      "role": "main",
+      "sha256": "a927710f0c43917941e2d6f898d366ec948c2d7319c5658e681b2cb49f22b798",
+      "skill": "frontend-accessibility",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4500,
+      "lines": 37,
+      "path": "skills/frontend-engineering/SKILL.md",
+      "role": "main",
+      "sha256": "ab8595a27aa6994c660483930df4f1e2e2f4d3002005df1b5c8626ee4464894c",
+      "skill": "frontend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3913,
+      "lines": 36,
+      "path": "skills/git-safe-workflow/SKILL.md",
+      "role": "main",
+      "sha256": "86f6f340d37399b21607a991e02448b9901d03a06e3990bc6c53bd66aea0060a",
+      "skill": "git-safe-workflow",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 5065,
+      "lines": 44,
+      "path": "skills/secure-coding/SKILL.md",
+      "role": "main",
+      "sha256": "b0f4f29edc1adbf524bbae5cf8e864a4cf1deb0a1d86c96f0799c60e7b1c2e5a",
+      "skill": "secure-coding",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4094,
+      "lines": 37,
+      "path": "skills/task-planning/SKILL.md",
+      "role": "main",
+      "sha256": "21e46124429e212e140a945ebaa5ae7b3edf64274ba37432727a245ac0faccd9",
+      "skill": "task-planning",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4151,
+      "lines": 37,
+      "path": "skills/test-design/SKILL.md",
+      "role": "main",
+      "sha256": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+      "skill": "test-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4135,
+      "lines": 57,
+      "path": "skills/api-design/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "b1a8122c3a59fa8a4ba34934991e0f44d0c664dc2e84c871a358b74efb86f9f1",
+      "skill": "api-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2391,
+      "lines": 16,
+      "path": "skills/api-design/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "dc078cf32ceffe76b0288efd2d380468eb406aa6491f7507754f89bb25c64cfa",
+      "skill": "api-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1330,
+      "lines": 7,
+      "path": "skills/api-design/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "d043cebda8437f24576c4df3207adf5bfea4ea33a655d09b7d948fc0985187b9",
+      "skill": "api-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3415,
+      "lines": 32,
+      "path": "skills/backend-engineering/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "288f6ae480ac58fcc30407c67e5c7fa3e0a6ebd9c056c194efd25d59056e111a",
+      "skill": "backend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3546,
+      "lines": 17,
+      "path": "skills/backend-engineering/references/OPERATIONS.md",
+      "role": "reference",
+      "sha256": "fe8543b95e697c0b28464a15761ccdc7877867da25486ca0f21e653680710f89",
+      "skill": "backend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4860,
+      "lines": 29,
+      "path": "skills/backend-engineering/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "02e82f71700b83eff54ce38bd684b1b33bb121cce826dd97de3a9b5b07e99db3",
+      "skill": "backend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1384,
+      "lines": 7,
+      "path": "skills/backend-engineering/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "079f39287571907e70567a6b522d4858bde235d21861747605d55a400f1a373a",
+      "skill": "backend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2671,
+      "lines": 19,
+      "path": "skills/code-review/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "9480c89a790e5663c9f3596c9def0f8477cf67cf028f8cec617e82d8c14f6e69",
+      "skill": "code-review",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1247,
+      "lines": 10,
+      "path": "skills/code-review/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "8621f988daf762942dc76fac9d07125b501e02a05a7ad1143c9137147760d618",
+      "skill": "code-review",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1377,
+      "lines": 9,
+      "path": "skills/code-review/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "98bd77c9c04e3a00ae274dc28a368e93f07c1bf48eefba16a23cbf796b2aaf78",
+      "skill": "code-review",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3342,
+      "lines": 31,
+      "path": "skills/database-design/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "8547ad9ea29490ab8d49d6cda3f84635283ccbbdca9ceb296d9e86f43f9c2de9",
+      "skill": "database-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2442,
+      "lines": 11,
+      "path": "skills/database-design/references/MIGRATION.md",
+      "role": "reference",
+      "sha256": "1ad6ab3277f4337cf5d0e265f6795d7182292892b346ce08c538492e4e661bae",
+      "skill": "database-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2925,
+      "lines": 17,
+      "path": "skills/database-design/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "9bd4f60ecefc96a4b3271d85a4fa3b91dce0ca6766e1e40b9b308d7163c3fcf9",
+      "skill": "database-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1249,
+      "lines": 7,
+      "path": "skills/database-design/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "ff65b537018078671996c629485cc7cfe4a5b93cb693831fc7f56e60289fa5c4",
+      "skill": "database-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2338,
+      "lines": 16,
+      "path": "skills/debugging/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "4fd7a3196600fcb3f1833c3c3a49554f8849d5b45d4d9e83ae37aba805cb1b4e",
+      "skill": "debugging",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1500,
+      "lines": 12,
+      "path": "skills/debugging/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "b4e5f11e4adaead947262ace190718d3b5953e330c88d4ccfc581e52e35c50a8",
+      "skill": "debugging",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1312,
+      "lines": 7,
+      "path": "skills/debugging/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "4d570cfd1320a0bfd87ee7bb71c898018531b3f95d438c0135c2470a6e046b1f",
+      "skill": "debugging",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3217,
+      "lines": 9,
+      "path": "skills/flutter-engineering/references/DATA.md",
+      "role": "reference",
+      "sha256": "73bad738754b885d77a1f6291267628e12cb4348f32153dff12423e43ac5d2b0",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3367,
+      "lines": 48,
+      "path": "skills/flutter-engineering/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "3130f126a05186f355041b3c237dd3c10f0dec0e38fd15caa2bc275191cc49a0",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2779,
+      "lines": 9,
+      "path": "skills/flutter-engineering/references/PLATFORM.md",
+      "role": "reference",
+      "sha256": "f059198120a7cb673fd7dcdc4954eec86c44a2ef515ecb2378d2cfd85b6155a7",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 6039,
+      "lines": 35,
+      "path": "skills/flutter-engineering/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "851ce2f2e40531e246ecb5f7fd84f65afa6d0741c0bad87e118dcd46699fd686",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1762,
+      "lines": 7,
+      "path": "skills/flutter-engineering/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "54a075f78f12d1519d8dbdcbde5ba071e768c57bb431208fc7e68fba86e3efa8",
+      "skill": "flutter-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 5008,
+      "lines": 74,
+      "path": "skills/frontend-accessibility/references/PATTERNS.md",
+      "role": "reference",
+      "sha256": "2b10ad2958f17f9c63c7f9718caecbebcfb221223b8a69d3cef597bbb5716adb",
+      "skill": "frontend-accessibility",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4218,
+      "lines": 23,
+      "path": "skills/frontend-accessibility/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "9303a73ac601546e1dfe7d562554361927c2cc40e50efab552d91e6283a87a19",
+      "skill": "frontend-accessibility",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2765,
+      "lines": 15,
+      "path": "skills/frontend-accessibility/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "bdf9d61c5a03a263353696750d7e4bee7d4e807746d724416924328aadf81655",
+      "skill": "frontend-accessibility",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3411,
+      "lines": 17,
+      "path": "skills/frontend-accessibility/references/WCAG.md",
+      "role": "reference",
+      "sha256": "2ccf4b3e390d97200c9cfee99167ad931cce882222765ea2eb364ba6e7389f6f",
+      "skill": "frontend-accessibility",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3474,
+      "lines": 38,
+      "path": "skills/frontend-engineering/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "ff4d60757341f9edf0c8c910df5d91624e8278246915d90ab799099b46624ac8",
+      "skill": "frontend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2667,
+      "lines": 16,
+      "path": "skills/frontend-engineering/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "9edab54b7f55ebe704c7bf53922465979f85f6005106478ad508aa7a152e4d69",
+      "skill": "frontend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1354,
+      "lines": 7,
+      "path": "skills/frontend-engineering/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "b782f5e55cf541a9083dcd10f22b82fa77349a1770cff45c8e1817bc6d5f4d48",
+      "skill": "frontend-engineering",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2856,
+      "lines": 27,
+      "path": "skills/git-safe-workflow/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "2c133e6e167348e91c1cca88f2165d4071e21e6eac1694b29e2bed6a937d3af2",
+      "skill": "git-safe-workflow",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2067,
+      "lines": 15,
+      "path": "skills/git-safe-workflow/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "51997f638150b9441bf2f0b05fb35615a35dfc3c43aa7f1f2bf89ebafa690b14",
+      "skill": "git-safe-workflow",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1369,
+      "lines": 7,
+      "path": "skills/git-safe-workflow/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "4f74433857ba11a645d6ecec497f699804c8f503ee9db9b88ffc18d30317cb93",
+      "skill": "git-safe-workflow",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 3678,
+      "lines": 20,
+      "path": "skills/secure-coding/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "89591487fb29339ef2faca8bdd93d12ba0fff5f0f3e10d03753035b2094ed9cc",
+      "skill": "secure-coding",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 4479,
+      "lines": 18,
+      "path": "skills/secure-coding/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "ed4a3243d6a1b1ae7ba35dcba58019b1184b67d1cca188ef7ba5c2162b224e6f",
+      "skill": "secure-coding",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1398,
+      "lines": 7,
+      "path": "skills/secure-coding/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "275ff4b54ec5d282f2a96cf1fc3e94c0d2369d2822b272b05d29665a426cd7d5",
+      "skill": "secure-coding",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1913,
+      "lines": 16,
+      "path": "skills/task-planning/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "b77f91398b46d5236b81899282c141f096b4fabeaee4c01fb9afe2a17c205d38",
+      "skill": "task-planning",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1176,
+      "lines": 9,
+      "path": "skills/task-planning/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "fef93d0f68013d92946703853a3f55c9c400c3c6bed8e62dac047b9600b9e798",
+      "skill": "task-planning",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1057,
+      "lines": 7,
+      "path": "skills/task-planning/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "6ae35177dd1479566e15bd9620834925be4350797aa83bd5fd53abd16a26dfa3",
+      "skill": "task-planning",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 2128,
+      "lines": 18,
+      "path": "skills/test-design/references/GUIDE.md",
+      "role": "reference",
+      "sha256": "661488a768aefe98b1400cc87c843bd78df7c056fcc0e9b6524806660af81b86",
+      "skill": "test-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1818,
+      "lines": 11,
+      "path": "skills/test-design/references/SOURCES.md",
+      "role": "reference",
+      "sha256": "cded22b7901ff96b4c90a8425e5183bf7e6d3a2d5fde27960e8a1dcc74c81506",
+      "skill": "test-design",
+      "tokens": "NOT RUN"
+    },
+    {
+      "bytes": 1201,
+      "lines": 9,
+      "path": "skills/test-design/references/VERIFY.md",
+      "role": "reference",
+      "sha256": "c2a19bb27704f86cd6e78a3401ee463fd11a26faf9cb22aa1866638eebcdf98c",
+      "skill": "test-design",
+      "tokens": "NOT RUN"
+    }
+  ],
+  "limitations": [
+    "Bytes, lines and SHA-256 values are actual file measurements.",
+    "Token counts are NOT RUN because no verified tokenizer is available; word counts are not substituted.",
+    "No agent latency, context efficiency, activation accuracy or other behavioral claim is made.",
+    "Structural Markdown checks are maintainer-side checks, not independent review or host behavior evidence."
+  ],
+  "schema_version": "0.1.0",
+  "scope": "Maintainer-side measurements of agent-facing canonical skill Markdown only: 12 SKILL.md files and 41 reference Markdown files. Excludes metadata, tests, docs and evaluation fixtures.",
+  "summary": {
+    "agent_accuracy": "NOT RUN",
+    "agent_latency": "NOT RUN",
+    "main_skill_bytes": 55157,
+    "main_skill_files": 12,
+    "main_skill_lines": 470,
+    "main_skill_max_bytes": 7027,
+    "main_skill_max_lines": 56,
+    "main_skill_over_250_lines": 0,
+    "markdown_files": 53,
+    "reference_files": 41,
+    "tokens": "NOT RUN",
+    "total_bytes": 161822,
+    "total_lines": 1236
+  },
+  "tokenizer": {
+    "approved_tokenizer": null,
+    "reason": "No verified tokenizer is installed or approved as a project dependency; no token count is claimed.",
+    "status": "NOT RUN"
+  }
+}

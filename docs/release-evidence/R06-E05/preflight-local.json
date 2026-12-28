@@ -1,0 +1,183 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "R06-E05-PREFLIGHT-LOCAL-2026-12-19",
+  "record_type": "local_structural_preflight",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-19",
+  "scope": "Local structural preflight only. No skill execution, target checks, native host session or independent review.",
+  "evidence_status": "SCOPED PASS - LOCAL STRUCTURAL PREFLIGHT ONLY",
+  "edge_status": "NOT VALIDATED",
+  "target_checks": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "reviewer": "NOT ASSIGNED",
+  "counts_as_independent": false,
+  "counts_as_edge_validation": false,
+  "candidate": {
+    "git_head": "10c32db63b292897a2c78b085a481cd722f019c8",
+    "branch": "freebuff/cedd1c3cfd14c4944346560e",
+    "working_tree_dirty": true,
+    "note": "Local uncommitted working tree snapshot. HEAD alone does not pin the inputs. The SHA-256 values below pin the files used for this record. No commit, tag, archive or package was created.",
+    "python_version": "3.12.3",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "environment_note": "Local isolated Python 3.12.3 environment using exact requirements.lock versions; not the declared Python 3.13.x target, not exact-candidate cross-platform CI and not an independent environment."
+  },
+  "inputs_sha256": {
+    "registry/registry.json": "b235a10a7223e43dc43c42510ee59f660a47d6897bc8a13bf047b18ab127a160",
+    "docs/r06-composition.json": "e5cad5e27baa13e5aa130f4d16ac0910244f4b85d7fe0637dee379c885ea4494",
+    "tools/selection_plan.py": "3b3dcc604007038a11f57cfa19b54f580cc9713737351b414e1bb7b723dad572",
+    "tools/uas.py": "3c9ab8ed8f4512c46f0412ac81387de8b379895713012e254d0ff32ab6c69fff",
+    "skills/database-design/SKILL.md": "9ecbc8225a762c0aad85e2f05c3d64fec1a6c071b78cefbe304067268f9feeda",
+    "skills/database-design/skill.yaml": "5805e6372714f249c6b11204d30f21252de3ff06f78459c3376d414e51786d38",
+    "skills/test-design/SKILL.md": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+    "skills/test-design/skill.yaml": "3fa496c50ab8df265f67106d18a56779ff989b69073273be571f9a1b008cc48f"
+  },
+  "source_validation": {
+    "method": "tools.uas.build during local preflight collection",
+    "diagnostics": [],
+    "canonical_skills": 12,
+    "registry_edge": {
+      "parent": "database-design",
+      "parent_maturity": "draft",
+      "parent_required_dependencies": [
+        "test-design"
+      ],
+      "dependency": "test-design",
+      "dependency_maturity": "draft",
+      "dependency_required_dependencies": [],
+      "conditional_dependencies": [],
+      "conflicts": []
+    }
+  },
+  "checks": [
+    {
+      "id": "R06-E05-POS",
+      "purpose": "Required-edge positive preflight in draft-review mode",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "database-design",
+        "--allow",
+        "database-design",
+        "--allow",
+        "test-design",
+        "--draft-review"
+      ],
+      "exit_code": 0,
+      "stdout_json": {
+        "deferred": [],
+        "execution_authorized": false,
+        "mode": "draft-review",
+        "order": [
+          "test-design",
+          "database-design"
+        ],
+        "reasons": [
+          "explicit-selection",
+          "no-execution"
+        ],
+        "requested": [
+          "database-design"
+        ],
+        "schema_version": "0.1.0",
+        "status": "review-only",
+        "supporting": [
+          "test-design"
+        ],
+        "unvalidated": [
+          "database-design",
+          "test-design"
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "R06-E05-NEG-MISSING",
+      "purpose": "Missing required dependency must block",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "database-design",
+        "--allow",
+        "database-design",
+        "--draft-review"
+      ],
+      "exit_code": 1,
+      "stdout_json": {
+        "deferred": [],
+        "execution_authorized": false,
+        "mode": "draft-review",
+        "order": [],
+        "reasons": [
+          "not-allowed"
+        ],
+        "requested": [
+          "database-design"
+        ],
+        "schema_version": "0.1.0",
+        "status": "blocked",
+        "supporting": [],
+        "unvalidated": [
+          "database-design"
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "R06-E05-NEG-VALIDATED",
+      "purpose": "Validated-only mode must block the draft closure",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.selection_plan",
+        "--select",
+        "database-design",
+        "--allow",
+        "database-design",
+        "--allow",
+        "test-design"
+      ],
+      "exit_code": 1,
+      "stdout_json": {
+        "deferred": [],
+        "execution_authorized": false,
+        "mode": "validated-only",
+        "order": [],
+        "reasons": [
+          "unvalidated-dependency-or-selection"
+        ],
+        "requested": [
+          "database-design"
+        ],
+        "schema_version": "0.1.0",
+        "status": "blocked",
+        "supporting": [],
+        "unvalidated": [
+          "database-design",
+          "test-design"
+        ]
+      },
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "Structural preflight only. No database engine, migration, target application or skill instruction was executed.",
+    "No actual guidance-use record, assertion-by-assertion analysis or failure-condition disposition exists.",
+    "No independent reviewer reviewed this record. Reviewer is not assigned.",
+    "Target checks are NOT RUN. Independent review is NOT RUN.",
+    "This record does not validate R06-E05, any skill maturity or any public release gate.",
+    "The candidate is an uncommitted local working tree on the recorded HEAD; exact-candidate cross-platform CI is NOT RUN.",
+    "No packaging, archive, tag, publisher setup or publication was performed."
+  ]
+}

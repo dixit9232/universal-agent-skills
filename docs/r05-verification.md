@@ -1,6 +1,6 @@
 # R05 — Security and adversarial qualification
 
-Date: 2026-12-16. Baseline 01359c054f6f21805f806c63dfcdd483f2ff53b8. ADR 0012 manual-first scope. No production endpoint, real credential, native agent, paid API or new mandatory dependency. Maintainer-side evidence only; independent specialist review remains NOT RUN. Original fixtures, skill maturity and required dependency graph unchanged.
+Date: 2026-12-16; corrected CI reconciled 2026-12-19. Baseline 01359c054f6f21805f806c63dfcdd483f2ff53b8. ADR 0012 manual-first scope. No production endpoint, real credential, native agent, paid API or new mandatory dependency. Maintainer-side evidence only; independent specialist review remains NOT RUN. Original fixtures, skill maturity and required dependency graph unchanged.
 
 ## Findings and corrections
 
@@ -45,7 +45,7 @@ All 14 threat IDs retain their original acceptance gates. None is independently 
 
 ## CI and reproduction
 
-Initial candidate 168ae2709b9a6e18ad834cc47d19e2b441fc3f77: structural run 49775450031 and advisory run 49775450093 failed the excessive nesting negative test; failure retained. Corrected candidate bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab: [structural CI](https://github.com/dixit9232/universal-agent-skills/actions/runs/49775624493); [advisory CI](https://github.com/dixit9232/universal-agent-skills/actions/runs/49775624370). [Exact evidence](r05-security-evidence.json) contains observed runner summaries and advisory rows. Corrected Ubuntu 164 PASS, Windows 162 PASS/2 skips; macOS pending at checkpoint. Both completed runners verified hash installation, 12 canonical skills and all ten new method results. Historical R04 run 49694474941 now fully reconciled: 453 passes, three expected skips, zero failures; macOS job 153076149577 151/152 in 47.970s.
+Initial candidate 168ae2709b9a6e18ad834cc47d19e2b441fc3f77: structural run 49775450031 and advisory run 49775450093 failed the excessive nesting negative test; failure retained. Corrected candidate bd68596bc2f86f971dc8e0c6c5dbfd601e04d0ab: [structural CI](https://github.com/dixit9232/universal-agent-skills/actions/runs/49775624493); [advisory CI](https://github.com/dixit9232/universal-agent-skills/actions/runs/49775624370). [Exact evidence](r05-security-evidence.json) contains observed runner summaries and advisory rows. Corrected Ubuntu 164 PASS, Windows 162 PASS/2 skips; macOS job 153345371080 completed as **cancelled** at 2026-12-16T10:45:43Z with no steps. The run conclusion is **failure**, so no three-platform pass is claimed. This was reconciled from GitHub run and job metadata on 2026-12-19. Both completed runners verified hash installation, 12 canonical skills and all ten new method results. Historical R04 run 49694474941 now fully reconciled: 453 passes, three expected skips, zero failures; macOS job 153076149577 151/152 in 47.970s.
 
 Reproduce from trusted disposable contributor checkout using previously qualified wheel variants:
 ```sh
@@ -59,4 +59,4 @@ python -m tools.dependency_advisory
 
 ## Residual blockers
 
-R05 scoped maintainer security work delivered, independent specialist review NOT RUN. No original application acceptance; nine unavailable R04 assertions and six partial assertions remain. Native host enforcement optional/unclaimed. Mandatory edges validated 0/7; independent skill review 0/12; source rights, embedded notices, independent provenance and final release HOLD. No release or promotion. R06 is next after final CI reconciliation. No additional mandatory spending.
+R05 scoped maintainer security work delivered, independent specialist review NOT RUN. No original application acceptance; nine unavailable R04 assertions and six partial assertions remain. Native host enforcement optional/unclaimed. Mandatory edges validated 0/7; independent skill review 0/12; source rights, embedded notices, independent provenance and final release HOLD. The corrected structural run did not produce a three-platform pass because the macOS job was cancelled; a new exact-candidate three-platform run remains pending. R06 maintainer-side composition scenarios are delivered; independent closure remains HOLD. R07 is next. No release or promotion. No additional mandatory spending.

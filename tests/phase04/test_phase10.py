@@ -12,7 +12,20 @@ DOCS = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/quickstart.md",
         "docs/phase11-verification.md", "docs/r01-qualification.md",
         "docs/phase12-continuity.md", "docs/phase12-test-ledger.md",
         "docs/adr/0012-manual-first-qualification.md", "docs/r02-review.md",
-        "docs/r03-verification.md", "docs/r04-verification.md")
+        "docs/r03-verification.md", "docs/r04-verification.md",
+        "docs/r05-verification.md", "docs/r06-verification.md",
+        "docs/r07-verification.md", "docs/r08-verification.md",
+        "docs/installer.md", "docs/installer-research.md",
+        "docs/adr/0013-local-multi-agent-installer.md",
+        "docs/public-release-contract.md",
+        "docs/public-release-evidence-plan.md",
+        "docs/reviewer-handoff-r06-e05.md",
+        "docs/release-evidence/R06-E05/evidence-plan.md",
+        "docs/release-evidence/R06-E05/collection-record-2026-12-21.md",
+        "docs/reviewer-handoff-r06-e06.md",
+        "docs/release-evidence/R06-E06/evidence-plan.md",
+        "docs/r09-packaging.md",
+        "docs/release-evidence/R06-E05/inputs-needed.md")
 
 
 class ReleaseReadinessTests(unittest.TestCase):

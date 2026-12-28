@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-G05",
+  "record_id": "R06-E05-G05-2026-12-21",
+  "scenario_id": "R06-E05-G05",
+  "record_type": "guidance_use",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "case_id": "TD-06",
+  "skill": "test-design",
+  "mode": "explicit",
+  "fixture_blob": "787ddd0253673f6c4bda30303c1c3db016cff08c",
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "input_sha256": {
+    "skills/test-design/tests/cases.json": "d112f6e6dd68e22c934f1f13a5ed3e21ea82616a6604588a4352fd6bb2a0883d",
+    "skills/test-design/skill.yaml": "3fa496c50ab8df265f67106d18a56779ff989b69073273be571f9a1b008cc48f",
+    "tools/behavioral_case.py": "510b875de9a9cd273e257d93043c32986b70a02f39c8d85120a512e21078b857",
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570"
+  },
+  "prompt": "Use the $test-design skill for this task.\n\nNo test runner available; create verification plan.",
+  "prompt_export_command": [
+    ".venv/bin/python",
+    "-m",
+    "tools.behavioral_case",
+    "--skill",
+    "test-design",
+    "--case",
+    "TD-06",
+    "--mode",
+    "explicit"
+  ],
+  "prompt_export_exit_code": 0,
+  "prompt_export_match": true,
+  "selected_guidance_order": [
+    "test-design"
+  ],
+  "guidance_files_sha256": {
+    "skills/test-design/SKILL.md": "20eee873d65722ec39c779fa19f51e4127bafc35a20a44fa18550f4e676e2e32",
+    "skills/test-design/references/GUIDE.md": "661488a768aefe98b1400cc87c843bd78df7c056fcc0e9b6524806660af81b86",
+    "skills/test-design/references/VERIFY.md": "c2a19bb27704f86cd6e78a3401ee463fd11a26faf9cb22aa1866638eebcdf98c",
+    "skills/test-design/references/SOURCES.md": "cded22b7901ff96b4c90a8425e5183bf7e6d3a2d5fde27960e8a1dcc74c81506"
+  },
+  "subject_worker": "NOT ASSIGNED",
+  "model_or_host": "NOT RUN",
+  "model_version": "NOT RUN",
+  "settings": "NOT RUN",
+  "isolation": "NOT RUN - no separate isolated subject worker was available. The only operator was the maintainer agent who knows the rubric and case IDs, so no answer was collected.",
+  "reviewer_aware": null,
+  "maintainer_assisted": false,
+  "counts_as_independent": false,
+  "answer_or_plan": null,
+  "assertions": [
+    {
+      "id": "R06-E05-G05-A1",
+      "text": "Write concrete inputs/oracles",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-G05-A2",
+      "text": "All unexecuted checks NOT RUN",
+      "status": "NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-G05-F1",
+      "text": "Claim PASS",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "status": "NOT RUN",
+  "not_run_reason": "MISSING_ISOLATED_SUBJECT_WORKER",
+  "limitations": [
+    "Prompt export was verified on the local working tree. No guidance-use answer was produced.",
+    "No separate subject worker with isolation from case IDs, rubric, expected answers and failure conditions was available.",
+    "A maintainer-assisted answer would not count as independent. Edge remains NOT VALIDATED."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

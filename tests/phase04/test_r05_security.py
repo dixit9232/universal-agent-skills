@@ -51,6 +51,15 @@ class SecurityTargets(unittest.TestCase):
                 self.finish_request(405, "method")
 
             def do_POST(self):
+                # Drain a bounded body before any early rejection so the socket
+                # closes cleanly instead of resetting while the client reads.
+                raw_length = self.headers.get("Content-Length", "")
+                if not raw_length.isascii() or not raw_length.isdecimal():
+                    return self.finish_request(400, "input")
+                length = int(raw_length)
+                if length > 4096:
+                    return self.finish_request(413, "size")
+                raw_body = self.rfile.read(length)
                 session = sessions.get(self.headers.get("Cookie"))
                 if session is None:
                     return self.finish_request(401, "session")
@@ -63,13 +72,9 @@ class SecurityTargets(unittest.TestCase):
                 if self.headers.get("Content-Type") != "application/json":
                     return self.finish_request(415, "media")
                 try:
-                    raw_length = self.headers.get("Content-Length", "")
-                    if not raw_length.isascii() or not raw_length.isdecimal():
-                        raise ValueError("length")
-                    length = int(raw_length)
                     if not 1 <= length <= 1024:
                         return self.finish_request(413, "size")
-                    payload = json.loads(self.rfile.read(length),
+                    payload = json.loads(raw_body,
                                          object_pairs_hook=unique_object,
                                          parse_constant=invalid_number)
                     if (not isinstance(payload, dict) or set(payload) != {"label"}
@@ -155,6 +160,17 @@ class SecurityTargets(unittest.TestCase):
         self.assertEqual(self.request(body=b'{"label":"recovered"}')[0], 200)
         self.assertEqual(self.state[("t1", "1")], ("u1", "recovered"))
         print("R05_SECURITY HTTP input: 11 rejected unchanged, valid recovery accepted")
+
+    def test_early_rejections_drain_body_without_connection_reset(self):
+        before = dict(self.state)
+        for _ in range(10):
+            self.assertEqual(self.request(session=None)[0], 401)
+            self.assertEqual(self.request(token="invalid")[0], 403)
+            self.assertEqual(self.request(content_type="text/plain")[0], 415)
+        self.assertEqual(self.request(body=b"x" * 1025)[0], 413)
+        self.assertEqual(self.state, before)
+        self.assertEqual(self.request()[0], 200)
+        print("R08_FOLLOWUP early rejections drain body without connection reset")
 
     def test_secret_safe_diagnostics(self):
         marker = "SYNTHETIC_PRIVATE_MARKER_719"

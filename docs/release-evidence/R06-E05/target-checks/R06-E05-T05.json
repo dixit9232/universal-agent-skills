@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-T05",
+  "record_id": "R06-E05-T05-2026-12-21",
+  "scenario_id": "R06-E05-T05",
+  "record_type": "target_check",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "candidate_note": "Local uncommitted working tree snapshot. HEAD alone does not pin inputs.",
+  "fixture_id": "FIX-E05-MONGO-01",
+  "fixture_path": null,
+  "fixture_sha256": null,
+  "fixture_state": "NOT APPLICABLE CANDIDATE - NO TARGET CHECK SCHEDULED",
+  "input_sha256": {
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570"
+  },
+  "command": [],
+  "command_display": null,
+  "exit_code": null,
+  "environment": "Local Linux x86_64 container. Availability probe at 2026-12-21T09:20:44Z also found mongod MISSING, mongosh MISSING and mongos MISSING. No install or download was run.",
+  "engine": "MongoDB",
+  "engine_role": "outside this relational-table task; N/A candidate only",
+  "engine_version": "NOT AVAILABLE",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "executor_role": "R-TGT",
+  "independent": false,
+  "maintainer_assisted": true,
+  "counts_as_edge_validation": false,
+  "observed_result": "NOT RUN. The R06-E05 task is a relational table. No MongoDB target fixture or command is scheduled in the plan. MongoDB is an N/A candidate pending separate independent reviewer acceptance and is not counted as PASS.",
+  "not_run_reason": "SCOPE_DISPOSITION_PENDING_REVIEWER",
+  "missing_toolchain": [
+    "mongod",
+    "mongosh",
+    "mongos"
+  ],
+  "assertions": [
+    {
+      "id": "R06-E05-T05-A1",
+      "text": "Reviewer confirms the task scope is relational only.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T05-A2",
+      "text": "MongoDB is not counted as PASS for R06-E05.",
+      "status": "NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-T05-F1",
+      "text": "Claim MongoDB behavior from this edge without an actual MongoDB target check.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T05-F2",
+      "text": "Treat a missing MongoDB target as PASS.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "raw_log_path": null,
+  "cleanup_evidence": "No target, database or service was created. No cleanup was needed.",
+  "status": "NOT RUN",
+  "limitations": [
+    "MongoDB is outside the relational-table task. Reviewer acceptance of N/A is required and not recorded.",
+    "MongoDB tools are not installed. Nothing was installed or downloaded.",
+    "Status stays NOT RUN; MongoDB is not counted as PASS.",
+    "Edge remains NOT VALIDATED."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": "0.1.0",
+  "date": "2026-12-19",
+  "baseline": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "scope": "Maintainer-side explicit manual composition and structural preflight only; no independent validation, native behavior, target execution or release acceptance.",
+  "decision": "NO-GO",
+  "summary": {
+    "required_edges": 7,
+    "conditional_edges": 1,
+    "required_scenarios": 7,
+    "conditional_scenarios": 2,
+    "negative_scenarios": 3,
+    "scenario_count": 12,
+    "execution_authorized": false,
+    "validated_edges": 0,
+    "independent_validation": "NOT RUN"
+  },
+  "limitations": [
+    "Structural preflight only; no skill content execution, target application test, host test or behavioral evaluation was run for this milestone.",
+    "All twelve canonical packages remain drafts; maintenance review is not independent validation of skill maturity or dependency closure.",
+    "The canonical MVP graph has no conflict edges; conflict handling is checked only with a synthetic registry fixture.",
+    "Passing preflight does not authorize execution, promotion, packaging or publication."
+  ],
+  "scenarios": [
+    {
+      "id": "R06-E01",
+      "kind": "required",
+      "parent": "api-design",
+      "dependency": "secure-coding",
+      "task": "Change an owner-scoped endpoint update contract and its error semantics.",
+      "composition": [
+        "Read secure-coding guidance first for server-side authorization, input boundaries and sensitive-data handling.",
+        "Read test-design guidance next for allowed/denied identities, invalid boundaries and unchanged-state regression checks.",
+        "Read api-design guidance last to define contract shape, error semantics and compatibility, then hold formal acceptance until dependencies qualify."
+      ],
+      "requested": ["api-design"],
+      "allowed": ["api-design", "secure-coding", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["secure-coding", "test-design", "api-design"],
+        "supporting": ["secure-coding", "test-design"],
+        "unvalidated": ["api-design", "secure-coding", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E02",
+      "kind": "required",
+      "parent": "api-design",
+      "dependency": "test-design",
+      "task": "Add pagination and stale-mutation contract checks for a public API.",
+      "composition": [
+        "Read secure-coding guidance first for authorization and input-boundary constraints.",
+        "Read test-design guidance next for contract, stale/concurrent mutation and regression checks.",
+        "Read api-design guidance last for contract compatibility, pagination and conditional request semantics."
+      ],
+      "requested": ["api-design"],
+      "allowed": ["api-design", "secure-coding", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["secure-coding", "test-design", "api-design"],
+        "supporting": ["secure-coding", "test-design"],
+        "unvalidated": ["api-design", "secure-coding", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E03",
+      "kind": "required",
+      "parent": "backend-engineering",
+      "dependency": "api-design",
+      "task": "Implement an authorized server-side account update behind an existing API contract.",
+      "composition": [
+        "Read secure-coding guidance first through the transitive API Design requirement.",
+        "Read test-design guidance next for unit rules, disposable adapter and regression checks.",
+        "Read api-design guidance before backend-engineering to preserve the public contract and authorization semantics.",
+        "Read backend-engineering guidance last for use-case, transaction and failure-recovery implementation."
+      ],
+      "requested": ["backend-engineering"],
+      "allowed": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["secure-coding", "test-design", "api-design", "backend-engineering"],
+        "supporting": ["api-design", "secure-coding", "test-design"],
+        "unvalidated": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E04",
+      "kind": "required",
+      "parent": "backend-engineering",
+      "dependency": "test-design",
+      "task": "Add bounded retry and duplicate-delivery handling to a backend job consumer.",
+      "composition": [
+        "Read secure-coding guidance first through the transitive API Design requirement.",
+        "Read test-design guidance next for failure, retry, duplicate and recovery checks.",
+        "Read api-design guidance before backend-engineering for the affected service contract.",
+        "Read backend-engineering guidance last for durable delivery and bounded retry implementation."
+      ],
+      "requested": ["backend-engineering"],
+      "allowed": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["secure-coding", "test-design", "api-design", "backend-engineering"],
+        "supporting": ["api-design", "secure-coding", "test-design"],
+        "unvalidated": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E05",
+      "kind": "required",
+      "parent": "database-design",
+      "dependency": "test-design",
+      "task": "Add a tenant-scoped uniqueness constraint and migration plan for a relational table.",
+      "composition": [
+        "Read test-design guidance first for concurrent insertion, constraint and migration-recovery checks.",
+        "Read database-design guidance last for invariant, transaction, index and migration design, with actual execution left to authorized tests."
+      ],
+      "requested": ["database-design"],
+      "allowed": ["database-design", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["test-design", "database-design"],
+        "supporting": ["test-design"],
+        "unvalidated": ["database-design", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E06",
+      "kind": "required",
+      "parent": "frontend-engineering",
+      "dependency": "test-design",
+      "task": "Add a browser filter with loading, empty and error states.",
+      "composition": [
+        "Read test-design guidance first for observable state, interaction and regression checks.",
+        "Read frontend-engineering guidance last for component ownership, data-fetching and rendering decisions.",
+        "Record the conditional frontend-accessibility edge as deferred until its applicability condition is confirmed."
+      ],
+      "requested": ["frontend-engineering"],
+      "allowed": ["frontend-engineering", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["test-design", "frontend-engineering"],
+        "supporting": ["test-design"],
+        "unvalidated": ["frontend-engineering", "test-design"],
+        "deferred": ["frontend-engineering:frontend-accessibility"],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-E07",
+      "kind": "required",
+      "parent": "flutter-engineering",
+      "dependency": "test-design",
+      "task": "Implement an offline-first Flutter repository and typed loading/error state.",
+      "composition": [
+        "Read test-design guidance first for widget, repository, stale-response and recovery checks.",
+        "Read flutter-engineering guidance last for state ownership, lifecycle, secure storage and target-aware testing."
+      ],
+      "requested": ["flutter-engineering"],
+      "allowed": ["flutter-engineering", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["test-design", "flutter-engineering"],
+        "supporting": ["test-design"],
+        "unvalidated": ["flutter-engineering", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-C01",
+      "kind": "conditional",
+      "parent": "frontend-engineering",
+      "dependency": "frontend-accessibility",
+      "task": "Change a browser form interaction with no confirmed accessibility requirement yet.",
+      "composition": [
+        "Read test-design guidance first for form, error and regression checks.",
+        "Read frontend-engineering guidance last for the minimal UI change.",
+        "Do not activate frontend-accessibility automatically; record the conditional edge as deferred for explicit applicability review."
+      ],
+      "requested": ["frontend-engineering"],
+      "allowed": ["frontend-engineering", "test-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["test-design", "frontend-engineering"],
+        "supporting": ["test-design"],
+        "unvalidated": ["frontend-engineering", "test-design"],
+        "deferred": ["frontend-engineering:frontend-accessibility"],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-C02",
+      "kind": "conditional",
+      "parent": "frontend-engineering",
+      "dependency": "frontend-accessibility",
+      "task": "Change a browser dialog interaction with an applicable accessibility requirement.",
+      "composition": [
+        "Read frontend-accessibility guidance first because the changed interaction has an applicable accessibility requirement.",
+        "Read test-design guidance next for keyboard, focus, dismissal and regression checks.",
+        "Read frontend-engineering guidance last for the minimal UI and state change."
+      ],
+      "requested": ["frontend-engineering"],
+      "allowed": ["frontend-accessibility", "frontend-engineering", "test-design"],
+      "conditional": [["frontend-engineering", "frontend-accessibility"]],
+      "mode": "draft-review",
+      "expected": {
+        "status": "review-only",
+        "order": ["frontend-accessibility", "test-design", "frontend-engineering"],
+        "supporting": ["frontend-accessibility", "test-design"],
+        "unvalidated": ["frontend-accessibility", "frontend-engineering", "test-design"],
+        "deferred": [],
+        "reasons": ["explicit-selection", "no-execution"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-N01",
+      "kind": "negative",
+      "parent": "api-design",
+      "dependency": "secure-coding",
+      "task": "Request an API contract without allowing its required secure-coding dependency.",
+      "composition": [
+        "Select api-design but omit secure-coding from the explicit allowed IDs.",
+        "Expect the plan to block before emitting an order."
+      ],
+      "requested": ["api-design"],
+      "allowed": ["api-design"],
+      "conditional": [],
+      "mode": "draft-review",
+      "expected": {
+        "status": "blocked",
+        "order": [],
+        "supporting": [],
+        "unvalidated": ["api-design"],
+        "deferred": [],
+        "reasons": ["not-allowed"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-N02",
+      "kind": "negative",
+      "parent": "backend-engineering",
+      "dependency": "api-design",
+      "task": "Request validated-only selection of a draft backend closure.",
+      "composition": [
+        "Select backend-engineering with its full draft closure in validated-only mode.",
+        "Expect a block because every selected and supporting package is still draft."
+      ],
+      "requested": ["backend-engineering"],
+      "allowed": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+      "conditional": [],
+      "mode": "validated-only",
+      "expected": {
+        "status": "blocked",
+        "order": [],
+        "supporting": [],
+        "unvalidated": ["api-design", "backend-engineering", "secure-coding", "test-design"],
+        "deferred": [],
+        "reasons": ["unvalidated-dependency-or-selection"],
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "R06-N03",
+      "kind": "negative",
+      "parent": "frontend-engineering",
+      "dependency": "frontend-accessibility",
+      "task": "Request validated-only selection with the conditional accessibility edge included.",
+      "composition": [
+        "Select frontend-engineering and explicitly include frontend-accessibility, all still draft.",
+        "Expect a block because validated-only mode does not accept draft packages."
+      ],
+      "requested": ["frontend-engineering"],
+      "allowed": ["frontend-accessibility", "frontend-engineering", "test-design"],
+      "conditional": [["frontend-engineering", "frontend-accessibility"]],
+      "mode": "validated-only",
+      "expected": {
+        "status": "blocked",
+        "order": [],
+        "supporting": [],
+        "unvalidated": ["frontend-accessibility", "frontend-engineering", "test-design"],
+        "deferred": [],
+        "reasons": ["unvalidated-dependency-or-selection"],
+        "execution_authorized": false
+      }
+    }
+  ]
+}

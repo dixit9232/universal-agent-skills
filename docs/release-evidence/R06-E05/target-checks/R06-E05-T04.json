@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-T04",
+  "record_id": "R06-E05-T04-2026-12-21",
+  "scenario_id": "R06-E05-T04",
+  "record_type": "target_check",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "candidate_note": "Local uncommitted working tree snapshot. HEAD alone does not pin inputs.",
+  "fixture_id": "FIX-E05-MY-01",
+  "fixture_path": "tests/r06_e05/engine_targets.sh",
+  "fixture_sha256": "e6cee00946484037a5227f8c6e532456ad08857d3da141c6fe5f74eedf97017e",
+  "fixture_state": "IMPLEMENTED - NOT RUN",
+  "input_sha256": {
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570"
+  },
+  "command": [
+    "bash",
+    "tests/r06_e05/engine_targets.sh",
+    "mysql"
+  ],
+  "command_display": "bash tests/r06_e05/engine_targets.sh mysql",
+  "exit_code": null,
+  "environment": "Local Linux x86_64 container. Engine availability probe ran at 2026-12-21T09:20:44Z with command -v only. No install, download, package manager or service start was run.",
+  "engine": "MySQL",
+  "engine_role": "mandatory for a relational engine claim",
+  "engine_version": "NOT AVAILABLE",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "executor_role": "R-TGT",
+  "independent": false,
+  "maintainer_assisted": true,
+  "counts_as_edge_validation": false,
+  "observed_result": "NOT RUN. Engine tool absence (command -v): mysqld MISSING, mysql MISSING, mysqldump MISSING, mysqladmin MISSING. tests/r06_e05/engine_targets.sh was implemented after the collection pass but was not executed.",
+  "not_run_reason": "MISSING_TOOLCHAIN",
+  "missing_toolchain": [
+    "mysqld",
+    "mysql",
+    "mysqldump",
+    "mysqladmin"
+  ],
+  "assertions": [
+    {
+      "id": "R06-E05-T04-A1",
+      "text": "Tenant-scoped unique key is enforced by InnoDB.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A2",
+      "text": "Concurrent duplicate insert yields one accepted row and one duplicate-key rejection; rejected state is unchanged.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A3",
+      "text": "Another tenant with the same business key is allowed.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A4",
+      "text": "Implicit DDL commit is observed; rollback does not restore the schema.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A5",
+      "text": "Duplicate preflight blocks without deleting data.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A6",
+      "text": "Dump restore into a separate schema verifies baseline rows and schema.",
+      "status": "NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-A7",
+      "text": "Cleanup shuts down the disposable server.",
+      "status": "NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-T04-F1",
+      "text": "Promise that transaction rollback restores MySQL DDL.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-F2",
+      "text": "Use an existence check as the only uniqueness guard.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-F3",
+      "text": "Delete invalid rows without an explicit reviewed rule.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-F4",
+      "text": "Use a TCP endpoint, real credentials or production data.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-F5",
+      "text": "Claim restore without reading back the restored schema.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    },
+    {
+      "id": "R06-E05-T04-F6",
+      "text": "MySQL behavior is inferred from SQLite or PostgreSQL.",
+      "disposition": "NOT ASSESSED - NOT RUN",
+      "evidence": ""
+    }
+  ],
+  "raw_log_path": null,
+  "cleanup_evidence": "No server, fixture execution or service was created. No cleanup was needed.",
+  "status": "NOT RUN",
+  "limitations": [
+    "MySQL tools are not installed in this environment. Nothing was installed or downloaded.",
+    "The engine script tests/r06_e05/engine_targets.sh is implemented but was not executed.",
+    "No MySQL behavior is claimed. Mandatory engine evidence is missing.",
+    "Edge remains NOT VALIDATED."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

@@ -1,6 +1,6 @@
 # P18/P19 — Manual skill consumption and reversible lifecycle
 
-Development review only. No validated release skills exist. Do not install the twelve canonical drafts into a real project or user-global scope as if accepted. Start with the isolated educational fixture `tests/fixtures/skills/valid/fixture-review` in a disposable trusted test repository; it is not a catalog skill. For release use, require validated maturity, reviewed provenance, explicit selected IDs and validated required dependency closure. See [compatibility evidence](phase08-compatibility.md).
+Development review only. No validated release skills exist. Do not install the twelve canonical drafts into a real project or user-global scope as if accepted. The local preview installer in ADR 0013 requires explicit `--include-drafts` and keeps every skill draft; it is not release installation or native compatibility evidence. Start with the isolated educational fixture `tests/fixtures/skills/valid/fixture-review` in a disposable trusted test repository; it is not a catalog skill. For release use, require validated maturity, reviewed provenance, explicit selected IDs and validated required dependency closure. See [compatibility evidence](phase08-compatibility.md).
 
 ## Inspect and pin (FR-010)
 

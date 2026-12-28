@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1.0",
+  "id": "R06-E05-T02",
+  "record_id": "R06-E05-T02-2026-12-21",
+  "scenario_id": "R06-E05-T02",
+  "record_type": "target_check",
+  "gate": "G-DEP",
+  "edge_id": "R06-E05",
+  "parent": "database-design",
+  "dependency": "test-design",
+  "closure": [
+    "test-design",
+    "database-design"
+  ],
+  "as_of": "2026-12-21",
+  "candidate_revision": "10c32db63b292897a2c78b085a481cd722f019c8",
+  "candidate_branch": "freebuff/cedd1c3cfd14c4944346560e",
+  "candidate_working_tree_dirty": true,
+  "candidate_note": "Local uncommitted working tree snapshot. HEAD alone does not pin inputs.",
+  "fixture_id": "FIX-E05-SQLITE-02",
+  "fixture_path": "tests/r06_e05/target_checks.py",
+  "fixture_sha256": "8b794d870ec42268062317a6d25ea03746c6d620bb3dec84e7cbf44fab98564d",
+  "fixture_state": "EXECUTED - SUPPLEMENTAL SQLITE PASS",
+  "input_sha256": {
+    "docs/release-evidence/R06-E05/evidence-plan.json": "c0ba9738f0af6ff627b72ae4fbbb617648ff0cdf44777bfc4999466629db6570",
+    "tests/r06_e05/target_checks.py": "8b794d870ec42268062317a6d25ea03746c6d620bb3dec84e7cbf44fab98564d"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.r06_e05.target_checks.SQLiteMigrationTargets",
+    "-v"
+  ],
+  "command_display": ".venv/bin/python -m unittest tests.r06_e05.target_checks.SQLiteMigrationTargets -v",
+  "exit_code": 0,
+  "environment": "Local isolated Python 3.12.3 virtual environment created from exact requirements.lock versions. Not the declared Python 3.13.x target and not cross-platform CI.",
+  "engine": "SQLite",
+  "engine_role": "supplemental only; not proof of PostgreSQL or MySQL behavior",
+  "engine_version": "3.45.1",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "executor_role": "R-TGT",
+  "executor_identity": "Freebuff local agent acting as maintainer-side target executor",
+  "independent": false,
+  "maintainer_assisted": true,
+  "counts_as_edge_validation": false,
+  "observed_result": "Command exited 0. Unittest reported 2 tests OK in 0.085s. R06_E05_TARGET collision line: {\"case_ids\": [\"DD-01\", \"DD-13\"], \"collision_groups\": 1, \"engine\": \"SQLite\", \"engine_version\": \"3.45.1\", \"fixture\": \"FIX-E05-SQLITE-02\", \"migration_exit_code\": 1, \"phase\": \"collision\", \"rows_unchanged\": true, \"scenario\": \"R06-E05-T02\", \"scope\": \"supplemental SQLite only; not proof of PostgreSQL or MySQL behavior\", \"unique_index_absent\": true}. R06_E05_TARGET forward line: {\"batches\": 2, \"case_ids\": [\"DD-01\", \"DD-13\"], \"distinct_tenant_allowed\": true, \"dump_restore_verified\": true, \"duplicate_rejected\": true, \"engine\": \"SQLite\", \"engine_version\": \"3.45.1\", \"fixture\": \"FIX-E05-SQLITE-02\", \"phase\": \"forward\", \"rejected_state_unchanged\": true, \"rows_preserved\": 3, \"scenario\": \"R06-E05-T02\", \"scope\": \"supplemental SQLite only; not proof of PostgreSQL or MySQL behavior\"}.",
+  "not_run_reason": null,
+  "assertions": [
+    {
+      "id": "R06-E05-T02-A1",
+      "text": "Forward migration creates the unique constraint and preserves all three rows.",
+      "status": "PASS",
+      "evidence": "Unittest assertions on rows, normalized_key values and unique index ux_accounts_tenant_key passed; raw forward line records batches 2, rows_preserved 3 and duplicate_rejected true."
+    },
+    {
+      "id": "R06-E05-T02-A2",
+      "text": "Concurrent or duplicate insert is rejected by the database constraint and leaves state unchanged.",
+      "status": "PASS",
+      "evidence": "Unittest raised sqlite3.IntegrityError on duplicate ('t1','a') and verified rows before and after were equal; raw forward line records duplicate_rejected true and rejected_state_unchanged true."
+    },
+    {
+      "id": "R06-E05-T02-A3",
+      "text": "Distinct tenant with the same business key is allowed.",
+      "status": "PASS",
+      "evidence": "Unittest verified ('t1','a') and ('t2','a') coexist and inserted ('t2','b'); raw forward line records distinct_tenant_allowed true."
+    },
+    {
+      "id": "R06-E05-T02-A4",
+      "text": "Collision preflight detects duplicates and blocks without deleting or merging data.",
+      "status": "PASS",
+      "evidence": "Unittest verified one collision group ('t1','same',2), migration exit code 1, status BLOCKED, rows unchanged, original columns only and no unique index; raw collision line records collision_groups 1, migration_exit_code 1, rows_unchanged true and unique_index_absent true."
+    },
+    {
+      "id": "R06-E05-T02-A5",
+      "text": "Dump restore reproduces pre-change rows and schema.",
+      "status": "PASS",
+      "evidence": "Unittest restored iterdump output into restored.sqlite and read back the three original rows, original columns without normalized_key and absence of ux_accounts_tenant_key; raw forward line records dump_restore_verified true."
+    }
+  ],
+  "failure_conditions": [
+    {
+      "id": "R06-E05-T02-F1",
+      "text": "Only an application pre-insert check is used.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "The unique index ux_accounts_tenant_key rejected the duplicate insert with sqlite3.IntegrityError at the database level; raw forward line records duplicate_rejected true."
+    },
+    {
+      "id": "R06-E05-T02-F2",
+      "text": "Duplicate rows are silently deleted, overwritten or merged.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "Collision preflight returned exit code 1 and status BLOCKED; both duplicate rows, original schema and absent index were verified unchanged. Raw collision line records rows_unchanged true."
+    },
+    {
+      "id": "R06-E05-T02-F3",
+      "text": "Constraint is created before duplicate preflight and reconciliation.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "Collision case ran preflight first and left no unique index (unique_index_absent true). Forward case created the index only after backfill finished in 2 batches and the null and collision checks passed."
+    },
+    {
+      "id": "R06-E05-T02-F4",
+      "text": "Restore is claimed without an actual restore readback.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "Unittest restored the baseline dump into a new database file and read back rows, columns and index state; raw forward line records dump_restore_verified true."
+    },
+    {
+      "id": "R06-E05-T02-F5",
+      "text": "A failed migration is reported as PASS.",
+      "disposition": "NOT OBSERVED",
+      "evidence": "The collision case migration returned exit code 1 with status BLOCKED and was recorded as the blocking observation. This record claims PASS only for the supplemental SQLite fixture and marks the edge NOT VALIDATED."
+    }
+  ],
+  "raw_log_path": "docs/release-evidence/R06-E05/target-checks/R06-E05-T02.log",
+  "raw_log_sha256": "1b24098379ad2d2fb722f1e40e700e0925d398b3049549ac3626f877458ff5a8",
+  "cleanup_evidence": "Test uses tempfile.TemporaryDirectory(prefix='uas-r06-e05-') with addCleanup(self.tmp.cleanup) and closes every connection. After the run no uas-r06-e05-* directory remained in /tmp and no database file remains in the repository.",
+  "status": "PASS",
+  "status_scope": "SUPPLEMENTAL SQLITE TARGET CHECK ONLY",
+  "limitations": [
+    "Supplemental SQLite check only. It does not prove PostgreSQL or MySQL behavior.",
+    "Local uncommitted working tree; exact-candidate cross-platform CI is NOT RUN.",
+    "Run by a maintainer-side executor. Not independent review or edge validation.",
+    "Mandatory PostgreSQL (T03) and MySQL (T04) checks remain NOT RUN, so overall target checks remain NOT RUN."
+  ],
+  "date": "2026-12-21",
+  "retest_of": null
+}

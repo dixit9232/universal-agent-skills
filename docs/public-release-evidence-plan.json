@@ -1,0 +1,299 @@
+{
+  "schema_version": "0.1.0",
+  "as_of": "2026-12-19",
+  "status": "DRAFT - NOT APPROVED",
+  "contract": "public-release-contract.md",
+  "scope": "public-release-scope.json",
+  "decision": "NO-GO",
+  "publication_authorized": false,
+  "packaging_implemented": false,
+  "publication_performed": false,
+  "dependency_closure": {
+    "required_edges": 7,
+    "validated_required_edges": 0,
+    "conditional_edges": 1,
+    "independent_validation": "NOT RUN",
+    "maintainer_scenarios": {
+      "report": "r06-verification.md",
+      "manifest": "r06-composition.json",
+      "scenario_count": 12,
+      "required_edge_scenarios": 7,
+      "conditional_edge_scenarios": 2,
+      "negative_scenarios": 3,
+      "counts_as_independent": false
+    },
+    "required": [
+      {
+        "order": 1,
+        "id": "R06-E05",
+        "parent": "database-design",
+        "dependency": "test-design",
+        "closure": ["test-design", "database-design"],
+        "maintainer_scenario": "R06-E05",
+        "specialist_review_required": false,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Tenant-scoped constraint and migration checks. Use actual available database targets; mark unavailable engines NOT RUN."
+      },
+      {
+        "order": 2,
+        "id": "R06-E06",
+        "parent": "frontend-engineering",
+        "dependency": "test-design",
+        "closure": ["test-design", "frontend-engineering"],
+        "maintainer_scenario": "R06-E06",
+        "conditional_scenarios": ["R06-C01", "R06-C02"],
+        "specialist_review_required": false,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Browser states, interaction and regression checks. Record the conditional accessibility edge as deferred or explicitly included."
+      },
+      {
+        "order": 3,
+        "id": "R06-E07",
+        "parent": "flutter-engineering",
+        "dependency": "test-design",
+        "closure": ["test-design", "flutter-engineering"],
+        "maintainer_scenario": "R06-E07",
+        "specialist_review_required": false,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Flutter repository, widget, lifecycle and recovery checks. Mark edge evidence NOT RUN if a real Flutter/Dart target is unavailable."
+      },
+      {
+        "order": 4,
+        "id": "R06-E01",
+        "parent": "api-design",
+        "dependency": "secure-coding",
+        "closure": ["secure-coding", "test-design", "api-design"],
+        "maintainer_scenario": "R06-E01",
+        "specialist_review_required": true,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Server-side authorization, input boundaries and sensitive data order before API contract design. Specialist security review is mandatory."
+      },
+      {
+        "order": 5,
+        "id": "R06-E02",
+        "parent": "api-design",
+        "dependency": "test-design",
+        "closure": ["secure-coding", "test-design", "api-design"],
+        "maintainer_scenario": "R06-E02",
+        "specialist_review_required": true,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Pagination, stale mutation and contract compatibility checks. The closure includes secure-coding through api-design."
+      },
+      {
+        "order": 6,
+        "id": "R06-E04",
+        "parent": "backend-engineering",
+        "dependency": "test-design",
+        "closure": ["secure-coding", "test-design", "api-design", "backend-engineering"],
+        "maintainer_scenario": "R06-E04",
+        "specialist_review_required": true,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Bounded retry, duplicate delivery and recovery checks across the full contract closure."
+      },
+      {
+        "order": 7,
+        "id": "R06-E03",
+        "parent": "backend-engineering",
+        "dependency": "api-design",
+        "closure": ["secure-coding", "test-design", "api-design", "backend-engineering"],
+        "maintainer_scenario": "R06-E03",
+        "specialist_review_required": true,
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "focus": "Authorized server-side update, contract preservation, transaction and failure recovery across the full closure."
+      }
+    ],
+    "conditional": [
+      {
+        "id": "frontend-engineering:frontend-accessibility",
+        "parent": "frontend-engineering",
+        "dependency": "frontend-accessibility",
+        "when": "Changed browser UI, interaction, semantic structure, focus, forms, navigation or responsive behavior has applicable accessibility requirements.",
+        "scenarios": ["R06-C01", "R06-C02"],
+        "status": "NOT VALIDATED",
+        "validated": false,
+        "rule": "Include only with explicit applicability. Never infer from prose automatically."
+      }
+    ],
+    "required_evidence_per_edge": [
+      "exact_candidate_and_registry_snapshot",
+      "edge_composition_order",
+      "dependency_guidance_use",
+      "missing_or_unvalidated_negative_control",
+      "applicable_target_checks",
+      "skill_independent_review",
+      "specialist_security_review_when_required",
+      "independent_edge_verdict"
+    ]
+  },
+  "gates": [
+    {
+      "id": "G-OWNER",
+      "name": "Owner approval and approved scope",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "explicit owner approval with date and identity",
+        "exact version, channel, skill IDs, agents and platforms",
+        "artifact paths and hashes or NOT RUN before packaging"
+      ],
+      "acceptance": "Owner signs the exact scope. Empty or inferred scope never passes."
+    },
+    {
+      "id": "G-INDEP",
+      "name": "Independent skill review",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "reviewer identity and independence declaration",
+        "all 12 skill packages and 41 reference files at the exact revision",
+        "findings, severity, fixes and retests",
+        "12/12 attributable verdicts"
+      ],
+      "acceptance": "All 12 skills pass independent review. Maintainer review does not count."
+    },
+    {
+      "id": "G-SEC",
+      "name": "Security specialist review",
+      "current_status": "NOT RUN",
+      "evidence_required": [
+        "qualified specialist identity and independence declaration",
+        "secure-coding and dependent skill closure review",
+        "R05 scoped checks rerun on the exact candidate",
+        "disposition of every finding and no open high or critical finding"
+      ],
+      "acceptance": "Specialist records an attributable GO for approved scope."
+    },
+    {
+      "id": "G-BEHAV",
+      "name": "Behavior and target evidence",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "170 frozen case IDs with revision and fixture blob identity",
+        "actual applicable target checks with commands, outputs and logs",
+        "independent assertion and failure-condition acceptance",
+        "explicit NOT RUN or justified N/A for unavailable mandatory checks"
+      ],
+      "acceptance": "Applicable mandatory assertions pass under independent acceptance. Text matches alone do not pass."
+    },
+    {
+      "id": "G-DEP",
+      "name": "Validated dependency closure",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "one complete evidence bundle per required edge",
+        "conditional edge applicability record",
+        "independent edge verdicts for 7/7 required edges"
+      ],
+      "acceptance": "All seven required edges are validated for the approved skill closure."
+    },
+    {
+      "id": "G-CI",
+      "name": "Exact-candidate cross-platform CI",
+      "current_status": "NOT RUN",
+      "evidence_required": [
+        "Linux x86_64, macOS arm64 and Windows x86_64 on CPython 3.13.x",
+        "raw logs and exit codes for validation, style, compile and full tests",
+        "exact revision and dependency hash evidence"
+      ],
+      "acceptance": "All approved platforms pass on one exact candidate. The cancelled R05 macOS job is not a pass."
+    },
+    {
+      "id": "G-NATIVE",
+      "name": "Native agent discovery",
+      "current_status": "NOT RUN",
+      "evidence_required": [
+        "fresh install, discovery, update, uninstall and rollback checks",
+        "actual host product and version per supported platform",
+        "ownership preservation and shared-root checks"
+      ],
+      "acceptance": "Each claimed agent passes on each approved platform. Unclaimed adapters stay experimental."
+    },
+    {
+      "id": "G-RIGHTS",
+      "name": "Rights, license and notices",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "source rights review for all approved materials",
+        "Apache-2.0 LICENSE, NOTICE and third-party notice inventory",
+        "no secrets, private data or unlicensed content"
+      ],
+      "acceptance": "Rights reviewer clears the exact artifact contents."
+    },
+    {
+      "id": "G-SUPPLY",
+      "name": "Supply chain and artifact provenance",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "dependency inventory with versions, licenses and hashes",
+        "public advisory pins and observed wheel hash qualification",
+        "SBOM or inventory, manifest, checksums and signature or attestation"
+      ],
+      "acceptance": "Provenance and redistribution evidence passes independent review."
+    },
+    {
+      "id": "G-PKG",
+      "name": "Packaging and artifact verification",
+      "current_status": "NOT RUN",
+      "evidence_required": [
+        "nonempty approved scope",
+        "deterministic versioned artifact with sorted manifest and SHA-256 hashes",
+        "clean extraction test excluding drafts, tests and rubrics",
+        "recovery and rollback verification"
+      ],
+      "acceptance": "Exact artifact bytes pass clean-checkout and extraction checks."
+    },
+    {
+      "id": "G-PUB",
+      "name": "Publication authorization",
+      "current_status": "HOLD",
+      "evidence_required": [
+        "all earlier gates recorded GO for the exact revision",
+        "explicit owner authorization naming channel, version and artifact hash",
+        "post-publication checksum verification and no overwrite of released bytes"
+      ],
+      "acceptance": "Publication happens only after separate written authorization."
+    }
+  ],
+  "evidence_record_fields": [
+    "id",
+    "gate",
+    "edge_id",
+    "candidate_revision",
+    "artifact_path",
+    "artifact_sha256",
+    "command",
+    "environment",
+    "platform",
+    "reviewer_role",
+    "reviewer_independent",
+    "observed_result",
+    "assertions",
+    "failure_conditions",
+    "status",
+    "limitations",
+    "date",
+    "retest_of"
+  ],
+  "status_rules": {
+    "PASS": "Meets the named acceptance condition with attributable evidence.",
+    "SCOPED PASS": "Covers only the named scope; never satisfies an entire gate.",
+    "HOLD": "Blocked by a missing review, approval or dependency.",
+    "NOT RUN": "No actual execution or review exists. Missing evidence is never PASS.",
+    "FAIL": "An observed mandatory assertion or failure condition failed.",
+    "N/A": "Only with explicit justified inapplicability and separate reviewer acceptance."
+  },
+  "out_of_scope_now": [
+    "packaging implementation",
+    "archive, wheel or bundle creation",
+    "tag or GitHub Release",
+    "publisher account or credentials",
+    "package registry or marketplace entry",
+    "public preview",
+    "publication or announcement"
+  ]
+}
